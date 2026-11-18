@@ -6,7 +6,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <title>Chap 8, Convergence in Distribution | Notes on A Probability Path (Resnick)</title>
   <meta name="description" content="Chap 8, Convergence in Distribution | Notes on A Probability Path (Resnick)" />
-  <meta name="generator" content="bookdown 0.46 and GitBook 2.6.7" />
+  <meta name="generator" content="bookdown 0.42 and GitBook 2.6.7" />
 
   <meta property="og:title" content="Chap 8, Convergence in Distribution | Notes on A Probability Path (Resnick)" />
   <meta property="og:type" content="book" />
@@ -23,7 +23,7 @@
 <meta name="author" content="Zhanwen Peng" />
 
 
-<meta name="date" content="2026-11-12" />
+<meta name="date" content="2026-11-13" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -553,6 +553,10 @@
 <li class="chapter" data-level="" data-path="chap-8-convergence-in-distribution.html"><a href="chap-8-convergence-in-distribution.html#summary-6"><i class="fa fa-check"></i>Summary</a>
 <ul>
 <li class="chapter" data-level="" data-path="chap-8-convergence-in-distribution.html"><a href="chap-8-convergence-in-distribution.html#summary-8.18.2"><i class="fa fa-check"></i>Summary 8.1–8.2</a></li>
+<li class="chapter" data-level="" data-path="chap-8-convergence-in-distribution.html"><a href="chap-8-convergence-in-distribution.html#summary-8.3"><i class="fa fa-check"></i>Summary 8.3</a>
+<ul>
+<li class="chapter" data-level="" data-path="chap-8-convergence-in-distribution.html"><a href="chap-8-convergence-in-distribution.html#a-note-the-cthulhus-their-shadows-and-their-dummies"><i class="fa fa-check"></i>A Note: The Cthulhus, Their Shadows, and Their Dummies</a></li>
+</ul></li>
 </ul></li>
 <li class="chapter" data-level="" data-path="chap-8-convergence-in-distribution.html"><a href="chap-8-convergence-in-distribution.html#exercises-3"><i class="fa fa-check"></i>Exercises</a>
 <ul>
@@ -668,6 +672,7 @@
 <li class="chapter" data-level="" data-path="chap-8-convergence-in-distribution.html"><a href="chap-8-convergence-in-distribution.html#v-2"><i class="fa fa-check"></i>(v)</a></li>
 <li class="chapter" data-level="" data-path="chap-8-convergence-in-distribution.html"><a href="chap-8-convergence-in-distribution.html#vi"><i class="fa fa-check"></i>(vi)</a></li>
 </ul></li>
+<li class="chapter" data-level="" data-path="chap-8-convergence-in-distribution.html"><a href="chap-8-convergence-in-distribution.html#ex-30-4"><i class="fa fa-check"></i>Ex 30</a></li>
 </ul></li>
 </ul></li>
 </ul>
@@ -745,6 +750,27 @@ f_n\geq 0,\qquad f\geq 0,
 <p>Thus Scheffé’s lemma gives much stronger control over the probability measures than weak convergence.</p>
 <p>An important distinction is that Scheffé’s lemma does <strong>not</strong> require the random variables <span class="math inline">\(X_n\)</span> and <span class="math inline">\(X\)</span> to be defined on the same underlying probability space. What is required is that their probability laws admit densities with respect to the same dominating measure <span class="math inline">\(\mu\)</span>.</p>
 <p>For example, in the discrete case, counting measure can be used as the common dominating measure, so probability mass functions can be treated as densities.</p>
+<p>I think this belongs in your Chapter 8 notes, especially alongside the Baby Skorohod Theorem.</p>
+<p>I would preserve your Cthulhu analogy rather than turn it into conventional mathematical prose. It captures both the motivation for convergence in distribution and the reason we construct a new probability space.</p>
+</div>
+<div id="summary-8.3" class="section level3 hasAnchor">
+<h3>Summary 8.3<a href="chap-8-convergence-in-distribution.html#summary-8.3" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div id="a-note-the-cthulhus-their-shadows-and-their-dummies" class="section level4 hasAnchor">
+<h4>A Note: The Cthulhus, Their Shadows, and Their Dummies<a href="chap-8-convergence-in-distribution.html#a-note-the-cthulhus-their-shadows-and-their-dummies" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<p>I imagine random variables as Cthulhus, ancient beings living in some underlying probability space. We do not necessarily know how these Cthulhus behave, but we can investigate the shadows they cast on the real line — their distribution functions.</p>
+<p>If we know that the Cthulhus converge almost surely or in probability, then of course their shadows converge. But the convergence of their shadows does not tell us how the original Cthulhus behave. Different Cthulhus may cast exactly the same shadow.</p>
+<p>In practice, what we often know is only the convergence of these shadows, namely convergence in distribution. We cannot trace this convergence back to the original Cthulhus and conclude that they themselves converge.</p>
+<p><strong>This is where the Baby Skorohod Theorem becomes interesting.</strong></p>
+<p>Although we cannot recover the original Cthulhus from their shadows, we can construct dummies of them on the interval (0,1), using their inverse distribution functions.</p>
+<p>These dummies faithfully reproduce the individual shadows of the originals. Moreover, by constructing them on the same probability space using the same underlying coordinate, we can make the dummies converge almost surely.</p>
+<p>Of course, these dummies do not necessarily reproduce the joint behavior of the original Cthulhus. We have constructed a new relationship between them rather than discovered the original one.</p>
+<p>So the Baby Skorohod Theorem does not reveal how the ancient ones actually behave. Instead, it tells us that <strong>from converging shadows, we can construct an alternative universe containing faithful dummies that converge almost surely.</strong></p>
+<p>We can then study these dummies to establish results about the distributions of the originals.</p>
+<p>One mathematical distinction I would particularly retain is:</p>
+<p>\[ _{} _{} \]</p>
+<p>But not necessarily</p>
+<p>\[ X_nX. \]</p>
+</div>
 </div>
 </div>
 <div id="exercises-3" class="section level2 hasAnchor">
@@ -10333,8 +10359,293 @@ u(x)=\sin(x^2)
 u\notin C[-\infty,\infty].
 }
 \]</span></p>
-
 </div>
+</div>
+<div id="ex-30-4" class="section level3 hasAnchor">
+<h3>Ex 30<a href="chap-8-convergence-in-distribution.html#ex-30-4" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div class="problem">
+<p>Suppose <span class="math inline">\(\{X_n,n\geq1\}\)</span> are random variables and there exist normalizing
+constants <span class="math inline">\(a_n&gt;0\)</span>, <span class="math inline">\(b_n\in\mathbb R\)</span> such that</p>
+<p><span class="math display">\[
+\frac{X_n-b_n}{a_n}
+\Rightarrow Y,
+\]</span></p>
+<p>where <span class="math inline">\(Y\)</span> is non-degenerate. Assume further that for <span class="math inline">\(\delta&gt;0\)</span>,</p>
+<p><span class="math display">\[
+\sup_{n\geq1}
+E\left(
+\left|
+\frac{X_n-b_n}{a_n}
+\right|^{2+\delta}
+\right)
+&lt;\infty.
+\]</span></p>
+<p>Show the mean and standard deviation can be used for centering and scaling:</p>
+<p><span class="math display">\[
+\frac{X_n-E(X_n)}
+{\sqrt{\operatorname{Var}(X_n)}}
+\Rightarrow Y&#39;,
+\]</span></p>
+<p>where <span class="math inline">\(Y&#39;\)</span> is non-degenerate.</p>
+<p>It is enough for moment generating functions to converge:</p>
+<p><span class="math display">\[
+E\left(
+e^{y a_n^{-1}(X_n-b_n)}
+\right)
+\longrightarrow
+E(e^{yY}),
+\]</span></p>
+<p>for <span class="math inline">\(y\in I\)</span>, an open interval containing <span class="math inline">\(0\)</span>.</p>
+</div>
+<p><span class="math inline">\(\textbf{Answer:}\)</span></p>
+<p>Let</p>
+<p><span class="math display">\[
+Z_n
+=
+\frac{X_n-b_n}{a_n}.
+\]</span></p>
+<p>Then</p>
+<p><span class="math display">\[
+Z_n\Rightarrow Y
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+\sup_n E|Z_n|^{2+\delta}&lt;\infty.
+\]</span></p>
+<p>We first show that the first two moments of <span class="math inline">\(Z_n\)</span> converge to those of <span class="math inline">\(Y\)</span>.</p>
+<p>Since</p>
+<p><span class="math display">\[
+\sup_n E|Z_n|^{2+\delta}&lt;\infty,
+\]</span></p>
+<p>we have</p>
+<p><span class="math display">\[
+\sup_n
+E\left[
+(Z_n^2)^{1+\delta/2}
+\right]
+=
+\sup_n E|Z_n|^{2+\delta}
+&lt;\infty.
+\]</span></p>
+<p>Therefore <span class="math inline">\(\{Z_n^2\}\)</span> is uniformly integrable.</p>
+<p>Also,</p>
+<p><span class="math display">\[
+\sup_n E|Z_n|^{1+\delta/2}&lt;\infty,
+\]</span></p>
+<p>so <span class="math inline">\(\{Z_n\}\)</span> is uniformly integrable as well.</p>
+<p>Since</p>
+<p><span class="math display">\[
+Z_n\Rightarrow Y,
+\]</span></p>
+<p>by the Skorohod representation theorem there exist random variables
+<span class="math inline">\(Z_n^\#\)</span> and <span class="math inline">\(Y^\#\)</span> on a common probability space such that</p>
+<p><span class="math display">\[
+Z_n^\#\overset{d}{=}Z_n,
+\qquad
+Y^\#\overset{d}{=}Y,
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+Z_n^\#\longrightarrow Y^\#
+\qquad\text{a.s.}
+\]</span></p>
+<p>Because <span class="math inline">\(Z_n^\#\)</span> and <span class="math inline">\(Z_n\)</span> have the same distribution,</p>
+<p><span class="math display">\[
+\sup_n E|Z_n^\#|^{2+\delta}
+=
+\sup_n E|Z_n|^{2+\delta}
+&lt;\infty.
+\]</span></p>
+<p>Thus <span class="math inline">\(\{Z_n^\#\}\)</span> and <span class="math inline">\(\{(Z_n^\#)^2\}\)</span> are uniformly integrable.</p>
+<p>Therefore</p>
+<p><span class="math display">\[
+E(Z_n^\#)\longrightarrow E(Y^\#)
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+E\left[(Z_n^\#)^2\right]
+\longrightarrow
+E\left[(Y^\#)^2\right].
+\]</span></p>
+<p>Since the distributions are the same,</p>
+<p><span class="math display">\[
+\boxed{
+E(Z_n)\longrightarrow E(Y)
+}
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+\boxed{
+E(Z_n^2)\longrightarrow E(Y^2).
+}
+\]</span></p>
+<p>Hence</p>
+<p><span class="math display">\[
+\operatorname{Var}(Z_n)
+=
+E(Z_n^2)-[E(Z_n)]^2
+\longrightarrow
+E(Y^2)-[E(Y)]^2
+=
+\operatorname{Var}(Y).
+\]</span></p>
+<p>Since <span class="math inline">\(Y\)</span> is non-degenerate,</p>
+<p><span class="math display">\[
+\operatorname{Var}(Y)&gt;0.
+\]</span></p>
+<p>Now</p>
+<p><span class="math display">\[
+X_n=a_nZ_n+b_n,
+\]</span></p>
+<p>so</p>
+<p><span class="math display">\[
+E(X_n)
+=
+a_nE(Z_n)+b_n
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+\operatorname{Var}(X_n)
+=
+a_n^2\operatorname{Var}(Z_n).
+\]</span></p>
+<p>Since <span class="math inline">\(a_n&gt;0\)</span>,</p>
+<p><span class="math display">\[
+\sqrt{\operatorname{Var}(X_n)}
+=
+a_n\sqrt{\operatorname{Var}(Z_n)}.
+\]</span></p>
+<p>Therefore</p>
+<p><span class="math display">\[
+\begin{aligned}
+\frac{X_n-E(X_n)}
+{\sqrt{\operatorname{Var}(X_n)}}
+&amp;=
+\frac{
+a_nZ_n+b_n-
+\left(a_nE(Z_n)+b_n\right)
+}{
+a_n\sqrt{\operatorname{Var}(Z_n)}
+}\\
+&amp;=
+\frac{
+Z_n-E(Z_n)
+}{
+\sqrt{\operatorname{Var}(Z_n)}
+}.
+\end{aligned}
+\]</span></p>
+<p>We have</p>
+<p><span class="math display">\[
+Z_n\Rightarrow Y,
+\]</span></p>
+<p><span class="math display">\[
+E(Z_n)\longrightarrow E(Y),
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+\operatorname{Var}(Z_n)
+\longrightarrow
+\operatorname{Var}(Y)&gt;0.
+\]</span></p>
+<p>Thus, by Slutsky’s theorem,</p>
+<p><span class="math display">\[
+\boxed{
+\frac{X_n-E(X_n)}
+{\sqrt{\operatorname{Var}(X_n)}}
+\Rightarrow
+\frac{Y-E(Y)}
+{\sqrt{\operatorname{Var}(Y)}}.
+}
+\]</span></p>
+<p>Hence we may take</p>
+<p><span class="math display">\[
+\boxed{
+Y&#39;
+=
+\frac{Y-E(Y)}
+{\sqrt{\operatorname{Var}(Y)}}.
+}
+\]</span></p>
+<p>Since <span class="math inline">\(Y\)</span> is non-degenerate, <span class="math inline">\(Y&#39;\)</span> is also non-degenerate.</p>
+<ul>
+<li>Moment generating function condition</li>
+</ul>
+<p>Now suppose instead that, for every <span class="math inline">\(y\)</span> in an open interval <span class="math inline">\(I\)</span> containing
+<span class="math inline">\(0\)</span>,</p>
+<p><span class="math display">\[
+E(e^{yZ_n})
+\longrightarrow
+E(e^{yY}).
+\]</span></p>
+<p>The Taylor expansion</p>
+<p><span class="math display">\[
+e^{yz}
+=
+1+yz+\frac{y^2z^2}{2}+\cdots
+\]</span></p>
+<p>shows why the behavior of the moment generating function near <span class="math inline">\(0\)</span> contains
+the first two moments.</p>
+<p>To justify this rigorously, choose <span class="math inline">\(h&gt;0\)</span> such that</p>
+<p><span class="math display">\[
+[-h,h]\subset I.
+\]</span></p>
+<p>Since</p>
+<p><span class="math display">\[
+E(e^{hZ_n})\longrightarrow E(e^{hY})
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+E(e^{-hZ_n})\longrightarrow E(e^{-hY}),
+\]</span></p>
+<p>we have</p>
+<p><span class="math display">\[
+\sup_n E(e^{hZ_n})&lt;\infty
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+\sup_n E(e^{-hZ_n})&lt;\infty.
+\]</span></p>
+<p>Since</p>
+<p><span class="math display">\[
+e^{h|Z_n|}
+\leq
+e^{hZ_n}+e^{-hZ_n},
+\]</span></p>
+<p>it follows that</p>
+<p><span class="math display">\[
+\sup_n E(e^{h|Z_n|})&lt;\infty.
+\]</span></p>
+<p>The exponential bound dominates every fixed polynomial power. In particular,</p>
+<p><span class="math display">\[
+\{Z_n\}
+\qquad\text{and}\qquad
+\{Z_n^2\}
+\]</span></p>
+<p>are uniformly integrable.</p>
+<p>Combining this with</p>
+<p><span class="math display">\[
+Z_n\Rightarrow Y
+\]</span></p>
+<p>gives</p>
+<p><span class="math display">\[
+E(Z_n)\longrightarrow E(Y)
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+E(Z_n^2)\longrightarrow E(Y^2).
+\]</span></p>
+<p>The preceding argument then applies unchanged, yielding</p>
+<p><span class="math display">\[
+\boxed{
+\frac{X_n-E(X_n)}
+{\sqrt{\operatorname{Var}(X_n)}}
+\Rightarrow
+\frac{Y-E(Y)}
+{\sqrt{\operatorname{Var}(Y)}}.
+}
+\]</span></p>
+
 </div>
 </div>
 </div>

@@ -1,0 +1,335 @@
+# Chap 9, Characteristic Functions and the Central Limit Theorem
+
+## Summary
+
+##  Exercises
+
+
+### Ex 14
+
+::: problem
+
+Assume $\phi(t)$ is a chf and $G$ is the distribution of a positive random variable $Y$. Show all of the following are chf's and interpret probabilistically:
+
+(a) $\displaystyle\int_0^1\phi(ut)\,du$,
+
+(b) $\displaystyle\int_0^\infty\phi(ut)e^{-u}\,du$,
+
+(c) $\displaystyle\int_0^\infty e^{-|t|u}G(du)$,
+
+(d) $\displaystyle\int_0^\infty\phi(ut)G(du)$.
+
+(For example, if $X$ has chf $\phi$ and $U$ is uniform on $(0,1)$ and independent of $X$, what is the chf of $XU$?)
+
+:::
+
+$\textbf{Answer:}$
+
+#### (a)
+
+Let $X$ be a random variable with chf $\phi$, and let $U$ be uniformly distributed on $(0,1)$ and independent of $X$. Thus $U$ has density $1_{(0,1)}$.
+
+Define $Y=XU$. Then the chf of $Y$ is
+
+$$
+\begin{aligned}
+\phi_Y(t)
+&=\int_\Omega e^{itY}\,dP\\
+&=\int_\Omega e^{itXU}\,dP\\
+&=\int_0^1\int_{\mathbb R}e^{itxu}\,F_X(dx)\,du\\
+&=\int_0^1\phi(ut)\,du.
+\end{aligned}
+$$
+
+The interchange of integration follows from Fubini's theorem since $|e^{itxu}|=1$.
+
+Therefore, (a) is the chf of $Y=XU$.
+
+Probabilistically, $Y$ is obtained by multiplying $X$ by an independent uniform random variable on $(0,1)$, which randomly shrinks $X$ toward zero.
+
+#### (b)
+
+Similarly, let $X$ have chf $\phi$, and let $U\sim\operatorname{Exp}(1)$ be independent of $X$.
+
+Define $Y=XU$. Then
+
+$$
+\begin{aligned}
+\phi_Y(t)
+&=E[e^{itXU}]\\
+&=\int_0^\infty\int_{\mathbb R}
+e^{itxu}\,F_X(dx)e^{-u}\,du\\
+&=\int_0^\infty\phi(ut)e^{-u}\,du.
+\end{aligned}
+$$
+
+Therefore, (b) is the chf of $Y=XU$.
+
+Probabilistically, $Y$ is obtained by randomly scaling $X$ with an independent exponential random variable. The scaling may shrink or enlarge the magnitude of $X$.
+
+#### (c)
+
+Let $X$ follow a standard Cauchy distribution, and let $U$ be an independent positive random variable with distribution $G$.
+
+Since $X$ follows the standard Cauchy distribution,
+
+$$
+\phi_X(t)=e^{-|t|}.
+$$
+
+Define $Y=UX$. Then
+
+$$
+\begin{aligned}
+\phi_Y(t)
+&=\int_\Omega e^{itY}\,dP\\
+&=\int_0^\infty\phi_X(ut)\,G(du)\\
+&=\int_0^\infty e^{-|ut|}\,G(du)\\
+&=\int_0^\infty e^{-|t|u}\,G(du),
+\end{aligned}
+$$
+
+where the last equality follows since $u\geq 0$.
+
+Therefore, (c) is the chf of $Y=UX$.
+
+Probabilistically, conditional on $U=u$, $Y$ follows a Cauchy distribution with location $0$ and scale $u$. Thus the distribution of $Y$ is a scale mixture of Cauchy distributions, where the scale parameter follows $G$.
+
+#### (d)
+
+Let $X$ be a random variable with chf $\phi$, and let $U$ be an independent positive random variable with distribution $G$.
+
+Define $Y=UX$. Then
+
+$$
+\begin{aligned}
+\phi_Y(t)
+&=\int_\Omega e^{itY}\,dP\\
+&=\int_0^\infty\int_{\mathbb R}
+e^{itxu}\,F_X(dx)\,G(du)\\
+&=\int_0^\infty\phi(ut)\,G(du).
+\end{aligned}
+$$
+
+Therefore, (d) is the chf of $Y=UX$.
+
+Probabilistically, this is a general scale mixture: first select a random scale $U$ according to $G$, then multiply an independent random variable $X$ by this scale.
+
+In particular, conditional on $U=u$,
+
+$$
+Y\mid U=u\overset{d}{=}uX.
+$$
+
+Hence
+
+$$
+P(Y\in A)
+=\int_0^\infty P(uX\in A)\,G(du)
+$$
+
+for every Borel set $A$.
+
+Parts (a), (b), and (c) are special cases of this general random-scaling construction.
+
+
+### Ex 41
+
+::: problem
+
+If $\phi_k$, $k\geq 0$, are chf's, then so is
+
+$$
+\sum_{k=0}^{\infty}p_k\phi_k(t)
+$$
+
+for any probability mass function $\{p_k,k\geq 0\}$.
+
+:::
+
+$\textbf{Answer:}$
+
+Since $\phi_k$ are chf's, denote their corresponding random variables as $X_k$, $k\geq 0$.
+
+Let $K$ be a non-negative integer-valued random variable with PMF $\{p_k,k\geq 0\}$, independent of the sequence $\{X_k,k\geq 0\}$.
+
+Define the random variable
+
+$$
+Y=X_K,
+$$
+
+that is, $Y=X_k$ when $K=k$.
+
+Then, using conditional expectation,
+
+$$
+\begin{aligned}
+\phi_Y(t)
+&=E[e^{itY}]\\
+&=E\left[E(e^{itX_K}\mid K)\right]\\
+&=\sum_{k=0}^{\infty}p_k
+E[e^{itX_k}\mid K=k]\\
+&=\sum_{k=0}^{\infty}p_kE[e^{itX_k}]\\
+&=\sum_{k=0}^{\infty}p_k\phi_k(t),
+\end{aligned}
+$$
+
+where the fourth equality follows from the independence of $K$ and $\{X_k\}$.
+
+Furthermore, since $|\phi_k(t)|\leq 1$,
+
+$$
+\sum_{k=0}^{\infty}|p_k\phi_k(t)|
+\leq\sum_{k=0}^{\infty}p_k=1.
+$$
+
+Thus the series is absolutely convergent.
+
+Therefore,
+
+$$
+\boxed{
+\sum_{k=0}^{\infty}p_k\phi_k(t)
+}
+$$
+
+is the chf of $Y=X_K$.
+
+Probabilistically, $Y$ is obtained by randomly selecting one of the distributions corresponding to $\phi_k$, with probability $p_k$. Thus the resulting distribution is a discrete mixture of the distributions of $X_k$.
+
+
+### Ex 23
+
+::: problem
+
+A complex valued function $\phi(\cdot)$ of a real variable is called non-negative definite if for every choice of integer $n$ and reals $t_1,\ldots,t_n$ and complex numbers $c_1,\ldots,c_n$, we have
+
+$$
+\sum_{r,s=1}^{n}\phi(t_r-t_s)c_r\overline{c_s}\geq 0.
+$$
+
+Show that every chf is non-negative definite.
+
+:::
+
+$\textbf{Answer:}$
+
+Let $\phi$ be the chf of a random variable $X$.
+
+Define the $n\times n$ matrix
+
+$$
+\Phi=\left(\phi(t_r-t_s)\right)_{r,s=1}^{n},
+$$
+
+and let $c=(c_1,\ldots,c_n)^T$ be any complex-valued vector.
+
+We need to show
+
+$$
+c^T\Phi\overline{c}\geq 0.
+$$
+
+Since $\phi$ is a chf,
+
+$$
+\phi(t_r-t_s)
+=\int_\Omega e^{i(t_r-t_s)X}\,dP.
+$$
+
+Define the random matrix
+
+$$
+E=\left(e^{i(t_r-t_s)X}\right)_{r,s=1}^{n}.
+$$
+
+Then $\Phi=E[E]$, where the expectation of the matrix is taken entrywise. Therefore,
+
+$$
+c^T\Phi\overline{c}
+=\int_\Omega c^TE\overline{c}\,dP.
+$$
+
+Now observe that
+
+$$
+e^{i(t_r-t_s)X}
+=e^{it_rX}e^{-it_sX}.
+$$
+
+Let
+
+$$
+e=(e^{it_1X},\ldots,e^{it_nX})
+$$
+
+be a random row vector.
+
+Then
+
+$$
+E=e^T\overline{e}.
+$$
+
+Consequently,
+
+$$
+\begin{aligned}
+c^TE\overline{c}
+&=c^Te^T\overline{e}\,\overline{c}\\
+&=(ec)\overline{(ec)}\\
+&=|ec|^2\\
+&\geq 0.
+\end{aligned}
+$$
+
+We also need to verify the integrability of $|ec|^2$.
+
+By the triangle inequality and $|e^{it_rX}|=1$,
+
+$$
+\begin{aligned}
+|ec|^2
+&=\left|\sum_{r=1}^{n}c_re^{it_rX}\right|^2\\
+&\leq
+\left(\sum_{r=1}^{n}|c_r||e^{it_rX}|\right)^2\\
+&=\left(\sum_{r=1}^{n}|c_r|\right)^2\\
+&<\infty.
+\end{aligned}
+$$
+
+Since $n$ is finite and each $c_r$ is a complex number, the upper bound is a finite constant.
+
+Hence
+
+$$
+0\leq E[|ec|^2]
+\leq\left(\sum_{r=1}^{n}|c_r|\right)^2
+<\infty.
+$$
+
+It follows that
+
+$$
+\begin{aligned}
+c^T\Phi\overline{c}
+&=\int_\Omega c^TE\overline{c}\,dP\\
+&=\int_\Omega |ec|^2\,dP\\
+&=E[|ec|^2]\\
+&\geq 0.
+\end{aligned}
+$$
+
+Therefore, for arbitrary $n$, $t_1,\ldots,t_n\in\mathbb R$ and $c_1,\ldots,c_n\in\mathbb C$,
+
+$$
+\boxed{
+\sum_{r,s=1}^{n}
+\phi(t_r-t_s)c_r\overline{c_s}\geq 0.
+}
+$$
+
+Thus every characteristic function is non-negative definite.
+
+

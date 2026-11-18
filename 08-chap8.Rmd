@@ -81,6 +81,43 @@ An important distinction is that Scheffé's lemma does **not** require the rando
 For example, in the discrete case, counting measure can be used as the common dominating measure, so probability mass functions can be treated as densities.
 
 
+I think this belongs in your Chapter 8 notes, especially alongside the Baby Skorohod Theorem.
+
+I would preserve your Cthulhu analogy rather than turn it into conventional mathematical prose. It captures both the motivation for convergence in distribution and the reason we construct a new probability space.
+
+### Summary 8.3
+#### A Note: The Cthulhus, Their Shadows, and Their Dummies
+
+I imagine random variables as Cthulhus, ancient beings living in some underlying probability space. We do not necessarily know how these Cthulhus behave, but we can investigate the shadows they cast on the real line — their distribution functions.
+
+If we know that the Cthulhus converge almost surely or in probability, then of course their shadows converge. But the convergence of their shadows does not tell us how the original Cthulhus behave. Different Cthulhus may cast exactly the same shadow.
+
+In practice, what we often know is only the convergence of these shadows, namely convergence in distribution. We cannot trace this convergence back to the original Cthulhus and conclude that they themselves converge.
+
+**This is where the Baby Skorohod Theorem becomes interesting.**
+
+Although we cannot recover the original Cthulhus from their shadows, we can construct dummies of them on the interval (0,1), using their inverse distribution functions.
+
+These dummies faithfully reproduce the individual shadows of the originals. Moreover, by constructing them on the same probability space using the same underlying coordinate, we can make the dummies converge almost surely.
+
+Of course, these dummies do not necessarily reproduce the joint behavior of the original Cthulhus. We have constructed a new relationship between them rather than discovered the original one.
+
+So the Baby Skorohod Theorem does not reveal how the ancient ones actually behave. Instead, it tells us that **from converging shadows, we can construct an alternative universe containing faithful dummies that converge almost surely.**
+
+We can then study these dummies to establish results about the distributions of the originals.
+
+One mathematical distinction I would particularly retain is:
+
+\\[ \underbrace{X_n\xrightarrow{d}X}\_{\text{Converging shadows}} \quad\Longrightarrow\quad \underbrace{ \begin{gathered} Y_n\overset d=X_n,\quad Y\overset d=X\\\ Y_n\xrightarrow{\mathrm{a.s.}}Y \end{gathered} }\_{\text{Faithful dummies with convergent behavior}} \\]
+
+But not necessarily
+
+\\[ X_n\xrightarrow{\mathrm{a.s.}}X. \\]
+
+
+
+
+
 ##  Exercises
 ### Ex 2
 ::: problem
@@ -12530,3 +12567,387 @@ $$
 u\notin C[-\infty,\infty].
 }
 $$
+
+### Ex 30
+::: problem
+
+Suppose $\{X_n,n\geq1\}$ are random variables and there exist normalizing
+constants $a_n>0$, $b_n\in\mathbb R$ such that
+
+$$
+\frac{X_n-b_n}{a_n}
+\Rightarrow Y,
+$$
+
+where $Y$ is non-degenerate. Assume further that for $\delta>0$,
+
+$$
+\sup_{n\geq1}
+E\left(
+\left|
+\frac{X_n-b_n}{a_n}
+\right|^{2+\delta}
+\right)
+<\infty.
+$$
+
+Show the mean and standard deviation can be used for centering and scaling:
+
+$$
+\frac{X_n-E(X_n)}
+{\sqrt{\operatorname{Var}(X_n)}}
+\Rightarrow Y',
+$$
+
+where $Y'$ is non-degenerate.
+
+It is enough for moment generating functions to converge:
+
+$$
+E\left(
+e^{y a_n^{-1}(X_n-b_n)}
+\right)
+\longrightarrow
+E(e^{yY}),
+$$
+
+for $y\in I$, an open interval containing $0$.
+
+:::
+
+$\textbf{Answer:}$
+
+Let
+
+$$
+Z_n
+=
+\frac{X_n-b_n}{a_n}.
+$$
+
+Then
+
+$$
+Z_n\Rightarrow Y
+$$
+
+and
+
+$$
+\sup_n E|Z_n|^{2+\delta}<\infty.
+$$
+
+We first show that the first two moments of $Z_n$ converge to those of $Y$.
+
+Since
+
+$$
+\sup_n E|Z_n|^{2+\delta}<\infty,
+$$
+
+we have
+
+$$
+\sup_n
+E\left[
+(Z_n^2)^{1+\delta/2}
+\right]
+=
+\sup_n E|Z_n|^{2+\delta}
+<\infty.
+$$
+
+Therefore $\{Z_n^2\}$ is uniformly integrable.
+
+Also,
+
+$$
+\sup_n E|Z_n|^{1+\delta/2}<\infty,
+$$
+
+so $\{Z_n\}$ is uniformly integrable as well.
+
+Since
+
+$$
+Z_n\Rightarrow Y,
+$$
+
+by the Skorohod representation theorem there exist random variables
+$Z_n^\#$ and $Y^\#$ on a common probability space such that
+
+$$
+Z_n^\#\overset{d}{=}Z_n,
+\qquad
+Y^\#\overset{d}{=}Y,
+$$
+
+and
+
+$$
+Z_n^\#\longrightarrow Y^\#
+\qquad\text{a.s.}
+$$
+
+Because $Z_n^\#$ and $Z_n$ have the same distribution,
+
+$$
+\sup_n E|Z_n^\#|^{2+\delta}
+=
+\sup_n E|Z_n|^{2+\delta}
+<\infty.
+$$
+
+Thus $\{Z_n^\#\}$ and $\{(Z_n^\#)^2\}$ are uniformly integrable.
+
+Therefore
+
+$$
+E(Z_n^\#)\longrightarrow E(Y^\#)
+$$
+
+and
+
+$$
+E\left[(Z_n^\#)^2\right]
+\longrightarrow
+E\left[(Y^\#)^2\right].
+$$
+
+Since the distributions are the same,
+
+$$
+\boxed{
+E(Z_n)\longrightarrow E(Y)
+}
+$$
+
+and
+
+$$
+\boxed{
+E(Z_n^2)\longrightarrow E(Y^2).
+}
+$$
+
+Hence
+
+$$
+\operatorname{Var}(Z_n)
+=
+E(Z_n^2)-[E(Z_n)]^2
+\longrightarrow
+E(Y^2)-[E(Y)]^2
+=
+\operatorname{Var}(Y).
+$$
+
+Since $Y$ is non-degenerate,
+
+$$
+\operatorname{Var}(Y)>0.
+$$
+
+Now
+
+$$
+X_n=a_nZ_n+b_n,
+$$
+
+so
+
+$$
+E(X_n)
+=
+a_nE(Z_n)+b_n
+$$
+
+and
+
+$$
+\operatorname{Var}(X_n)
+=
+a_n^2\operatorname{Var}(Z_n).
+$$
+
+Since $a_n>0$,
+
+$$
+\sqrt{\operatorname{Var}(X_n)}
+=
+a_n\sqrt{\operatorname{Var}(Z_n)}.
+$$
+
+Therefore
+
+$$
+\begin{aligned}
+\frac{X_n-E(X_n)}
+{\sqrt{\operatorname{Var}(X_n)}}
+&=
+\frac{
+a_nZ_n+b_n-
+\left(a_nE(Z_n)+b_n\right)
+}{
+a_n\sqrt{\operatorname{Var}(Z_n)}
+}\\
+&=
+\frac{
+Z_n-E(Z_n)
+}{
+\sqrt{\operatorname{Var}(Z_n)}
+}.
+\end{aligned}
+$$
+
+We have
+
+$$
+Z_n\Rightarrow Y,
+$$
+
+$$
+E(Z_n)\longrightarrow E(Y),
+$$
+
+and
+
+$$
+\operatorname{Var}(Z_n)
+\longrightarrow
+\operatorname{Var}(Y)>0.
+$$
+
+Thus, by Slutsky's theorem,
+
+$$
+\boxed{
+\frac{X_n-E(X_n)}
+{\sqrt{\operatorname{Var}(X_n)}}
+\Rightarrow
+\frac{Y-E(Y)}
+{\sqrt{\operatorname{Var}(Y)}}.
+}
+$$
+
+Hence we may take
+
+$$
+\boxed{
+Y'
+=
+\frac{Y-E(Y)}
+{\sqrt{\operatorname{Var}(Y)}}.
+}
+$$
+
+Since $Y$ is non-degenerate, $Y'$ is also non-degenerate.
+
+* Moment generating function condition
+
+Now suppose instead that, for every $y$ in an open interval $I$ containing
+$0$,
+
+$$
+E(e^{yZ_n})
+\longrightarrow
+E(e^{yY}).
+$$
+
+The Taylor expansion
+
+$$
+e^{yz}
+=
+1+yz+\frac{y^2z^2}{2}+\cdots
+$$
+
+shows why the behavior of the moment generating function near $0$ contains
+the first two moments.
+
+To justify this rigorously, choose $h>0$ such that
+
+$$
+[-h,h]\subset I.
+$$
+
+Since
+
+$$
+E(e^{hZ_n})\longrightarrow E(e^{hY})
+$$
+
+and
+
+$$
+E(e^{-hZ_n})\longrightarrow E(e^{-hY}),
+$$
+
+we have
+
+$$
+\sup_n E(e^{hZ_n})<\infty
+$$
+
+and
+
+$$
+\sup_n E(e^{-hZ_n})<\infty.
+$$
+
+Since
+
+$$
+e^{h|Z_n|}
+\leq
+e^{hZ_n}+e^{-hZ_n},
+$$
+
+it follows that
+
+$$
+\sup_n E(e^{h|Z_n|})<\infty.
+$$
+
+The exponential bound dominates every fixed polynomial power. In particular,
+
+$$
+\{Z_n\}
+\qquad\text{and}\qquad
+\{Z_n^2\}
+$$
+
+are uniformly integrable.
+
+Combining this with
+
+$$
+Z_n\Rightarrow Y
+$$
+
+gives
+
+$$
+E(Z_n)\longrightarrow E(Y)
+$$
+
+and
+
+$$
+E(Z_n^2)\longrightarrow E(Y^2).
+$$
+
+The preceding argument then applies unchanged, yielding
+
+$$
+\boxed{
+\frac{X_n-E(X_n)}
+{\sqrt{\operatorname{Var}(X_n)}}
+\Rightarrow
+\frac{Y-E(Y)}
+{\sqrt{\operatorname{Var}(Y)}}.
+}
+$$
+
+
+
