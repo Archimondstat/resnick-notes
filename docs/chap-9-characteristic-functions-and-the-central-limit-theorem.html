@@ -23,7 +23,7 @@
 <meta name="author" content="Zhanwen Peng" />
 
 
-<meta name="date" content="2026-11-24" />
+<meta name="date" content="2026-12-01" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -685,6 +685,13 @@
 <li class="chapter" data-level="" data-path="chap-9-characteristic-functions-and-the-central-limit-theorem.html"><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#summary-7"><i class="fa fa-check"></i>Summary</a>
 <ul>
 <li class="chapter" data-level="" data-path="chap-9-characteristic-functions-and-the-central-limit-theorem.html"><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#summary-of-theorem-9.5.1-uniqueness-theorem"><i class="fa fa-check"></i>Summary of Theorem 9.5.1 — Uniqueness Theorem</a></li>
+<li class="chapter" data-level="" data-path="chap-9-characteristic-functions-and-the-central-limit-theorem.html"><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#theorem-9.5.2-continuity-theorem-deeper-part"><i class="fa fa-check"></i>Theorem 9.5.2 — Continuity Theorem (Deeper Part)</a>
+<ul>
+<li class="chapter" data-level="" data-path="chap-9-characteristic-functions-and-the-central-limit-theorem.html"><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#what-we-have"><i class="fa fa-check"></i>What we have</a></li>
+<li class="chapter" data-level="" data-path="chap-9-characteristic-functions-and-the-central-limit-theorem.html"><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#what-we-want"><i class="fa fa-check"></i>What we want</a></li>
+<li class="chapter" data-level="" data-path="chap-9-characteristic-functions-and-the-central-limit-theorem.html"><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#proof-idea"><i class="fa fa-check"></i>Proof idea</a></li>
+<li class="chapter" data-level="" data-path="chap-9-characteristic-functions-and-the-central-limit-theorem.html"><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#summary-of-the-proof"><i class="fa fa-check"></i>Summary of the proof</a></li>
+</ul></li>
 </ul></li>
 <li class="chapter" data-level="" data-path="chap-9-characteristic-functions-and-the-central-limit-theorem.html"><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#exercises-4"><i class="fa fa-check"></i>Exercises</a>
 <ul>
@@ -724,6 +731,13 @@
 <li class="chapter" data-level="" data-path="chap-9-characteristic-functions-and-the-central-limit-theorem.html"><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#d-17"><i class="fa fa-check"></i>(d)</a></li>
 </ul></li>
 <li class="chapter" data-level="" data-path="chap-9-characteristic-functions-and-the-central-limit-theorem.html"><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#ex-33-4"><i class="fa fa-check"></i>Ex 33</a></li>
+<li class="chapter" data-level="" data-path="chap-9-characteristic-functions-and-the-central-limit-theorem.html"><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#ex-32-5"><i class="fa fa-check"></i>Ex 32</a>
+<ul>
+<li class="chapter" data-level="" data-path="chap-9-characteristic-functions-and-the-central-limit-theorem.html"><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#a-44"><i class="fa fa-check"></i>(a)</a></li>
+<li class="chapter" data-level="" data-path="chap-9-characteristic-functions-and-the-central-limit-theorem.html"><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#b-44"><i class="fa fa-check"></i>(b)</a></li>
+<li class="chapter" data-level="" data-path="chap-9-characteristic-functions-and-the-central-limit-theorem.html"><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#c-29"><i class="fa fa-check"></i>(c)</a></li>
+<li class="chapter" data-level="" data-path="chap-9-characteristic-functions-and-the-central-limit-theorem.html"><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#d-18"><i class="fa fa-check"></i>(d)</a></li>
+</ul></li>
 </ul></li>
 </ul></li>
 </ul>
@@ -813,6 +827,180 @@ P\left(\frac{N}{\sigma}+X\le x\right),
 \]</span></p>
 <p>where <span class="math inline">\(C_\sigma\)</span> is the corresponding constant.</p>
 <p>This is the idea when I pretend that I don’t know the Fourier inversion idea.</p>
+</div>
+<div id="theorem-9.5.2-continuity-theorem-deeper-part" class="section level3 hasAnchor">
+<h3>Theorem 9.5.2 — Continuity Theorem (Deeper Part)<a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#theorem-9.5.2-continuity-theorem-deeper-part" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div id="what-we-have" class="section level4 hasAnchor">
+<h4>What we have<a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#what-we-have" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<p>A sequence of random variables <span class="math inline">\(\{X_n\}\)</span>, with distribution functions <span class="math inline">\(\{F_n\}\)</span> and characteristic functions <span class="math inline">\(\{\phi_n\}\)</span>.</p>
+<p>Suppose that for every <span class="math inline">\(t\in\mathbb R\)</span>,</p>
+<p><span class="math display">\[
+\lim_{n\to\infty}\phi_n(t)=\phi_\infty(t),
+\]</span></p>
+<p>and <span class="math inline">\(\phi_\infty\)</span> is continuous at <span class="math inline">\(0\)</span>.</p>
+</div>
+<div id="what-we-want" class="section level4 hasAnchor">
+<h4>What we want<a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#what-we-want" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<p>There exists a proper distribution function <span class="math inline">\(F_\infty\)</span> such that</p>
+<p><span class="math display">\[
+F_n\Rightarrow F_\infty,
+\]</span></p>
+<p>and <span class="math inline">\(F_\infty\)</span> has <span class="math inline">\(\phi_\infty\)</span> as its characteristic function.</p>
+</div>
+<div id="proof-idea" class="section level4 hasAnchor">
+<h4>Proof idea<a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#proof-idea" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<p><strong>1. Some observations about <span class="math inline">\(\phi_\infty\)</span>.</strong></p>
+<p>Since we are talking about distribution functions of random variables, each <span class="math inline">\(F_n\)</span> is proper. Therefore,</p>
+<p><span class="math display">\[
+\phi_n(0)=1
+\]</span></p>
+<p>for every <span class="math inline">\(n\)</span>, so</p>
+<p><span class="math display">\[
+\phi_\infty(0)
+=
+\lim_{n\to\infty}\phi_n(0)
+=1.
+\]</span></p>
+<p>We do not need another assumption for this.</p>
+<p>Furthermore, since <span class="math inline">\(\phi_\infty\)</span> is continuous at <span class="math inline">\(0\)</span>,</p>
+<p><span class="math display">\[
+\lim_{t\to0}\phi_\infty(t)
+=
+\phi_\infty(0)
+=1.
+\]</span></p>
+<p>This property will be used to establish tightness.</p>
+<p><strong>2. Recall the Selection Theorem.</strong></p>
+<p>For our <span class="math inline">\(\{F_n\}\)</span>, it is uniformly bounded by <span class="math inline">\(1\)</span>.</p>
+<p>We can select a countable dense subset of <span class="math inline">\(\mathbb R\)</span>, such as <span class="math inline">\(\mathbb Q\)</span>, and use diagonalization to obtain a subsequence <span class="math inline">\(\{F_{n_k}\}\)</span> that converges at every <span class="math inline">\(a_j\in\mathbb Q\)</span>.</p>
+<p>Recall from the Selection Theorem (Theorem 9.6.1) that this procedure gives a subsequence converging, in the sense of the Selection Theorem, to some distribution function, which may be defective.</p>
+<p>But this alone does not guarantee that the limiting distribution function is proper, nor that the whole sequence converges.</p>
+<p><strong>3. Establish tightness and relative compactness.</strong></p>
+<p>The main idea in the book is first to show that <span class="math inline">\(\{F_n\}\)</span> is tight, using Lemma 9.6.3.</p>
+<p>The lemma connects the tails of <span class="math inline">\(F_n\)</span> with the characteristic functions <span class="math inline">\(\phi_n\)</span>.</p>
+<p>Since</p>
+<p><span class="math display">\[
+\lim_{t\to0}\phi_\infty(t)=1,
+\]</span></p>
+<p>the estimate in Lemma 9.6.3 allows us to establish tightness of <span class="math inline">\(\{F_n\}\)</span>.</p>
+<p>Then, by Prohorov’s theorem (Theorem 9.6.2),</p>
+<p><span class="math display">\[
+\{F_n\}\text{ is tight}
+\implies
+\{F_n\}\text{ is relatively compact}.
+\]</span></p>
+<p>Therefore, every subsequence of <span class="math inline">\(\{F_n\}\)</span> has a further subsequence that converges weakly to a proper distribution function.</p>
+<p>In particular, we can select a subsequence such that</p>
+<p><span class="math display">\[
+F_{n_k}\Rightarrow F_\infty,
+\]</span></p>
+<p>where <span class="math inline">\(F_\infty\)</span> is proper.</p>
+<p>We do not need to prove properness separately.</p>
+<p><strong>4. Identify the limiting characteristic function.</strong></p>
+<p>Since</p>
+<p><span class="math display">\[
+F_{n_k}\Rightarrow F_\infty,
+\]</span></p>
+<p>by the easy direction of the Continuity Theorem, we have</p>
+<p><span class="math display">\[
+\phi_{n_k}(t)\longrightarrow\phi_{F_\infty}(t).
+\]</span></p>
+<p>But from our original assumption,</p>
+<p><span class="math display">\[
+\phi_{n_k}(t)\longrightarrow\phi_\infty(t).
+\]</span></p>
+<p>Since the limit is unique,</p>
+<p><span class="math display">\[
+\phi_{F_\infty}(t)=\phi_\infty(t),
+\qquad t\in\mathbb R.
+\]</span></p>
+<p>Now consider any other weakly convergent subsequence, with limiting distribution function <span class="math inline">\(G\)</span>.</p>
+<p>By the same argument, <span class="math inline">\(G\)</span> also has <span class="math inline">\(\phi_\infty\)</span> as its characteristic function.</p>
+<p>By the Uniqueness Theorem (Theorem 9.5.1),</p>
+<p><span class="math display">\[
+G=F_\infty.
+\]</span></p>
+<p>Therefore, every weakly convergent subsequence of <span class="math inline">\(\{F_n\}\)</span> converges to the same proper distribution function <span class="math inline">\(F_\infty\)</span>.</p>
+<p><strong>5. Does the whole sequence converge?</strong></p>
+<p>What remains is to show that</p>
+<p><span class="math display">\[
+F_n\Rightarrow F_\infty.
+\]</span></p>
+<p>We already know that <span class="math inline">\(\{F_n\}\)</span> is relatively compact and that every weakly convergent subsequence has the same limit.</p>
+<p>Suppose</p>
+<p><span class="math display">\[
+F_n\not\Rightarrow F_\infty.
+\]</span></p>
+<p>Then, by the definition of convergence in distribution, there exist</p>
+<p><span class="math display">\[
+x\in C(F_\infty),\qquad \varepsilon&gt;0,
+\]</span></p>
+<p>and a subsequence <span class="math inline">\(\{F_{n_k}\}\)</span> such that</p>
+<p><span class="math display">\[
+|F_{n_k}(x)-F_\infty(x)|\geq\varepsilon
+\]</span></p>
+<p>for every <span class="math inline">\(k\)</span>.</p>
+<p>But <span class="math inline">\(\{F_{n_k}\}\)</span> is a subsequence of a relatively compact sequence, so it must have a further subsequence</p>
+<p><span class="math display">\[
+F_{n_{k_j}}\Rightarrow G.
+\]</span></p>
+<p>From Step 4, every convergent subsequence must have the same limit. Thus,</p>
+<p><span class="math display">\[
+G=F_\infty.
+\]</span></p>
+<p>Since <span class="math inline">\(x\in C(F_\infty)\)</span>,</p>
+<p><span class="math display">\[
+F_{n_{k_j}}(x)\longrightarrow F_\infty(x).
+\]</span></p>
+<p>This contradicts</p>
+<p><span class="math display">\[
+|F_{n_{k_j}}(x)-F_\infty(x)|\geq\varepsilon.
+\]</span></p>
+<p>Therefore,</p>
+<p><span class="math display">\[
+\boxed{F_n\Rightarrow F_\infty.}
+\]</span></p>
+</div>
+<div id="summary-of-the-proof" class="section level4 hasAnchor">
+<h4>Summary of the proof<a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#summary-of-the-proof" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<p>The Selection Theorem provides the initial mechanism for extracting a convergent subsequence, but the limit may be defective.</p>
+<p>The continuity of <span class="math inline">\(\phi_\infty\)</span> at <span class="math inline">\(0\)</span>, together with Lemma 9.6.3, allows us to establish tightness.</p>
+<p>Then Prohorov’s theorem gives relative compactness, ensuring that every subsequence has a further weakly convergent subsequence with a proper limit.</p>
+<p>By the easy direction of the Continuity Theorem and the Uniqueness Theorem, every such subsequential limit must be the same distribution function.</p>
+<p>Finally, since every subsequence has a further subsequence converging to this same limit, the whole sequence must converge.</p>
+<p>Thus, the main route is</p>
+<p><span class="math display">\[
+\begin{gathered}
+\text{Selection Theorem}
+\\
+\downarrow
+\\
+\text{Existence of subsequential limits}
+\\[6pt]
+\text{Continuity at }0+\text{ Lemma 9.6.3}
+\\
+\downarrow
+\\
+\text{Tightness}
+\\
+\downarrow
+\\
+\text{Relative compactness (Prohorov)}
+\\
+\downarrow
+\\
+\text{Proper subsequential limits}
+\\
+\downarrow
+\\
+\text{Uniqueness of subsequential limits}
+\\
+\downarrow
+\\
+F_n\Rightarrow F_\infty.
+\end{gathered}
+\]</span></p>
+</div>
 </div>
 </div>
 <div id="exercises-4" class="section level2 hasAnchor">
@@ -2531,7 +2719,255 @@ a_nX_n+b_n\Rightarrow aX+b.
 }
 \]</span></p>
 <p>This completes the proof.</p>
+</div>
+<div id="ex-32-5" class="section level3 hasAnchor">
+<h3>Ex 32<a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#ex-32-5" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div class="problem">
+<p>Suppose <span class="math inline">\(X\)</span> has chf</p>
+<p><span class="math display">\[
+\phi(t)=\frac{3\sin t}{t^3}-\frac{3\cos t}{t^2},
+\qquad t\ne0.
+\]</span></p>
+<ol style="list-style-type: lower-alpha">
+<li><p>Why is <span class="math inline">\(X\)</span> symmetric?</p></li>
+<li><p>Why is the distribution of <span class="math inline">\(X\)</span> absolutely continuous?</p></li>
+<li><p>Why is <span class="math inline">\(P[|X|&gt;1]=0\)</span>?</p></li>
+<li><p>Show</p></li>
+</ol>
+<p><span class="math display">\[
+E(X^{2n})=\frac{3}{(2n+1)(2n+3)}.
+\]</span></p>
+<p>(Try expanding <span class="math inline">\(\phi(t)\)</span>.)</p>
+</div>
+<p><span class="math inline">\(\textbf{Answer:}\)</span></p>
+<div id="a-44" class="section level4 hasAnchor">
+<h4>(a)<a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#a-44" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<p>First, we consider the behavior of <span class="math inline">\(\phi(t)\)</span> near <span class="math inline">\(t=0\)</span>.</p>
+<p>Recall the Taylor expansions</p>
+<p><span class="math display">\[
+\sin t=t-\frac{t^3}{3!}+O(t^5)
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+\cos t=1-\frac{t^2}{2!}+O(t^4).
+\]</span></p>
+<p>Therefore,</p>
+<p><span class="math display">\[
+\begin{aligned}
+\sin t-t\cos t
+&amp;=t-\frac{t^3}{6}
+-t\left(1-\frac{t^2}{2}\right)+O(t^5)\\
+&amp;=\frac{t^3}{3}+O(t^5).
+\end{aligned}
+\]</span></p>
+<p>Hence,</p>
+<p><span class="math display">\[
+\begin{aligned}
+\lim_{t\to0}\phi(t)
+&amp;=\lim_{t\to0}
+\frac{3(\sin t-t\cos t)}{t^3}\\
+&amp;=1.
+\end{aligned}
+\]</span></p>
+<p>Thus <span class="math inline">\(\phi\)</span> has a continuous extension at <span class="math inline">\(t=0\)</span>, where <span class="math inline">\(\phi(0)=1\)</span>.</p>
+<p>Furthermore, <span class="math inline">\(\phi(t)\)</span> is real-valued and even, since</p>
+<p><span class="math display">\[
+\phi(-t)=\phi(t).
+\]</span></p>
+<p>For a characteristic function, we have</p>
+<p><span class="math display">\[
+\phi_{-X}(t)=\phi_X(-t)
+=\overline{\phi_X(t)}.
+\]</span></p>
+<p>Since <span class="math inline">\(\phi_X\)</span> is real-valued and even,</p>
+<p><span class="math display">\[
+\phi_{-X}(t)=\phi_X(t).
+\]</span></p>
+<p>By the uniqueness theorem for characteristic functions,</p>
+<p><span class="math display">\[
+\boxed{X\overset{d}{=}-X.}
+\]</span></p>
+<p>Therefore, <span class="math inline">\(X\)</span> is symmetric.</p>
+</div>
+<div id="b-44" class="section level4 hasAnchor">
+<h4>(b)<a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#b-44" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<p>We want to show that <span class="math inline">\(\phi\in L^1(\mathbb R)\)</span>.</p>
+<p>From (a), <span class="math inline">\(\phi\)</span> is continuous at <span class="math inline">\(0\)</span> and hence bounded on <span class="math inline">\([-1,1]\)</span>. Therefore,</p>
+<p><span class="math display">\[
+\int_{-1}^1|\phi(t)|\,dt&lt;\infty.
+\]</span></p>
+<p>For <span class="math inline">\(|t|&gt;1\)</span>, we have</p>
+<p><span class="math display">\[
+\begin{aligned}
+|\phi(t)|
+&amp;=\left|
+\frac{3\sin t}{t^3}
+-\frac{3\cos t}{t^2}
+\right|\\
+&amp;\leq
+\frac{3}{|t|^3}
++\frac{3}{t^2}.
+\end{aligned}
+\]</span></p>
+<p>Since</p>
+<p><span class="math display">\[
+\int_{\{|t|&gt;1\}}
+\left(\frac{3}{|t|^3}+\frac{3}{t^2}\right)dt
+&lt;\infty,
+\]</span></p>
+<p>we conclude that</p>
+<p><span class="math display">\[
+\phi\in L^1(\mathbb R).
+\]</span></p>
+<p>Therefore, by Corollary 9.5.1, <span class="math inline">\(X\)</span> has a bounded continuous density given by</p>
+<p><span class="math display">\[
+f(x)=\frac{1}{2\pi}
+\int_{\mathbb R}e^{-itx}\phi(t)\,dt.
+\]</span></p>
+<p>Hence, the distribution of <span class="math inline">\(X\)</span> is absolutely continuous.</p>
+</div>
+<div id="c-29" class="section level4 hasAnchor">
+<h4>(c)<a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#c-29" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<p>We identify the density of <span class="math inline">\(X\)</span> by constructing a candidate density whose chf equals <span class="math inline">\(\phi\)</span>.</p>
+<p>Consider</p>
+<p><span class="math display">\[
+I(t)=\int_{-1}^1(1-x^2)e^{itx}\,dx.
+\]</span></p>
+<p>For <span class="math inline">\(t\ne0\)</span>, integration by parts gives</p>
+<p><span class="math display">\[
+\begin{aligned}
+I(t)
+&amp;=\left[
+(1-x^2)\frac{e^{itx}}{it}
+\right]_{-1}^1
++\frac{2}{it}\int_{-1}^1xe^{itx}\,dx\\
+&amp;=\frac{2}{it}\int_{-1}^1xe^{itx}\,dx,
+\end{aligned}
+\]</span></p>
+<p>since <span class="math inline">\(1-x^2=0\)</span> at <span class="math inline">\(x=\pm1\)</span>.</p>
+<p>Applying integration by parts again,</p>
+<p><span class="math display">\[
+\begin{aligned}
+\int_{-1}^1xe^{itx}\,dx
+&amp;=\left[\frac{xe^{itx}}{it}\right]_{-1}^1
+-\frac1{it}\int_{-1}^1e^{itx}\,dx\\
+&amp;=\frac{e^{it}+e^{-it}}{it}
+-\frac{e^{it}-e^{-it}}{(it)^2}.
+\end{aligned}
+\]</span></p>
+<p>Consequently,</p>
+<p><span class="math display">\[
+\begin{aligned}
+I(t)
+&amp;=\frac{2(e^{it}+e^{-it})}{(it)^2}
+-\frac{2(e^{it}-e^{-it})}{(it)^3}.
+\end{aligned}
+\]</span></p>
+<p>Using Euler’s formula,</p>
+<p><span class="math display">\[
+e^{it}+e^{-it}=2\cos t
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+e^{it}-e^{-it}=2i\sin t,
+\]</span></p>
+<p>we obtain</p>
+<p><span class="math display">\[
+\begin{aligned}
+I(t)
+&amp;=-\frac{4\cos t}{t^2}
++\frac{4\sin t}{t^3}\\
+&amp;=\frac{4(\sin t-t\cos t)}{t^3}.
+\end{aligned}
+\]</span></p>
+<p>Comparing this with the given characteristic function,</p>
+<p><span class="math display">\[
+\phi(t)=\frac{3(\sin t-t\cos t)}{t^3},
+\]</span></p>
+<p>we have</p>
+<p><span class="math display">\[
+\phi(t)=\frac34 I(t).
+\]</span></p>
+<p>This equality also holds at <span class="math inline">\(t=0\)</span>, since <span class="math inline">\(I(0)=4/3\)</span> and <span class="math inline">\(\phi(0)=1\)</span>.</p>
+<p>Thus</p>
+<p><span class="math display">\[
+\phi(t)=\int_{-1}^1
+e^{itx}\frac34(1-x^2)\,dx.
+\]</span></p>
+<p>This suggests the candidate density</p>
+<p><span class="math display">\[
+f(x)=\frac34(1-x^2)1_{[-1,1]}(x).
+\]</span></p>
+<p>We verify that <span class="math inline">\(f\)</span> is a probability density.</p>
+<p>First, since <span class="math inline">\(1-x^2\geq0\)</span> for <span class="math inline">\(x\in[-1,1]\)</span>,</p>
+<p><span class="math display">\[
+f(x)\geq0,\qquad\forall x\in\mathbb R.
+\]</span></p>
+<p>Furthermore,</p>
+<p><span class="math display">\[
+\begin{aligned}
+\int_{\mathbb R}f(x)\,dx
+&amp;=\frac34\int_{-1}^1(1-x^2)\,dx\\
+&amp;=\frac34\left[x-\frac{x^3}{3}\right]_{-1}^1\\
+&amp;=\frac34\left(\frac23+\frac23\right)\\
+&amp;=1.
+\end{aligned}
+\]</span></p>
+<p>Therefore, <span class="math inline">\(f\)</span> is a probability density.</p>
+<p>Since the chf corresponding to <span class="math inline">\(f\)</span> is exactly <span class="math inline">\(\phi\)</span>, by the uniqueness theorem for characteristic functions, <span class="math inline">\(X\)</span> has density <span class="math inline">\(f\)</span>.</p>
+<p>Consequently,</p>
+<p><span class="math display">\[
+\begin{aligned}
+P(|X|&gt;1)
+&amp;=\int_{\{|x|&gt;1\}}f(x)\,dx\\
+&amp;=0,
+\end{aligned}
+\]</span></p>
+<p>because <span class="math inline">\(f(x)=0\)</span> outside <span class="math inline">\([-1,1]\)</span>.</p>
+<p>Hence,</p>
+<p><span class="math display">\[
+\boxed{P(|X|&gt;1)=0.}
+\]</span></p>
+</div>
+<div id="d-18" class="section level4 hasAnchor">
+<h4>(d)<a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#d-18" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<p>From (c), we know that <span class="math inline">\(X\)</span> has density</p>
+<p><span class="math display">\[
+f(x)=\frac34(1-x^2)1_{[-1,1]}(x).
+\]</span></p>
+<p>Since <span class="math inline">\(|X|\leq1\)</span> almost surely, all moments of <span class="math inline">\(X\)</span> exist.</p>
+<p>For any nonnegative integer <span class="math inline">\(n\)</span>,</p>
+<p><span class="math display">\[
+\begin{aligned}
+E[X^{2n}]
+&amp;=\int_{\mathbb R}x^{2n}f(x)\,dx\\
+&amp;=\frac34\int_{-1}^1x^{2n}(1-x^2)\,dx\\
+&amp;=\frac34\int_{-1}^1
+(x^{2n}-x^{2n+2})\,dx\\
+&amp;=\frac34\left[
+\frac{x^{2n+1}}{2n+1}
+-\frac{x^{2n+3}}{2n+3}
+\right]_{-1}^1\\
+&amp;=\frac34\left[
+\frac{2}{2n+1}-\frac{2}{2n+3}
+\right]\\
+&amp;=\frac32
+\left[
+\frac{(2n+3)-(2n+1)}
+{(2n+1)(2n+3)}
+\right]\\
+&amp;=\frac{3}{(2n+1)(2n+3)}.
+\end{aligned}
+\]</span></p>
+<p>Therefore,</p>
+<p><span class="math display">\[
+\boxed{
+E[X^{2n}]=\frac{3}{(2n+1)(2n+3)}.
+}
+\]</span></p>
+<p>This completes the proof.</p>
 
+</div>
 </div>
 </div>
 </div>

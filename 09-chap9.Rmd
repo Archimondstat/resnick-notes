@@ -97,6 +97,251 @@ where $C_\sigma$ is the corresponding constant.
 
 This is the idea when I pretend that I don't know the Fourier inversion idea.
 
+### Theorem 9.5.2 — Continuity Theorem (Deeper Part)
+
+#### What we have
+
+A sequence of random variables $\{X_n\}$, with distribution functions $\{F_n\}$ and characteristic functions $\{\phi_n\}$.
+
+Suppose that for every $t\in\mathbb R$,
+
+$$
+\lim_{n\to\infty}\phi_n(t)=\phi_\infty(t),
+$$
+
+and $\phi_\infty$ is continuous at $0$.
+
+#### What we want
+
+There exists a proper distribution function $F_\infty$ such that
+
+$$
+F_n\Rightarrow F_\infty,
+$$
+
+and $F_\infty$ has $\phi_\infty$ as its characteristic function.
+
+#### Proof idea
+
+**1. Some observations about $\phi_\infty$.**
+
+Since we are talking about distribution functions of random variables, each $F_n$ is proper. Therefore,
+
+$$
+\phi_n(0)=1
+$$
+
+for every $n$, so
+
+$$
+\phi_\infty(0)
+=
+\lim_{n\to\infty}\phi_n(0)
+=1.
+$$
+
+We do not need another assumption for this.
+
+Furthermore, since $\phi_\infty$ is continuous at $0$,
+
+$$
+\lim_{t\to0}\phi_\infty(t)
+=
+\phi_\infty(0)
+=1.
+$$
+
+This property will be used to establish tightness.
+
+**2. Recall the Selection Theorem.**
+
+For our $\{F_n\}$, it is uniformly bounded by $1$.
+
+We can select a countable dense subset of $\mathbb R$, such as $\mathbb Q$, and use diagonalization to obtain a subsequence $\{F_{n_k}\}$ that converges at every $a_j\in\mathbb Q$.
+
+Recall from the Selection Theorem (Theorem 9.6.1) that this procedure gives a subsequence converging, in the sense of the Selection Theorem, to some distribution function, which may be defective.
+
+But this alone does not guarantee that the limiting distribution function is proper, nor that the whole sequence converges.
+
+**3. Establish tightness and relative compactness.**
+
+The main idea in the book is first to show that $\{F_n\}$ is tight, using Lemma 9.6.3.
+
+The lemma connects the tails of $F_n$ with the characteristic functions $\phi_n$.
+
+Since
+
+$$
+\lim_{t\to0}\phi_\infty(t)=1,
+$$
+
+the estimate in Lemma 9.6.3 allows us to establish tightness of $\{F_n\}$.
+
+Then, by Prohorov's theorem (Theorem 9.6.2),
+
+$$
+\{F_n\}\text{ is tight}
+\implies
+\{F_n\}\text{ is relatively compact}.
+$$
+
+Therefore, every subsequence of $\{F_n\}$ has a further subsequence that converges weakly to a proper distribution function.
+
+In particular, we can select a subsequence such that
+
+$$
+F_{n_k}\Rightarrow F_\infty,
+$$
+
+where $F_\infty$ is proper.
+
+We do not need to prove properness separately.
+
+**4. Identify the limiting characteristic function.**
+
+Since
+
+$$
+F_{n_k}\Rightarrow F_\infty,
+$$
+
+by the easy direction of the Continuity Theorem, we have
+
+$$
+\phi_{n_k}(t)\longrightarrow\phi_{F_\infty}(t).
+$$
+
+But from our original assumption,
+
+$$
+\phi_{n_k}(t)\longrightarrow\phi_\infty(t).
+$$
+
+Since the limit is unique,
+
+$$
+\phi_{F_\infty}(t)=\phi_\infty(t),
+\qquad t\in\mathbb R.
+$$
+
+Now consider any other weakly convergent subsequence, with limiting distribution function $G$.
+
+By the same argument, $G$ also has $\phi_\infty$ as its characteristic function.
+
+By the Uniqueness Theorem (Theorem 9.5.1),
+
+$$
+G=F_\infty.
+$$
+
+Therefore, every weakly convergent subsequence of $\{F_n\}$ converges to the same proper distribution function $F_\infty$.
+
+**5. Does the whole sequence converge?**
+
+What remains is to show that
+
+$$
+F_n\Rightarrow F_\infty.
+$$
+
+We already know that $\{F_n\}$ is relatively compact and that every weakly convergent subsequence has the same limit.
+
+Suppose
+
+$$
+F_n\not\Rightarrow F_\infty.
+$$
+
+Then, by the definition of convergence in distribution, there exist
+
+$$
+x\in C(F_\infty),\qquad \varepsilon>0,
+$$
+
+and a subsequence $\{F_{n_k}\}$ such that
+
+$$
+|F_{n_k}(x)-F_\infty(x)|\geq\varepsilon
+$$
+
+for every $k$.
+
+But $\{F_{n_k}\}$ is a subsequence of a relatively compact sequence, so it must have a further subsequence
+
+$$
+F_{n_{k_j}}\Rightarrow G.
+$$
+
+From Step 4, every convergent subsequence must have the same limit. Thus,
+
+$$
+G=F_\infty.
+$$
+
+Since $x\in C(F_\infty)$,
+
+$$
+F_{n_{k_j}}(x)\longrightarrow F_\infty(x).
+$$
+
+This contradicts
+
+$$
+|F_{n_{k_j}}(x)-F_\infty(x)|\geq\varepsilon.
+$$
+
+Therefore,
+
+$$
+\boxed{F_n\Rightarrow F_\infty.}
+$$
+
+#### Summary of the proof
+
+The Selection Theorem provides the initial mechanism for extracting a convergent subsequence, but the limit may be defective.
+
+The continuity of $\phi_\infty$ at $0$, together with Lemma 9.6.3, allows us to establish tightness.
+
+Then Prohorov's theorem gives relative compactness, ensuring that every subsequence has a further weakly convergent subsequence with a proper limit.
+
+By the easy direction of the Continuity Theorem and the Uniqueness Theorem, every such subsequential limit must be the same distribution function.
+
+Finally, since every subsequence has a further subsequence converging to this same limit, the whole sequence must converge.
+
+Thus, the main route is
+
+$$
+\begin{gathered}
+\text{Selection Theorem}
+\\
+\downarrow
+\\
+\text{Existence of subsequential limits}
+\\[6pt]
+\text{Continuity at }0+\text{ Lemma 9.6.3}
+\\
+\downarrow
+\\
+\text{Tightness}
+\\
+\downarrow
+\\
+\text{Relative compactness (Prohorov)}
+\\
+\downarrow
+\\
+\text{Proper subsequential limits}
+\\
+\downarrow
+\\
+\text{Uniqueness of subsequential limits}
+\\
+\downarrow
+\\
+F_n\Rightarrow F_\infty.
+\end{gathered}
+$$
+
 
 ##  Exercises
 
@@ -2398,3 +2643,334 @@ a_nX_n+b_n\Rightarrow aX+b.
 $$
 
 This completes the proof.
+
+
+### Ex 32
+
+::: problem
+
+Suppose $X$ has chf
+
+$$
+\phi(t)=\frac{3\sin t}{t^3}-\frac{3\cos t}{t^2},
+\qquad t\ne0.
+$$
+
+(a) Why is $X$ symmetric?
+
+(b) Why is the distribution of $X$ absolutely continuous?
+
+(c) Why is $P[|X|>1]=0$?
+
+(d) Show
+
+$$
+E(X^{2n})=\frac{3}{(2n+1)(2n+3)}.
+$$
+
+(Try expanding $\phi(t)$.)
+
+:::
+
+$\textbf{Answer:}$
+
+#### (a)
+
+First, we consider the behavior of $\phi(t)$ near $t=0$.
+
+Recall the Taylor expansions
+
+$$
+\sin t=t-\frac{t^3}{3!}+O(t^5)
+$$
+
+and
+
+$$
+\cos t=1-\frac{t^2}{2!}+O(t^4).
+$$
+
+Therefore,
+
+$$
+\begin{aligned}
+\sin t-t\cos t
+&=t-\frac{t^3}{6}
+-t\left(1-\frac{t^2}{2}\right)+O(t^5)\\
+&=\frac{t^3}{3}+O(t^5).
+\end{aligned}
+$$
+
+Hence,
+
+$$
+\begin{aligned}
+\lim_{t\to0}\phi(t)
+&=\lim_{t\to0}
+\frac{3(\sin t-t\cos t)}{t^3}\\
+&=1.
+\end{aligned}
+$$
+
+Thus $\phi$ has a continuous extension at $t=0$, where $\phi(0)=1$.
+
+Furthermore, $\phi(t)$ is real-valued and even, since
+
+$$
+\phi(-t)=\phi(t).
+$$
+
+For a characteristic function, we have
+
+$$
+\phi_{-X}(t)=\phi_X(-t)
+=\overline{\phi_X(t)}.
+$$
+
+Since $\phi_X$ is real-valued and even,
+
+$$
+\phi_{-X}(t)=\phi_X(t).
+$$
+
+By the uniqueness theorem for characteristic functions,
+
+$$
+\boxed{X\overset{d}{=}-X.}
+$$
+
+Therefore, $X$ is symmetric.
+
+#### (b)
+
+We want to show that $\phi\in L^1(\mathbb R)$.
+
+From (a), $\phi$ is continuous at $0$ and hence bounded on $[-1,1]$. Therefore,
+
+$$
+\int_{-1}^1|\phi(t)|\,dt<\infty.
+$$
+
+For $|t|>1$, we have
+
+$$
+\begin{aligned}
+|\phi(t)|
+&=\left|
+\frac{3\sin t}{t^3}
+-\frac{3\cos t}{t^2}
+\right|\\
+&\leq
+\frac{3}{|t|^3}
++\frac{3}{t^2}.
+\end{aligned}
+$$
+
+Since
+
+$$
+\int_{\{|t|>1\}}
+\left(\frac{3}{|t|^3}+\frac{3}{t^2}\right)dt
+<\infty,
+$$
+
+we conclude that
+
+$$
+\phi\in L^1(\mathbb R).
+$$
+
+Therefore, by Corollary 9.5.1, $X$ has a bounded continuous density given by
+
+$$
+f(x)=\frac{1}{2\pi}
+\int_{\mathbb R}e^{-itx}\phi(t)\,dt.
+$$
+
+Hence, the distribution of $X$ is absolutely continuous.
+
+#### (c)
+
+We identify the density of $X$ by constructing a candidate density whose chf equals $\phi$.
+
+Consider
+
+$$
+I(t)=\int_{-1}^1(1-x^2)e^{itx}\,dx.
+$$
+
+For $t\ne0$, integration by parts gives
+
+$$
+\begin{aligned}
+I(t)
+&=\left[
+(1-x^2)\frac{e^{itx}}{it}
+\right]_{-1}^1
++\frac{2}{it}\int_{-1}^1xe^{itx}\,dx\\
+&=\frac{2}{it}\int_{-1}^1xe^{itx}\,dx,
+\end{aligned}
+$$
+
+since $1-x^2=0$ at $x=\pm1$.
+
+Applying integration by parts again,
+
+$$
+\begin{aligned}
+\int_{-1}^1xe^{itx}\,dx
+&=\left[\frac{xe^{itx}}{it}\right]_{-1}^1
+-\frac1{it}\int_{-1}^1e^{itx}\,dx\\
+&=\frac{e^{it}+e^{-it}}{it}
+-\frac{e^{it}-e^{-it}}{(it)^2}.
+\end{aligned}
+$$
+
+Consequently,
+
+$$
+\begin{aligned}
+I(t)
+&=\frac{2(e^{it}+e^{-it})}{(it)^2}
+-\frac{2(e^{it}-e^{-it})}{(it)^3}.
+\end{aligned}
+$$
+
+Using Euler's formula,
+
+$$
+e^{it}+e^{-it}=2\cos t
+$$
+
+and
+
+$$
+e^{it}-e^{-it}=2i\sin t,
+$$
+
+we obtain
+
+$$
+\begin{aligned}
+I(t)
+&=-\frac{4\cos t}{t^2}
++\frac{4\sin t}{t^3}\\
+&=\frac{4(\sin t-t\cos t)}{t^3}.
+\end{aligned}
+$$
+
+Comparing this with the given characteristic function,
+
+$$
+\phi(t)=\frac{3(\sin t-t\cos t)}{t^3},
+$$
+
+we have
+
+$$
+\phi(t)=\frac34 I(t).
+$$
+
+This equality also holds at $t=0$, since $I(0)=4/3$ and $\phi(0)=1$.
+
+Thus
+
+$$
+\phi(t)=\int_{-1}^1
+e^{itx}\frac34(1-x^2)\,dx.
+$$
+
+This suggests the candidate density
+
+$$
+f(x)=\frac34(1-x^2)1_{[-1,1]}(x).
+$$
+
+We verify that $f$ is a probability density.
+
+First, since $1-x^2\geq0$ for $x\in[-1,1]$,
+
+$$
+f(x)\geq0,\qquad\forall x\in\mathbb R.
+$$
+
+Furthermore,
+
+$$
+\begin{aligned}
+\int_{\mathbb R}f(x)\,dx
+&=\frac34\int_{-1}^1(1-x^2)\,dx\\
+&=\frac34\left[x-\frac{x^3}{3}\right]_{-1}^1\\
+&=\frac34\left(\frac23+\frac23\right)\\
+&=1.
+\end{aligned}
+$$
+
+Therefore, $f$ is a probability density.
+
+Since the chf corresponding to $f$ is exactly $\phi$, by the uniqueness theorem for characteristic functions, $X$ has density $f$.
+
+Consequently,
+
+$$
+\begin{aligned}
+P(|X|>1)
+&=\int_{\{|x|>1\}}f(x)\,dx\\
+&=0,
+\end{aligned}
+$$
+
+because $f(x)=0$ outside $[-1,1]$.
+
+Hence,
+
+$$
+\boxed{P(|X|>1)=0.}
+$$
+
+#### (d)
+
+From (c), we know that $X$ has density
+
+$$
+f(x)=\frac34(1-x^2)1_{[-1,1]}(x).
+$$
+
+Since $|X|\leq1$ almost surely, all moments of $X$ exist.
+
+For any nonnegative integer $n$,
+
+$$
+\begin{aligned}
+E[X^{2n}]
+&=\int_{\mathbb R}x^{2n}f(x)\,dx\\
+&=\frac34\int_{-1}^1x^{2n}(1-x^2)\,dx\\
+&=\frac34\int_{-1}^1
+(x^{2n}-x^{2n+2})\,dx\\
+&=\frac34\left[
+\frac{x^{2n+1}}{2n+1}
+-\frac{x^{2n+3}}{2n+3}
+\right]_{-1}^1\\
+&=\frac34\left[
+\frac{2}{2n+1}-\frac{2}{2n+3}
+\right]\\
+&=\frac32
+\left[
+\frac{(2n+3)-(2n+1)}
+{(2n+1)(2n+3)}
+\right]\\
+&=\frac{3}{(2n+1)(2n+3)}.
+\end{aligned}
+$$
+
+Therefore,
+
+$$
+\boxed{
+E[X^{2n}]=\frac{3}{(2n+1)(2n+3)}.
+}
+$$
+
+This completes the proof.
+
+
