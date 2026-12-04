@@ -2974,3 +2974,1533 @@ $$
 This completes the proof.
 
 
+
+### Ex 6
+
+::: problem
+
+(a) Suppose $X_n$ has a uniform distribution on $(-n,n)$. Find the chf of $X_n$.
+
+(b) Show $\lim_{n\to\infty}\phi_n(t)$ exists.
+
+(c) Is there a proper, non-degenerate random variable $X_0$ such that
+
+$$
+X_n\Rightarrow X_0?
+$$
+
+Why or why not? What does this say about the continuity theorem for characteristic functions?
+
+:::
+
+$\textbf{Answer:}$
+
+#### (a)
+
+Since $X_n\sim U(-n,n)$, its density is
+
+$$
+f_n(x)=\frac{1}{2n}1_{(-n,n)}(x).
+$$
+
+Therefore, for $t\ne0$, the chf of $X_n$ is
+
+$$
+\begin{aligned}
+\phi_n(t)
+&=E[e^{itX_n}]\\
+&=\int_{-n}^n e^{itx}\frac{1}{2n}\,dx\\
+&=\frac{1}{2n}\left[\frac{e^{itx}}{it}\right]_{-n}^n\\
+&=\frac{e^{int}-e^{-int}}{2nit}\\
+&=\frac{2i\sin(nt)}{2nit}\\
+&=\frac{\sin(nt)}{nt}.
+\end{aligned}
+$$
+
+For $t=0$, we have
+
+$$
+\phi_n(0)=E[e^0]=1.
+$$
+
+Thus,
+
+$$
+\boxed{
+\phi_n(t)=
+\begin{cases}
+\dfrac{\sin(nt)}{nt},&t\ne0,\\[6pt]
+1,&t=0.
+\end{cases}
+}
+$$
+
+#### (b)
+
+For every fixed $t\ne0$, we have
+
+$$
+\begin{aligned}
+|\phi_n(t)|
+&=\left|\frac{\sin(nt)}{nt}\right|\\
+&\leq\frac{1}{n|t|}\\
+&\longrightarrow0
+\qquad(n\to\infty).
+\end{aligned}
+$$
+
+For $t=0$,
+
+$$
+\phi_n(0)=1,\qquad\forall n\geq1.
+$$
+
+Therefore, the pointwise limit exists for every $t\in\mathbb R$ and is given by
+
+$$
+\boxed{
+\phi_0(t):=\lim_{n\to\infty}\phi_n(t)
+=
+\begin{cases}
+1,&t=0,\\
+0,&t\ne0.
+\end{cases}
+}
+$$
+
+#### (c)
+
+Suppose, for contradiction, that there exists a proper random variable $X_0$ such that
+
+$$
+X_n\Rightarrow X_0.
+$$
+
+By the continuity theorem for characteristic functions, we must have
+
+$$
+\phi_n(t)\to\phi_{X_0}(t),
+\qquad\forall t\in\mathbb R.
+$$
+
+However, from (b),
+
+$$
+\lim_{n\to\infty}\phi_n(t)=
+\begin{cases}
+1,&t=0,\\
+0,&t\ne0.
+\end{cases}
+$$
+
+Therefore,
+
+$$
+\phi_{X_0}(t)=
+\begin{cases}
+1,&t=0,\\
+0,&t\ne0.
+\end{cases}
+$$
+
+But this function is not continuous at $t=0$, since
+
+$$
+\lim_{t\to0,\ t\ne0}\phi_{X_0}(t)=0
+\ne1=\phi_{X_0}(0).
+$$
+
+Recall that every characteristic function is continuous at $0$.
+
+This is a contradiction.
+
+Therefore, there is no proper random variable $X_0$ such that $X_n\Rightarrow X_0$.
+
+In particular, there is no proper non-degenerate weak limit.
+
+Hence,
+
+$$
+\boxed{
+X_n\text{ does not converge weakly to any proper distribution.}
+}
+$$
+
+This example shows that pointwise convergence of characteristic functions alone does not guarantee weak convergence.
+
+The continuity theorem requires that the limiting function be continuous at $0$ in order to conclude that it is the characteristic function of a probability distribution and that weak convergence holds.
+
+Thus, the continuity-at-zero condition is essential.
+
+
+
+### Ex 21
+
+::: problem
+
+(a) Suppose $\{F_\lambda,\lambda\in\Lambda\}$ is a family of probability distributions and suppose the chf of $F_\lambda$ is $\phi_\lambda$. If $\{\phi_\lambda,\lambda\in\Lambda\}$ is equicontinuous, then $\{F_\lambda,\lambda\in\Lambda\}$ is tight.
+
+(b) If $\{F_n,n\geq0\}$ is a sequence of probability distributions such that
+
+$$
+F_n\Rightarrow F_0,
+$$
+
+then the corresponding chf's are equicontinuous. By the Arzelà-Ascoli theorem, uniformly bounded equicontinuous functions converge locally uniformly. Thus weak convergence of $\{F_n\}$ means the chf's converge locally uniformly.
+
+:::
+
+$\textbf{Answer:}$
+
+#### (a)
+
+By Lemma 9.6.3, for each $\lambda\in\Lambda$, there exists a constant $\alpha>0$, independent of $\lambda$, such that for every $M>0$,
+
+$$
+F_\lambda([-M,M]^c)
+\leq
+\alpha M\int_0^{1/M}
+(1-\operatorname{Re}\phi_\lambda(t))\,dt.
+$$
+
+Since $\{\phi_\lambda,\lambda\in\Lambda\}$ is equicontinuous, and every chf satisfies $\phi_\lambda(0)=1$, for every $\varepsilon>0$, there exists $\delta>0$ such that
+
+$$
+|t|<\delta
+\implies
+\sup_{\lambda\in\Lambda}
+|\phi_\lambda(t)-1|<\varepsilon.
+$$
+
+Choose $M>0$ sufficiently large so that
+
+$$
+\frac1M<\delta.
+$$
+
+Then, for $0\leq t\leq1/M$,
+
+$$
+\begin{aligned}
+1-\operatorname{Re}\phi_\lambda(t)
+&=\operatorname{Re}(1-\phi_\lambda(t))\\
+&\leq|1-\phi_\lambda(t)|\\
+&<\varepsilon,
+\end{aligned}
+$$
+
+uniformly in $\lambda$.
+
+Therefore,
+
+$$
+\begin{aligned}
+\sup_{\lambda\in\Lambda}
+F_\lambda([-M,M]^c)
+&\leq
+\alpha M\int_0^{1/M}
+\sup_{\lambda\in\Lambda}
+(1-\operatorname{Re}\phi_\lambda(t))\,dt\\
+&\leq
+\alpha M\int_0^{1/M}\varepsilon\,dt\\
+&=\alpha\varepsilon.
+\end{aligned}
+$$
+
+Since $\varepsilon>0$ is arbitrary and $\alpha$ is a fixed constant, for every $\eta>0$, we can select $\varepsilon<\eta/\alpha$ and then choose $M$ as above to obtain
+
+$$
+\sup_{\lambda\in\Lambda}
+F_\lambda([-M,M]^c)<\eta.
+$$
+
+Hence the family $\{F_\lambda,\lambda\in\Lambda\}$ is tight.
+
+#### (b)
+
+Since $\{F_n,n\geq0\}$ is a sequence of probability distributions and
+
+$$
+F_n\Rightarrow F_0,
+$$
+
+the family $\{F_n,n\geq0\}$ is tight.
+
+For the corresponding chf's, we have
+
+$$
+\phi_n(t)=\int_{\mathbb R}e^{itx}\,F_n(dx).
+$$
+
+Thus, for any $t,h\in\mathbb R$,
+
+$$
+\begin{aligned}
+|\phi_n(t+h)-\phi_n(t)|
+&=\left|
+\int_{\mathbb R}
+(e^{i(t+h)x}-e^{itx})\,F_n(dx)
+\right|\\
+&\leq
+\int_{\mathbb R}
+|e^{itx}||e^{ihx}-1|\,F_n(dx)\\
+&=\int_{\mathbb R}|e^{ihx}-1|\,F_n(dx).
+\end{aligned}
+$$
+
+The RHS is independent of $t$.
+
+Since the family $\{F_n\}$ is tight, for every $\varepsilon>0$, there exists $M>0$ such that
+
+$$
+\sup_{n\geq0}F_n([-M,M]^c)<\varepsilon.
+$$
+
+We divide the integral into two parts:
+
+$$
+\begin{aligned}
+&\int_{\mathbb R}|e^{ihx}-1|\,F_n(dx)\\
+&\quad=
+\int_{[-M,M]}|e^{ihx}-1|\,F_n(dx)\\
+&\qquad+
+\int_{[-M,M]^c}|e^{ihx}-1|\,F_n(dx).
+\end{aligned}
+$$
+
+For the first part, since
+
+$$
+|e^{iu}-1|\leq|u|,
+\qquad u\in\mathbb R,
+$$
+
+we have
+
+$$
+\begin{aligned}
+\int_{[-M,M]}|e^{ihx}-1|\,F_n(dx)
+&\leq
+\int_{[-M,M]}|hx|\,F_n(dx)\\
+&\leq M|h|.
+\end{aligned}
+$$
+
+For the second part, since
+
+$$
+|e^{ihx}-1|\leq2,
+$$
+
+we have
+
+$$
+\begin{aligned}
+\int_{[-M,M]^c}|e^{ihx}-1|\,F_n(dx)
+&\leq2F_n([-M,M]^c)\\
+&<2\varepsilon.
+\end{aligned}
+$$
+
+Combining the two estimates,
+
+$$
+\boxed{
+\sup_{n\geq0}\sup_{t\in\mathbb R}
+|\phi_n(t+h)-\phi_n(t)|
+\leq M|h|+2\varepsilon.
+}
+$$
+
+Now, given an arbitrary total error $\eta>0$, first choose
+
+$$
+\varepsilon=\frac{\eta}{4}.
+$$
+
+By tightness, there exists $M>0$ such that
+
+$$
+\sup_{n\geq0}F_n([-M,M]^c)<\varepsilon.
+$$
+
+After fixing $M$, choose
+
+$$
+\delta=\frac{\eta}{2M}.
+$$
+
+Then whenever $|h|<\delta$,
+
+$$
+\begin{aligned}
+\sup_{n\geq0}\sup_{t\in\mathbb R}
+|\phi_n(t+h)-\phi_n(t)|
+&\leq M|h|+2\varepsilon\\
+&<M\delta+\frac{\eta}{2}\\
+&=\eta.
+\end{aligned}
+$$
+
+Therefore, $\{\phi_n,n\geq0\}$ is equicontinuous on $\mathbb R$.
+
+Furthermore, since $F_n\Rightarrow F_0$, by the continuity theorem,
+
+$$
+\phi_n(t)\to\phi_0(t),
+\qquad\forall t\in\mathbb R.
+$$
+
+Also, every characteristic function satisfies
+
+$$
+|\phi_n(t)|\leq1,
+\qquad\forall n,\ t.
+$$
+
+Thus $\{\phi_n\}$ is uniformly bounded and equicontinuous.
+
+By the Arzelà-Ascoli theorem, on every compact interval, every subsequence of $\{\phi_n\}$ has a further subsequence converging uniformly.
+
+Since the entire sequence converges pointwise to $\phi_0$, every such uniformly convergent subsequence must have limit $\phi_0$.
+
+Consequently, the entire sequence converges uniformly to $\phi_0$ on every compact interval.
+
+That is, for every $M>0$,
+
+$$
+\boxed{
+\sup_{|t|\leq M}
+|\phi_n(t)-\phi_0(t)|
+\longrightarrow0.
+}
+$$
+
+Therefore, the characteristic functions converge locally uniformly.
+
+
+### Ex 22
+
+::: problem
+
+A continuous function which is a pointwise limit of chf's is a chf. (Use the continuity theorem.)
+
+:::
+
+$\textbf{Answer:}$
+
+Suppose $\{\phi_n,n\geq1\}$ is a sequence of chf's such that
+
+$$
+\phi_n(t)\to f(t),
+\qquad \forall t\in\mathbb R,
+$$
+
+where $f$ is continuous on $\mathbb R$.
+
+Since $f$ is continuous on $\mathbb R$, it is continuous at $0$.
+
+Furthermore, every chf satisfies $\phi_n(0)=1$, so
+
+$$
+f(0)=\lim_{n\to\infty}\phi_n(0)=1.
+$$
+
+By the second part of the continuity theorem (Theorem 9.5.2), since $\phi_n$ are chf's and converge pointwise to a function $f$ which is continuous at $0$, there exists a probability distribution $F$ whose chf is $f$.
+
+Therefore,
+
+$$
+\boxed{
+f(t)=\int_{\mathbb R}e^{itx}\,F(dx),
+\qquad t\in\mathbb R.
+}
+$$
+
+Hence $f$ is a chf, as required.
+
+
+### Ex 10
+
+::: problem
+
+Suppose $Y_s$ is Poisson distributed with parameter $s$ so that
+
+$$
+P[Y_s=k]=e^{-s}\frac{s^k}{k!}.
+$$
+
+Compute the chf of $Y_s$. Prove
+
+$$
+\frac{Y_s-s}{\sqrt{s}}\Rightarrow N,
+$$
+
+where $N$ is a $N(0,1)$ random variable, as $s\to\infty$.
+
+:::
+
+$\textbf{Answer:}$
+
+Since $Y_s\sim\operatorname{Poisson}(s)$, its chf is
+
+$$
+\begin{aligned}
+\phi_{Y_s}(t)
+&=E[e^{itY_s}]\\
+&=\sum_{k=0}^{\infty}e^{itk}e^{-s}\frac{s^k}{k!}\\
+&=e^{-s}\sum_{k=0}^{\infty}\frac{(se^{it})^k}{k!}\\
+&=e^{-s}\exp(se^{it})\\
+&=\exp\{s(e^{it}-1)\}.
+\end{aligned}
+$$
+
+Now consider the standardized random variable
+
+$$
+Z_s=\frac{Y_s-s}{\sqrt{s}}.
+$$
+
+Its chf is
+
+$$
+\begin{aligned}
+\phi_{Z_s}(t)
+&=E\left[e^{it\frac{Y_s-s}{\sqrt{s}}}\right]\\
+&=E\left[e^{it\frac{Y_s}{\sqrt{s}}}\right]
+e^{-it\sqrt{s}}\\
+&=\phi_{Y_s}\left(\frac{t}{\sqrt{s}}\right)
+e^{-it\sqrt{s}}\\
+&=\exp\left\{
+s\left(e^{it/\sqrt{s}}-1\right)-it\sqrt{s}
+\right\}\\
+&=\exp\left\{
+s\left(e^{it/\sqrt{s}}-1-\frac{it}{\sqrt{s}}\right)
+\right\}.
+\end{aligned}
+$$
+
+We now investigate the limit of its exponent as $s\to\infty$.
+
+For every fixed $t\in\mathbb R$, by the Taylor expansion of the exponential function,
+
+$$
+\begin{aligned}
+e^{it/\sqrt{s}}
+&=1+\frac{it}{\sqrt{s}}
++\frac{(it)^2}{2s}
++o\left(\frac{1}{s}\right)\\
+&=1+\frac{it}{\sqrt{s}}
+-\frac{t^2}{2s}
++o\left(\frac{1}{s}\right).
+\end{aligned}
+$$
+
+Therefore,
+
+$$
+\begin{aligned}
+&s\left(e^{it/\sqrt{s}}-1-\frac{it}{\sqrt{s}}\right)\\
+&\quad=s\left(
+-\frac{t^2}{2s}
++o\left(\frac{1}{s}\right)
+\right)\\
+&\quad=-\frac{t^2}{2}+o(1)\\
+&\quad\longrightarrow-\frac{t^2}{2}.
+\end{aligned}
+$$
+
+Consequently, for every $t\in\mathbb R$,
+
+$$
+\begin{aligned}
+\phi_{Z_s}(t)
+&=\exp\left\{
+s\left(e^{it/\sqrt{s}}-1-\frac{it}{\sqrt{s}}\right)
+\right\}\\
+&\longrightarrow
+\exp\left(-\frac{t^2}{2}\right).
+\end{aligned}
+$$
+
+Recall that
+
+$$
+\phi_N(t)=e^{-t^2/2}
+$$
+
+is the chf of a standard normal random variable $N\sim N(0,1)$.
+
+Thus,
+
+$$
+\phi_{Z_s}(t)\to\phi_N(t),
+\qquad \forall t\in\mathbb R.
+$$
+
+By the continuity theorem for characteristic functions,
+
+$$
+\boxed{
+\frac{Y_s-s}{\sqrt{s}}
+\Rightarrow N(0,1).
+}
+$$
+
+This completes the proof.
+
+
+### Ex 11
+
+::: problem
+
+If $\{X_n,n\geq1\}$ is iid with $E(X_n)=0$ and $\operatorname{Var}(X_n)=1$, then
+
+$$
+\frac{S_n}{\sqrt n}\Rightarrow N(0,1).
+$$
+
+Show this cannot be strengthened to $S_n/\sqrt n$ converges in probability.
+
+(If $S_n/\sqrt n\xrightarrow{P}X$, then $S_{2n}/\sqrt{2n}\xrightarrow{P}X$. Subtract.)
+
+:::
+
+$\textbf{Answer:}$
+
+Suppose, for contradiction, that there exists a random variable $X$ such that
+
+$$
+\frac{S_n}{\sqrt n}\xrightarrow{P}X.
+$$
+
+Since convergence in probability implies convergence in distribution,
+
+$$
+\frac{S_n}{\sqrt n}\Rightarrow X.
+$$
+
+However, by the central limit theorem,
+
+$$
+\frac{S_n}{\sqrt n}\Rightarrow N(0,1).
+$$
+
+By the uniqueness of weak limits, we must have
+
+$$
+X\sim N(0,1).
+$$
+
+Furthermore, since convergence in probability is preserved along subsequences,
+
+$$
+\frac{S_{2n}}{\sqrt{2n}}\xrightarrow{P}X.
+$$
+
+Now define
+
+$$
+B_n=X_{n+1}+\cdots+X_{2n}.
+$$
+
+Then
+
+$$
+S_{2n}=S_n+B_n,
+$$
+
+so
+
+$$
+\frac{B_n}{\sqrt n}
+=\frac{S_{2n}-S_n}{\sqrt n}.
+$$
+
+We investigate the limiting distribution of $B_n/\sqrt n$ in two ways.
+
+**First**, since $\{X_n\}$ is iid,
+
+$$
+B_n\overset{d}{=}S_n.
+$$
+
+Therefore,
+
+$$
+\frac{B_n}{\sqrt n}
+\overset{d}{=}
+\frac{S_n}{\sqrt n}.
+$$
+
+By the central limit theorem,
+
+$$
+\boxed{
+\frac{B_n}{\sqrt n}\Rightarrow X,
+\qquad X\sim N(0,1).
+}
+$$
+
+**Second**, using $B_n=S_{2n}-S_n$, we have
+
+$$
+\begin{aligned}
+\frac{B_n}{\sqrt n}
+&=\frac{S_{2n}-S_n}{\sqrt n}\\
+&=\sqrt2\frac{S_{2n}}{\sqrt{2n}}
+-\frac{S_n}{\sqrt n}.
+\end{aligned}
+$$
+
+By our assumption,
+
+$$
+\frac{S_{2n}}{\sqrt{2n}}\xrightarrow{P}X
+$$
+
+and
+
+$$
+\frac{S_n}{\sqrt n}\xrightarrow{P}X.
+$$
+
+Consequently, by the algebra of convergence in probability,
+
+$$
+\begin{aligned}
+\frac{B_n}{\sqrt n}
+&=\sqrt2\frac{S_{2n}}{\sqrt{2n}}
+-\frac{S_n}{\sqrt n}\\
+&\xrightarrow{P}\sqrt2X-X\\
+&=(\sqrt2-1)X.
+\end{aligned}
+$$
+
+Thus,
+
+$$
+\frac{B_n}{\sqrt n}
+\Rightarrow(\sqrt2-1)X.
+$$
+
+Combining the two conclusions, we have
+
+$$
+\frac{B_n}{\sqrt n}\Rightarrow X
+$$
+
+and
+
+$$
+\frac{B_n}{\sqrt n}\Rightarrow(\sqrt2-1)X.
+$$
+
+By the uniqueness of weak limits,
+
+$$
+X\overset{d}{=}(\sqrt2-1)X.
+$$
+
+However, since $X\sim N(0,1)$,
+
+$$
+(\sqrt2-1)X
+\sim N\left(0,(\sqrt2-1)^2\right).
+$$
+
+But
+
+$$
+(\sqrt2-1)^2\ne1.
+$$
+
+Therefore,
+
+$$
+X\not\overset{d}{=}(\sqrt2-1)X,
+$$
+
+which is a contradiction.
+
+Hence our original assumption is false.
+
+Therefore, although
+
+$$
+\frac{S_n}{\sqrt n}\Rightarrow N(0,1),
+$$
+
+the sequence $S_n/\sqrt n$ cannot converge in probability.
+
+This completes the proof.
+
+
+### Ex 8
+
+::: problem
+
+**Probabilistic proof of Stirling's formula.** Suppose $\{X_n\}$ are iid, Poisson distributed random variables with parameter 1 and as usual suppose $S_n=\sum_{i=1}^n X_i$. Prove the following:
+
+(a)
+
+$$
+E\left[\left(\frac{S_n-n}{\sqrt n}\right)^-\right]
+=
+e^{-n}\sum_{k=0}^n
+\left(\frac{n-k}{\sqrt n}\right)\frac{n^k}{k!}
+=
+\frac{n^{n+1/2}e^{-n}}{n!}.
+$$
+
+(b)
+
+$$
+\left(\frac{S_n-n}{\sqrt n}\right)^-
+\Rightarrow N^-,
+$$
+
+where $N$ is a $N(0,1)$ random variable.
+
+(c) Show
+
+$$
+\left\{
+\left(\frac{S_n-n}{\sqrt n}\right)^-
+\right\}
+\text{ is u.i.}
+$$
+
+(d)
+
+$$
+E\left[\left(\frac{S_n-n}{\sqrt n}\right)^-\right]
+\to E(N^-)=\frac{1}{\sqrt{2\pi}}.
+$$
+
+(e)
+
+$$
+n!\sim\sqrt{2\pi}\,n^{n+1/2}e^{-n},
+\qquad n\to\infty.
+$$
+
+:::
+
+$\textbf{Answer:}$
+
+Firstly, we discuss the distribution of $S_n$.
+
+Since $X_i\sim\operatorname{Poisson}(1)$, its chf is
+
+$$
+\begin{aligned}
+\phi_{X_i}(t)
+&=E[e^{itX_i}]\\
+&=\sum_{k=0}^{\infty}
+e^{itk}\frac{e^{-1}}{k!}\\
+&=e^{-1}\exp(e^{it})\\
+&=\exp\{e^{it}-1\}.
+\end{aligned}
+$$
+
+Since $\{X_i\}$ are iid,
+
+$$
+\begin{aligned}
+\phi_{S_n}(t)
+&=\prod_{i=1}^n\phi_{X_i}(t)\\
+&=\left(\exp\{e^{it}-1\}\right)^n\\
+&=\exp\{n(e^{it}-1)\}.
+\end{aligned}
+$$
+
+This is the chf of a $\operatorname{Poisson}(n)$ distribution.
+
+By the uniqueness theorem,
+
+$$
+S_n\sim\operatorname{Poisson}(n).
+$$
+
+Therefore,
+
+$$
+P(S_n=k)=e^{-n}\frac{n^k}{k!},
+\qquad k=0,1,\ldots.
+$$
+
+Recall that
+
+$$
+x^-=\max(-x,0).
+$$
+
+Hence,
+
+$$
+\begin{aligned}
+E\left[\left(\frac{S_n-n}{\sqrt n}\right)^-\right]
+&=E\left[\max\left(\frac{n-S_n}{\sqrt n},0\right)\right]\\
+&=\sum_{k=0}^{\infty}
+\max\left(\frac{n-k}{\sqrt n},0\right)
+e^{-n}\frac{n^k}{k!}\\
+&=e^{-n}\sum_{k=0}^n
+\frac{n-k}{\sqrt n}\frac{n^k}{k!}.
+\end{aligned}
+$$
+
+Further,
+
+$$
+\begin{aligned}
+& e^{-n}\sum_{k=0}^n
+\frac{n-k}{\sqrt n}\frac{n^k}{k!}\\
+&\quad=
+\frac{e^{-n}}{\sqrt n}
+\left[
+n\sum_{k=0}^n\frac{n^k}{k!}
+-\sum_{k=1}^n\frac{kn^k}{k!}
+\right]\\
+&\quad=
+\frac{e^{-n}}{\sqrt n}
+\left[
+n\sum_{k=0}^n\frac{n^k}{k!}
+-n\sum_{k=1}^n\frac{n^{k-1}}{(k-1)!}
+\right]\\
+&\quad=
+\frac{e^{-n}}{\sqrt n}
+\left[
+n\sum_{k=0}^n\frac{n^k}{k!}
+-n\sum_{j=0}^{n-1}\frac{n^j}{j!}
+\right]\\
+&\quad=
+\frac{e^{-n}}{\sqrt n}
+\frac{n^{n+1}}{n!}\\
+&\quad=
+\frac{n^{n+1/2}e^{-n}}{n!}.
+\end{aligned}
+$$
+
+Therefore,
+
+$$
+\boxed{
+E\left[\left(\frac{S_n-n}{\sqrt n}\right)^-\right]
+=
+\frac{n^{n+1/2}e^{-n}}{n!}.
+}
+\qquad\text{(a)}
+$$
+
+Now define
+
+$$
+Z_n=\frac{S_n-n}{\sqrt n}.
+$$
+
+We investigate the chf of $Z_n$.
+
+Since
+
+$$
+\phi_{S_n}(t)=\exp\{n(e^{it}-1)\},
+$$
+
+we have
+
+$$
+\begin{aligned}
+\phi_{Z_n}(t)
+&=E\left[e^{it(S_n-n)/\sqrt n}\right]\\
+&=\phi_{S_n}\left(\frac{t}{\sqrt n}\right)
+e^{-it\sqrt n}\\
+&=\exp\left\{
+n\left(e^{it/\sqrt n}-1\right)
+-it\sqrt n
+\right\}\\
+&=\exp\left\{
+n\left(e^{it/\sqrt n}-1-\frac{it}{\sqrt n}\right)
+\right\}.
+\end{aligned}
+$$
+
+For fixed $t\in\mathbb R$, using the Taylor expansion,
+
+$$
+e^{it/\sqrt n}
+=
+1+\frac{it}{\sqrt n}
+-\frac{t^2}{2n}
++o\left(\frac1n\right).
+$$
+
+Therefore,
+
+$$
+\begin{aligned}
+n\left(e^{it/\sqrt n}-1-\frac{it}{\sqrt n}\right)
+&=n\left[-\frac{t^2}{2n}
++o\left(\frac1n\right)\right]\\
+&=-\frac{t^2}{2}+o(1)\\
+&\longrightarrow-\frac{t^2}{2}.
+\end{aligned}
+$$
+
+Consequently,
+
+$$
+\phi_{Z_n}(t)\longrightarrow
+\exp\left(-\frac{t^2}{2}\right).
+$$
+
+This is the chf of a standard normal random variable $N\sim N(0,1)$.
+
+By the continuity theorem,
+
+$$
+Z_n\Rightarrow N.
+$$
+
+Consider the mapping
+
+$$
+f(x)=x^-=\max(-x,0).
+$$
+
+Since $f$ is continuous on $\mathbb R$, by the continuous mapping theorem,
+
+$$
+f(Z_n)\Rightarrow f(N).
+$$
+
+Therefore,
+
+$$
+\boxed{
+\left(\frac{S_n-n}{\sqrt n}\right)^-
+\Rightarrow N^-.
+}
+\qquad\text{(b)}
+$$
+
+Furthermore, since
+
+$$
+Z_n=\frac{S_n-n}{\sqrt n}
+$$
+
+and $S_n\sim\operatorname{Poisson}(n)$, we have
+
+$$
+E[S_n]=n,\qquad
+\operatorname{Var}(S_n)=n.
+$$
+
+Therefore,
+
+$$
+E[Z_n]=0
+$$
+
+and
+
+$$
+\begin{aligned}
+E[Z_n^2]
+&=\operatorname{Var}(Z_n)+(E[Z_n])^2\\
+&=\frac{\operatorname{Var}(S_n)}{n}\\
+&=1.
+\end{aligned}
+$$
+
+By the Crystal Ball criterion, it is sufficient to show that for some $\delta>0$,
+
+$$
+\sup_n E[|Z_n|^{1+\delta}]<\infty.
+$$
+
+Choose $\delta=1$. Then
+
+$$
+\sup_n E[|Z_n|^2]
+=\sup_n E[Z_n^2]
+=1<\infty.
+$$
+
+Hence $\{Z_n\}$ is uniformly integrable.
+
+Since
+
+$$
+0\leq Z_n^-\leq|Z_n|,
+$$
+
+we have
+
+$$
+E[(Z_n^-)^2]\leq E[Z_n^2]=1.
+$$
+
+Thus
+
+$$
+\sup_n E[(Z_n^-)^2]\leq1<\infty.
+$$
+
+Applying the Crystal Ball criterion, we obtain
+
+$$
+\boxed{
+\left\{
+\left(\frac{S_n-n}{\sqrt n}\right)^-
+\right\}
+\text{ is uniformly integrable}.
+}
+\qquad\text{(c)}
+$$
+
+By (b), we have
+
+$$
+Z_n^-\Rightarrow N^-.
+$$
+
+By (c), the sequence $\{Z_n^-\}$ is uniformly integrable.
+
+By the theorem on convergence of expectations under uniform integrability,
+
+$$
+Y_n\Rightarrow Y
+\quad\text{and}\quad
+\{Y_n\}\text{ uniformly integrable}
+\implies E[Y_n]\to E[Y].
+$$
+
+Therefore,
+
+$$
+E[Z_n^-]\longrightarrow E[N^-].
+$$
+
+Since $N\sim N(0,1)$ is symmetric,
+
+$$
+E[N^-]=\frac12E[|N|].
+$$
+
+Hence,
+
+$$
+\begin{aligned}
+E[N^-]
+&=\frac12\frac1{\sqrt{2\pi}}
+\int_{-\infty}^{\infty}
+|x|e^{-x^2/2}\,dx\\
+&=\frac1{\sqrt{2\pi}}
+\int_0^\infty xe^{-x^2/2}\,dx\\
+&=\frac1{\sqrt{2\pi}}
+\left[-e^{-x^2/2}\right]_0^\infty\\
+&=\frac1{\sqrt{2\pi}}.
+\end{aligned}
+$$
+
+Consequently,
+
+$$
+\boxed{
+E\left[\left(\frac{S_n-n}{\sqrt n}\right)^-\right]
+\longrightarrow\frac1{\sqrt{2\pi}}.
+}
+\qquad\text{(d)}
+$$
+
+Finally, combining (a) and (d), we have
+
+$$
+\frac{n^{n+1/2}e^{-n}}{n!}
+=
+E\left[\left(\frac{S_n-n}{\sqrt n}\right)^-\right]
+\longrightarrow
+\frac1{\sqrt{2\pi}}.
+$$
+
+Therefore,
+
+$$
+\frac{n!}{\sqrt{2\pi}\,n^{n+1/2}e^{-n}}
+\longrightarrow1.
+$$
+
+That is,
+
+$$
+\boxed{
+n!\sim\sqrt{2\pi}\,n^{n+1/2}e^{-n},
+\qquad n\to\infty.
+}
+\qquad\text{(e)}
+$$
+
+This completes the probabilistic proof of Stirling's formula.
+
+
+### Ex 16
+
+::: problem
+
+(a) Suppose $X$ and $Y$ are iid $N(0,1)$ random variables. Show
+
+$$
+\frac{X+Y}{\sqrt{2}}\overset{d}{=}X\overset{d}{=}Y.
+$$
+
+(b) Conversely: Suppose $X$ and $Y$ are independent with common distribution function $F(x)$ having mean zero and variance 1, and suppose further that
+
+$$
+\frac{X+Y}{\sqrt{2}}\overset{d}{=}X\overset{d}{=}Y.
+$$
+
+Show that both $X$ and $Y$ have a $N(0,1)$ distribution. (Use the central limit theorem.)
+
+:::
+
+$\textbf{Answer:}$
+
+#### (a)
+
+Let
+
+$$
+Z=\frac{X+Y}{\sqrt{2}}.
+$$
+
+Since $X$ and $Y$ are iid $N(0,1)$ random variables, their chf's are
+
+$$
+\phi_X(t)=\phi_Y(t)=\exp\left(-\frac{t^2}{2}\right).
+$$
+
+By independence, the chf of $Z$ is
+
+$$
+\begin{aligned}
+\phi_Z(t)
+&=\phi_{X/\sqrt{2}}(t)\phi_{Y/\sqrt{2}}(t)\\
+&=\phi_X\left(\frac{t}{\sqrt{2}}\right)
+\phi_Y\left(\frac{t}{\sqrt{2}}\right)\\
+&=\exp\left(-\frac{t^2}{4}\right)
+\exp\left(-\frac{t^2}{4}\right)\\
+&=\exp\left(-\frac{t^2}{2}\right)\\
+&=\phi_X(t)=\phi_Y(t).
+\end{aligned}
+$$
+
+By the uniqueness theorem for characteristic functions,
+
+$$
+\boxed{
+\frac{X+Y}{\sqrt{2}}\overset{d}{=}X\overset{d}{=}Y.
+}
+$$
+
+#### (b)
+
+Conversely, suppose $X$ and $Y$ are independent with the same distribution, having mean zero and variance 1, and
+
+$$
+\frac{X+Y}{\sqrt{2}}\overset{d}{=}X\overset{d}{=}Y.
+$$
+
+Let
+
+$$
+S_n=\sum_{k=1}^n X_k,
+$$
+
+where $\{X_k,k\geq1\}$ are iid copies of $X$.
+
+By the assumption in (b),
+
+$$
+\frac{S_2}{\sqrt{2}}
+=\frac{X_1+X_2}{\sqrt{2}}
+\overset{d}{=}X.
+$$
+
+Now consider
+
+$$
+\frac{S_4}{\sqrt{4}}
+=
+\frac{1}{\sqrt{2}}
+\left(
+\frac{X_1+X_2}{\sqrt{2}}
++
+\frac{X_3+X_4}{\sqrt{2}}
+\right).
+$$
+
+Since the two terms inside the parentheses are independent, and each has the same distribution as $X$, applying the assumed distributional identity again gives
+
+$$
+\frac{S_4}{\sqrt{4}}\overset{d}{=}X.
+$$
+
+We can also establish this by the chf method.
+
+The assumed identity implies
+
+$$
+\phi_X(t)
+=
+\left[
+\phi_X\left(\frac{t}{\sqrt{2}}\right)
+\right]^2.
+$$
+
+For $S_4$, we have
+
+$$
+\begin{aligned}
+\phi_{S_4/\sqrt{4}}(t)
+&=
+\left[
+\phi_X\left(\frac{t}{\sqrt{4}}\right)
+\right]^4\\
+&=
+\left[
+\phi_X\left(\frac{t}{2}\right)^2
+\right]^2\\
+&=
+\left[
+\phi_X\left(\frac{t}{\sqrt{2}}\right)
+\right]^2\\
+&=\phi_X(t).
+\end{aligned}
+$$
+
+Further, by repeatedly applying
+
+$$
+\phi_X(t)
+=
+\left[
+\phi_X\left(\frac{t}{\sqrt{2}}\right)
+\right]^2,
+$$
+
+we obtain, for every $m\geq1$,
+
+$$
+\begin{aligned}
+\phi_{S_{2^m}/\sqrt{2^m}}(t)
+&=
+\left[
+\phi_X\left(\frac{t}{\sqrt{2^m}}\right)
+\right]^{2^m}\\
+&=\phi_X(t).
+\end{aligned}
+$$
+
+Therefore, by the uniqueness theorem,
+
+$$
+\boxed{
+\frac{S_{2^m}}{\sqrt{2^m}}
+\overset{d}{=}X,
+\qquad\forall m\geq1.
+}
+$$
+
+On the other hand, since $\{X_k\}$ are iid with
+
+$$
+E[X_k]=0,\qquad
+\operatorname{Var}(X_k)=1,
+$$
+
+by the central limit theorem,
+
+$$
+\frac{S_n}{\sqrt n}
+\Rightarrow N(0,1).
+$$
+
+In particular, along the subsequence $n=2^m$,
+
+$$
+\frac{S_{2^m}}{\sqrt{2^m}}
+\Rightarrow N(0,1),
+\qquad m\to\infty.
+$$
+
+However, we have already established that
+
+$$
+\frac{S_{2^m}}{\sqrt{2^m}}
+\overset{d}{=}X,
+\qquad\forall m\geq1.
+$$
+
+Therefore, the distribution of $X$ is the same as the distribution of every standardized sum along this subsequence.
+
+By the uniqueness of weak limits,
+
+$$
+X\sim N(0,1).
+$$
+
+Since $X$ and $Y$ have the same distribution,
+
+$$
+\boxed{
+X\sim N(0,1),\qquad Y\sim N(0,1).
+}
+$$
+
+This completes the proof.
+
+
+### Ex 37
+
+::: problem
+
+Between 1871 and 1900, 1,359,670 boys and 1,285,086 girls were born. Is this data consistent with the hypothesis that boys and girls are equally likely to be born?
+
+:::
+
+$\textbf{Answer:}$
+
+The hypothesis is that boys and girls are equally likely to be born. That is,
+
+$$
+H_0:p=\frac12,
+\qquad
+H_1:p\ne\frac12,
+$$
+
+where $p$ is the probability that a birth is a boy.
+
+Under $H_0$, suppose that births are independent and identically distributed.
+
+Let
+
+$$
+X_i=
+\begin{cases}
+1,&\text{if the }i\text{-th birth is a boy},\\
+0,&\text{if the }i\text{-th birth is a girl}.
+\end{cases}
+$$
+
+Then
+
+$$
+X_i\overset{\mathrm{iid}}{\sim}\operatorname{Ber}\left(\frac12\right),
+$$
+
+with
+
+$$
+E[X_i]=\frac12,
+\qquad
+\operatorname{Var}(X_i)=\frac14.
+$$
+
+Define
+
+$$
+S_n=\sum_{i=1}^nX_i.
+$$
+
+Therefore,
+
+$$
+S_n\sim\operatorname{Bin}\left(n,\frac12\right),
+$$
+
+and
+
+$$
+E[S_n]=\frac n2,
+\qquad
+\operatorname{Var}(S_n)=\frac n4.
+$$
+
+By the central limit theorem,
+
+$$
+\frac{S_n-n/2}{\sqrt{n/4}}
+\Rightarrow N(0,1).
+$$
+
+In our case, the total number of births is
+
+$$
+\begin{aligned}
+n
+&=1,359,670+1,285,086\\
+&=2,644,756.
+\end{aligned}
+$$
+
+The observed number of boys is
+
+$$
+S_n=1,359,670.
+$$
+
+Hence the standardized statistic is
+
+$$
+\begin{aligned}
+Z_{\mathrm{obs}}
+&=\frac{S_n-n/2}{\sqrt{n/4}}\\
+&=\frac{1,359,670-2,644,756/2}
+{\sqrt{2,644,756/4}}\\
+&\approx45.86199.
+\end{aligned}
+$$
+
+Let $Z\sim N(0,1)$.
+
+Under the null hypothesis, the CLT gives the approximation
+
+$$
+P\left(
+\left|
+\frac{S_n-n/2}{\sqrt{n/4}}
+\right|
+\geq45.86199
+\right)
+\approx
+P(|Z|\geq45.86199).
+$$
+
+The probability on the RHS is extraordinarily small, essentially zero at ordinary numerical precision.
+
+Therefore, the observed counts provide overwhelming evidence against the hypothesis that births are independent Bernoulli trials with probability $1/2$.
+
+However, we should distinguish the rejection of the statistical model from the interpretation of the underlying mechanism.
+
+The observed proportion of boys is
+
+$$
+\hat p
+=\frac{1,359,670}{2,644,756}
+\approx0.51410.
+$$
+
+This is the proportion among the recorded births, but it does not automatically establish the underlying biological probability.
+
+Our calculation depends on the assumptions that births are independently sampled, that each birth has the same probability, and that the records are accurate and representative.
+
+The discrepancy could arise from an unequal underlying probability of male and female births, selection or recording bias, or other violations of the statistical assumptions.
+
+The hypothesis test itself cannot identify which explanation is responsible.
+
+Thus, the data are inconsistent with the joint model of independent Bernoulli births with probability $1/2$, but the calculation alone does not establish the reason for this inconsistency.
+
+In particular, we cannot conclude solely from this test that the true biological probability differs from $1/2$, nor can we conclude that the recorded data must be incorrect.
+
