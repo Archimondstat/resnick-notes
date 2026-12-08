@@ -4504,3 +4504,1049 @@ Thus, the data are inconsistent with the joint model of independent Bernoulli bi
 
 In particular, we cannot conclude solely from this test that the true biological probability differs from $1/2$, nor can we conclude that the recorded data must be incorrect.
 
+
+### Ex 39
+
+::: problem
+
+**Renewal theory.** Suppose $\{X_n,n\geq1\}$ are iid non-negative random variables with common mean $\mu$ and variance $\sigma^2$. Use the central limit theorem to derive an asymptotic normality result for
+
+$$
+N(t)=\sup\{n:S_n\leq t\},
+$$
+
+namely,
+
+$$
+\frac{N(t)-\frac{t}{\mu}}
+{\sigma t^{1/2}\mu^{-3/2}}
+\Rightarrow N(0,1).
+$$
+
+:::
+
+$\textbf{Answer:}$
+
+Suppose $0<\mu<\infty$ and $0<\sigma^2<\infty$.
+
+In this exercise, we are asked to verify the asymptotic form
+
+$$
+\frac{N(t)-t/\mu}
+{\sigma\sqrt t\,\mu^{-3/2}}
+\Rightarrow N(0,1).
+$$
+
+Recall that
+
+$$
+S_n=\sum_{k=1}^nX_k
+$$
+
+and
+
+$$
+N(t)=\sup\{n:S_n\leq t\}.
+$$
+
+Since $\{X_n\}$ are non-negative random variables, $S_n$ is non-decreasing in $n$.
+
+Therefore,
+
+$$
+\{N(t)\geq n\}=\{S_n\leq t\}.
+$$
+
+Taking complements, we have
+
+$$
+\boxed{
+\{N(t)<n\}=\{S_n>t\}.
+}
+$$
+
+For any fixed $x\in\mathbb R$, consider
+
+$$
+\begin{aligned}
+&P\left(
+\frac{N(t)-t/\mu}
+{\sigma\sqrt t\,\mu^{-3/2}}
+\leq x
+\right)\\
+&\quad=
+P\left(
+N(t)\leq
+\frac t\mu+x\sigma\sqrt t\,\mu^{-3/2}
+\right).
+\end{aligned}
+$$
+
+Since $N(t)$ is integer-valued, define
+
+$$
+n_t=
+\left\lfloor
+\frac t\mu+x\sigma\sqrt t\,\mu^{-3/2}
+\right\rfloor+1.
+$$
+
+Then
+
+$$
+n_t=\frac t\mu+x\sigma\sqrt t\,\mu^{-3/2}+O(1).
+$$
+
+Consequently,
+
+$$
+\frac{n_t}{t}
+=
+\frac1\mu
++x\sigma t^{-1/2}\mu^{-3/2}
++O(t^{-1})
+\longrightarrow\frac1\mu.
+$$
+
+In particular,
+
+$$
+n_t\longrightarrow\infty
+\qquad(t\to\infty).
+$$
+
+Now we have changed the original problem into investigating $P(N(t)\leq n_t-1)$.
+
+Using the event identity established above,
+
+$$
+\begin{aligned}
+&P\left(
+\frac{N(t)-t/\mu}
+{\sigma\sqrt t\,\mu^{-3/2}}
+\leq x
+\right)\\
+&\quad=P(N(t)\leq n_t-1)\\
+&\quad=P(N(t)<n_t)\\
+&\quad=P(S_{n_t}>t)\\
+&\quad=
+P\left(
+\frac{S_{n_t}-\mu n_t}
+{\sigma\sqrt{n_t}}
+>
+\frac{t-\mu n_t}
+{\sigma\sqrt{n_t}}
+\right).
+\end{aligned}
+$$
+
+By the central limit theorem,
+
+$$
+\frac{S_n-\mu n}{\sigma\sqrt n}
+\Rightarrow N(0,1).
+$$
+
+Since $n_t$ is deterministic and $n_t\to\infty$, we have
+
+$$
+\frac{S_{n_t}-\mu n_t}
+{\sigma\sqrt{n_t}}
+\Rightarrow N(0,1).
+$$
+
+We now investigate the threshold on the RHS,
+
+$$
+\frac{t-\mu n_t}{\sigma\sqrt{n_t}}.
+$$
+
+For the numerator, since
+
+$$
+n_t=\frac t\mu+x\sigma\sqrt t\,\mu^{-3/2}+O(1),
+$$
+
+we obtain
+
+$$
+\begin{aligned}
+t-\mu n_t
+&=t-\mu\left(
+\frac t\mu
++x\sigma\sqrt t\,\mu^{-3/2}
++O(1)
+\right)\\
+&=-x\sigma\sqrt t\,\mu^{-1/2}+O(1).
+\end{aligned}
+$$
+
+For the denominator, since $n_t/t\to1/\mu$,
+
+$$
+\begin{aligned}
+\sigma\sqrt{n_t}
+&=\sigma\sqrt t\sqrt{\frac{n_t}{t}}\\
+&\sim\sigma\sqrt t\,\mu^{-1/2}.
+\end{aligned}
+$$
+
+Therefore,
+
+$$
+\begin{aligned}
+\frac{t-\mu n_t}{\sigma\sqrt{n_t}}
+&=
+\frac{
+-x\sigma\sqrt t\,\mu^{-1/2}+O(1)
+}{
+\sigma\sqrt t\sqrt{n_t/t}
+}\\
+&=
+\frac{
+-x\sigma\mu^{-1/2}+O(t^{-1/2})
+}{
+\sigma\sqrt{n_t/t}
+}\\
+&\longrightarrow
+\frac{-x\sigma\mu^{-1/2}}
+{\sigma\mu^{-1/2}}\\
+&=-x.
+\end{aligned}
+$$
+
+Hence, we have established that
+
+$$
+\frac{S_{n_t}-\mu n_t}
+{\sigma\sqrt{n_t}}
+\Rightarrow N(0,1)
+$$
+
+and
+
+$$
+\frac{t-\mu n_t}
+{\sigma\sqrt{n_t}}
+\longrightarrow-x.
+$$
+
+Let $Z\sim N(0,1)$, with distribution function $\Phi$.
+
+Since $\Phi$ is continuous everywhere, by weak convergence and the convergence of the deterministic threshold,
+
+$$
+\begin{aligned}
+&P\left(
+\frac{N(t)-t/\mu}
+{\sigma\sqrt t\,\mu^{-3/2}}
+\leq x
+\right)\\
+&\quad=
+P\left(
+\frac{S_{n_t}-\mu n_t}
+{\sigma\sqrt{n_t}}
+>
+\frac{t-\mu n_t}
+{\sigma\sqrt{n_t}}
+\right)\\
+&\quad\longrightarrow P(Z>-x)\\
+&\quad=1-\Phi(-x)\\
+&\quad=\Phi(x).
+\end{aligned}
+$$
+
+The last equality follows from the symmetry of the standard normal distribution.
+
+Since this holds for every $x\in\mathbb R$, we conclude that
+
+$$
+\boxed{
+\frac{N(t)-t/\mu}
+{\sigma\sqrt t\,\mu^{-3/2}}
+\Rightarrow N(0,1),
+\qquad t\to\infty.
+}
+$$
+
+This completes the proof.
+
+
+#### Beyond Exercise 39: From Verification to Discovery
+
+When we were in high school, mathematical problems tended to be arranged in a perfect form. The form of a question was often so delicately designed that we could guess the solution from the question itself.
+
+However, this exercise reminds me of the inverse problem: how do we arrive at such a delicate form in the first place?
+
+In Exercise 39, we are given the asymptotic form of the renewal process and asked to verify it. Once the normalization is given, the direction of the proof becomes relatively clear.
+
+But suppose we are given only the definition of $N(t)$, without knowing either the normalization or the limiting distribution. How could we discover them?
+
+Would the process inevitably involve guessing, or could we develop a systematic approach based on the mathematical knowledge we already possess?
+
+This is what I would like to investigate beyond the original exercise.
+
+##### 1. The original question
+
+Suppose we only start from
+
+$$
+N(t)=\sup\{n:S_n\leq t\},
+$$
+
+where
+
+$$
+S_n=\sum_{k=1}^n X_k,
+$$
+
+and $\{X_n\}$ are iid non-negative random variables with
+
+$$
+E[X_n]=\mu>0,
+\qquad
+0<\operatorname{Var}(X_n)=\sigma^2<\infty.
+$$
+
+We want to find deterministic functions $a(t)$ and $b(t)>0$, and investigate the limiting distribution of
+
+$$
+\frac{N(t)-a(t)}{b(t)}.
+$$
+
+More precisely, we want to find $a(t)$ and $b(t)$ such that
+
+$$
+\frac{N(t)-a(t)}{b(t)}
+\Rightarrow Y,
+$$
+
+where $Y$ has a proper, non-degenerate distribution.
+
+At this stage, neither the normalization nor the limiting distribution is assumed.
+
+##### 2. First-order behavior: Discovering the centering parameter
+
+By the strong law of large numbers,
+
+$$
+\frac{S_n}{n}\xrightarrow{a.s.}\mu.
+$$
+
+Since $\mu>0$, we have $S_n\to\infty$ almost surely, and hence $N(t)$ is finite almost surely for each finite $t$.
+
+Furthermore, since every fixed partial sum $S_n$ is finite almost surely,
+
+$$
+N(t)\to\infty
+\qquad a.s.
+$$
+
+Recall that
+
+$$
+S_{N(t)}\leq t<S_{N(t)+1}.
+$$
+
+Dividing by $N(t)$, for sufficiently large $t$, we obtain
+
+$$
+\frac{S_{N(t)}}{N(t)}
+\leq
+\frac{t}{N(t)}
+<
+\frac{S_{N(t)+1}}{N(t)+1}
+\frac{N(t)+1}{N(t)}.
+$$
+
+Since $N(t)\to\infty$ almost surely, by the SLLN,
+
+$$
+\frac{S_{N(t)}}{N(t)}
+\xrightarrow{a.s.}\mu
+$$
+
+and
+
+$$
+\frac{S_{N(t)+1}}{N(t)+1}
+\xrightarrow{a.s.}\mu.
+$$
+
+Also,
+
+$$
+\frac{N(t)+1}{N(t)}
+\xrightarrow{a.s.}1.
+$$
+
+Therefore, by the squeeze theorem,
+
+$$
+\frac{t}{N(t)}
+\xrightarrow{a.s.}\mu.
+$$
+
+Equivalently,
+
+$$
+\boxed{
+\frac{N(t)}{t}
+\xrightarrow{a.s.}\frac1\mu.
+}
+$$
+
+This means that the first-order behavior of $N(t)$ is
+
+$$
+N(t)\sim\frac t\mu
+\qquad a.s.
+$$
+
+Therefore, a natural choice of the centering parameter is
+
+$$
+\boxed{
+a(t)=\frac t\mu.
+}
+$$
+
+However, the SLLN only tells us the first-order behavior of $N(t)$. It does not tell us the magnitude or distribution of the random fluctuations around this deterministic trend.
+
+##### 3. Second-order behavior: A heuristic derivation
+
+By the central limit theorem,
+
+$$
+\frac{S_n-n\mu}{\sigma\sqrt n}
+\Rightarrow Z,
+\qquad Z\sim N(0,1).
+$$
+
+Heuristically, we may interpret this as
+
+$$
+S_n\approx n\mu+\sigma\sqrt n\,Z.
+$$
+
+The first term represents the deterministic trend, while the second term represents the random fluctuation around that trend.
+
+Since
+
+$$
+N(t)\approx\frac t\mu,
+$$
+
+we may expect the fluctuation in accumulated waiting time near the renewal index $N(t)$ to have scale
+
+$$
+\sigma\sqrt{\frac t\mu}.
+$$
+
+However, this is the fluctuation in time rather than the fluctuation in the number of renewals.
+
+Since each renewal requires, on average, $\mu$ units of time, we divide the fluctuation in time by $\mu$ to convert it into a fluctuation in the number of renewals.
+
+This suggests
+
+$$
+\begin{aligned}
+b(t)
+&=\frac{\sigma\sqrt{t/\mu}}{\mu}\\
+&=\sigma\mu^{-3/2}\sqrt t.
+\end{aligned}
+$$
+
+Hence a candidate for the scaling parameter is
+
+$$
+\boxed{
+b(t)=\sigma\mu^{-3/2}\sqrt t.
+}
+$$
+
+There is, however, a technical problem in this heuristic argument.
+
+Unlike almost-sure convergence, convergence in distribution does not generally allow us to replace a deterministic index by a random index tending to infinity.
+
+In particular,
+
+$$
+\frac{S_n-n\mu}{\sigma\sqrt n}
+\Rightarrow Z
+$$
+
+does not automatically imply
+
+$$
+\frac{S_{N(t)}-\mu N(t)}
+{\sigma\sqrt{N(t)}}
+\Rightarrow Z.
+$$
+
+Therefore, the above argument should be regarded as a heuristic derivation rather than a rigorous proof.
+
+Although it provides a natural candidate for $b(t)$, we would still like to investigate whether the scaling parameter can be discovered in a more systematic manner.
+
+##### 4. Introducing an unknown perturbation
+
+From the SLLN, we have already discovered the first-order behavior
+
+$$
+N(t)\sim\frac t\mu
+\qquad a.s.
+$$
+
+Instead of assuming that the fluctuation is of order $\sqrt t$, we introduce an unknown deterministic perturbation $h(t)$ satisfying
+
+$$
+h(t)=o(t).
+$$
+
+This allows us to investigate fluctuations around the first-order deterministic trend.
+
+Define
+
+$$
+n_t=
+\left\lfloor
+\frac t\mu+h(t)
+\right\rfloor+1.
+$$
+
+Then
+
+$$
+n_t=\frac t\mu+h(t)+O(1).
+$$
+
+Since $h(t)=o(t)$,
+
+$$
+\frac{n_t}{t}\to\frac1\mu,
+$$
+
+and consequently,
+
+$$
+n_t\to\infty.
+$$
+
+Recall the event identity
+
+$$
+\{N(t)<n\}=\{S_n>t\}.
+$$
+
+Therefore,
+
+$$
+\begin{aligned}
+P(N(t)<n_t)
+&=P(S_{n_t}>t)\\
+&=
+P\left(
+\frac{S_{n_t}-\mu n_t}
+{\sigma\sqrt{n_t}}
+>
+\frac{t-\mu n_t}
+{\sigma\sqrt{n_t}}
+\right).
+\end{aligned}
+$$
+
+Since $n_t$ is deterministic and $n_t\to\infty$, by the CLT,
+
+$$
+\frac{S_{n_t}-\mu n_t}
+{\sigma\sqrt{n_t}}
+\Rightarrow N(0,1).
+$$
+
+Therefore, the remaining problem is to investigate the deterministic threshold
+
+$$
+c_t=\frac{t-\mu n_t}{\sigma\sqrt{n_t}}.
+$$
+
+Substituting the expression of $n_t$, we obtain
+
+$$
+\begin{aligned}
+t-\mu n_t
+&=
+t-\mu\left(
+\frac t\mu+h(t)+O(1)
+\right)\\
+&=-\mu h(t)+O(1).
+\end{aligned}
+$$
+
+For the denominator,
+
+$$
+\begin{aligned}
+\sigma\sqrt{n_t}
+&=\sigma\sqrt t\sqrt{\frac{n_t}{t}}\\
+&=\sigma\sqrt t
+\sqrt{\frac1\mu+o(1)}.
+\end{aligned}
+$$
+
+Hence,
+
+$$
+\begin{aligned}
+c_t
+&=
+\frac{-\mu h(t)+O(1)}
+{\sigma\sqrt t\sqrt{1/\mu+o(1)}}\\
+&=
+\frac{-\mu h(t)/\sqrt t+O(t^{-1/2})}
+{\sigma\sqrt{1/\mu+o(1)}}.
+\end{aligned}
+$$
+
+Equivalently,
+
+$$
+\boxed{
+c_t=
+-\frac{\mu^{3/2}}{\sigma}
+\frac{h(t)}{\sqrt t}(1+o(1))
++O(t^{-1/2}).
+}
+$$
+
+Notice that we have not assumed that $h(t)$ is of order $\sqrt t$.
+
+Instead, the quantity
+
+$$
+\boxed{\frac{h(t)}{\sqrt t}}
+$$
+
+emerges naturally from standardizing the partial sum.
+
+This is the critical quantity determining the limiting behavior of the probability $P(N(t)<n_t)$.
+
+##### 5. Determining the order of the fluctuations
+
+We now want to investigate
+
+$$
+W_t=\frac{N(t)-t/\mu}{b(t)},
+$$
+
+where $b(t)>0$ is still unknown.
+
+For any fixed $x\in\mathbb R$, let
+
+$$
+h(t)=xb(t).
+$$
+
+Then
+
+$$
+n_t=
+\left\lfloor
+\frac t\mu+xb(t)
+\right\rfloor+1,
+$$
+
+and
+
+$$
+P(W_t\leq x)
+=
+P(N(t)<n_t)
+=
+P(S_{n_t}>t).
+$$
+
+Suppose first that $b(t)=o(t)$.
+
+From the preceding calculation,
+
+$$
+c_t=
+-\frac{\mu^{3/2}}{\sigma}
+x\frac{b(t)}{\sqrt t}(1+o(1))
++O(t^{-1/2}).
+$$
+
+Thus, the limiting behavior depends on the relative magnitude of $b(t)$ and $\sqrt t$.
+
+**Case I: The scaling parameter is too small.**
+
+Suppose
+
+$$
+b(t)=o(\sqrt t).
+$$
+
+Then, for every fixed $x\in\mathbb R$,
+
+$$
+c_t\to0.
+$$
+
+By the CLT and the continuity of the standard normal distribution function,
+
+$$
+\begin{aligned}
+P(W_t\leq x)
+&\to P(Z>0)\\
+&=\frac12.
+\end{aligned}
+$$
+
+Therefore, the pointwise limit of the distribution functions is
+
+$$
+F(x)=\frac12,
+\qquad x\in\mathbb R.
+$$
+
+However, this is not a proper distribution function, since
+
+$$
+\lim_{x\to-\infty}F(x)
+=
+\lim_{x\to\infty}F(x)
+=
+\frac12.
+$$
+
+Consequently, this normalization cannot produce a proper weak limit.
+
+Intuitively, the scaling parameter is too small, so the fluctuations of the normalized random variable become excessively large.
+
+**Case II: The scaling parameter is too large.**
+
+Suppose
+
+$$
+\sqrt t=o(b(t)),
+\qquad b(t)=o(t).
+$$
+
+Then
+
+$$
+\frac{b(t)}{\sqrt t}\to\infty.
+$$
+
+For $x>0$,
+
+$$
+c_t\to-\infty,
+$$
+
+and hence
+
+$$
+P(W_t\leq x)\to1.
+$$
+
+For $x<0$,
+
+$$
+c_t\to+\infty,
+$$
+
+and hence
+
+$$
+P(W_t\leq x)\to0.
+$$
+
+Therefore,
+
+$$
+W_t\Rightarrow0.
+$$
+
+The limiting distribution is degenerate at zero.
+
+Notice that we do not need convergence of the distribution functions at $x=0$, since zero is a discontinuity point of the limiting distribution function.
+
+Intuitively, the scaling parameter is too large, so the fluctuations are compressed toward zero.
+
+**Case III: The scaling parameter has the appropriate order.**
+
+Suppose
+
+$$
+\frac{b(t)}{\sqrt t}\to c,
+\qquad 0<c<\infty.
+$$
+
+Then
+
+$$
+c_t\to
+-\frac{\mu^{3/2}}{\sigma}cx.
+$$
+
+Consequently,
+
+$$
+\begin{aligned}
+P(W_t\leq x)
+&\to
+P\left(
+Z>-\frac{\mu^{3/2}}{\sigma}cx
+\right)\\
+&=
+\Phi\left(
+\frac{\mu^{3/2}}{\sigma}cx
+\right).
+\end{aligned}
+$$
+
+This is a proper, non-degenerate distribution function.
+
+Therefore, among these possible asymptotic orders, the appropriate fluctuation scale is
+
+$$
+\boxed{
+b(t)\asymp\sqrt t.
+}
+$$
+
+In particular, choosing a scale satisfying
+
+$$
+b(t)\sim c\sqrt t,
+\qquad 0<c<\infty,
+$$
+
+produces a proper, non-degenerate limiting distribution.
+
+The order of the fluctuations has emerged from the mathematical constraints rather than being assumed beforehand.
+
+##### 6. Discovering the limiting distribution
+
+Now that we have discovered the appropriate fluctuation order, we choose the simplest scaling parameter of this order:
+
+$$
+b(t)=\sqrt t.
+$$
+
+Consider
+
+$$
+W_t=\frac{N(t)-t/\mu}{\sqrt t}.
+$$
+
+From Case III, with $c=1$, we have
+
+$$
+\begin{aligned}
+P(W_t\leq x)
+&\to
+\Phi\left(
+\frac{\mu^{3/2}}{\sigma}x
+\right)\\
+&=
+\Phi\left(
+\frac{x}{\sqrt{\sigma^2/\mu^3}}
+\right).
+\end{aligned}
+$$
+
+Recall that if
+
+$$
+Y\sim N(0,\tau^2),
+$$
+
+then its distribution function is
+
+$$
+P(Y\leq x)=\Phi\left(\frac x\tau\right).
+$$
+
+Comparing the two expressions, we identify
+
+$$
+\tau=\frac{\sigma}{\mu^{3/2}},
+$$
+
+and therefore,
+
+$$
+\tau^2=\frac{\sigma^2}{\mu^3}.
+$$
+
+Consequently,
+
+$$
+\boxed{
+\frac{N(t)-t/\mu}{\sqrt t}
+\Rightarrow
+N\left(0,\frac{\sigma^2}{\mu^3}\right).
+}
+$$
+
+Notice that we did not assume the limiting distribution of the normalized renewal count beforehand.
+
+Its distribution has emerged from the CLT, the renewal event identity, and the appropriate choice of fluctuation order.
+
+Finally, if we want the limiting distribution to be $N(0,1)$, we standardize the limiting normal distribution by dividing by
+
+$$
+\frac{\sigma}{\mu^{3/2}}.
+$$
+
+Hence,
+
+$$
+\boxed{
+\frac{N(t)-t/\mu}
+{\sigma\mu^{-3/2}\sqrt t}
+\Rightarrow N(0,1).
+}
+$$
+
+Thus, we have discovered both the normalization and the limiting distribution appearing in Exercise 39.
+
+The centering parameter is
+
+$$
+\boxed{a(t)=\frac t\mu,}
+$$
+
+and the scaling parameter for a standard normal limit is
+
+$$
+\boxed{b(t)=\sigma\mu^{-3/2}\sqrt t.}
+$$
+
+##### 7. A connection to the delta method and asymptotic inversion
+
+There is another way to understand the scaling parameter.
+
+Suppose a process has a deterministic trend
+
+$$
+s=g(n)
+$$
+
+and a random fluctuation with scale $r(n)$.
+
+Heuristically, when we invert this process, the deterministic trend becomes
+
+$$
+n=g^{-1}(s).
+$$
+
+By local linearization,
+
+$$
+g(n+\Delta n)-g(n)
+\approx g'(n)\Delta n.
+$$
+
+Therefore, a fluctuation in $s$ of magnitude $r(n)$ corresponds approximately to a fluctuation in $n$ of magnitude
+
+$$
+\frac{r(n)}{|g'(n)|}.
+$$
+
+In the renewal process, the deterministic trend is
+
+$$
+g(n)=\mu n,
+$$
+
+with inverse
+
+$$
+g^{-1}(t)=\frac t\mu.
+$$
+
+The CLT tells us that the fluctuation scale of $S_n$ is
+
+$$
+r(n)=\sigma\sqrt n.
+$$
+
+Since
+
+$$
+g'(n)=\mu,
+$$
+
+the inverse fluctuation scale is heuristically
+
+$$
+\begin{aligned}
+\frac{r(g^{-1}(t))}
+{|g'(g^{-1}(t))|}
+&=
+\frac{\sigma\sqrt{t/\mu}}{\mu}\\
+&=\sigma\mu^{-3/2}\sqrt t.
+\end{aligned}
+$$
+
+This is consistent with the scaling parameter discovered above.
+
+The underlying intuition is closely related to the delta method: local linearization transfers random fluctuations through a transformation.
+
+However, this is a heuristic principle of asymptotic inversion, rather than a direct application of the ordinary delta method.
+
+For the renewal process, the rigorous justification comes from the deterministic-index event conversion established earlier.
+
+##### 8. From mathematical verification to mathematical discovery
+
+Looking back at the original exercise, the normalization
+
+$$
+\frac{N(t)-t/\mu}
+{\sigma\mu^{-3/2}\sqrt t}
+$$
+
+already contains several pieces of mathematical knowledge:
+
+- The first-order deterministic behavior of $N(t)$.
+- The order of its random fluctuations.
+- The relationship between the fluctuations of a process and those of its inverse.
+- The variance of the limiting distribution.
+
+When the exercise provides us with this expression, it has already answered several mathematical questions before we even begin the proof.
+
+If we are only given the definition of $N(t)$, the investigation can instead be arranged as follows:
+
+1. Use the SLLN to investigate the first-order behavior and identify a natural centering parameter.
+
+2. Introduce an unknown perturbation around the deterministic trend without assuming its order beforehand.
+
+3. Use the CLT to investigate the second-order behavior.
+
+4. Examine which fluctuation scales can produce a proper, non-degenerate limiting distribution.
+
+5. Identify the limiting distribution and its parameters.
+
+6. Standardize the limiting distribution if necessary.
+
+There is still an element of conjecture in this process. For example, we must recognize that the SLLN and the CLT are relevant to the investigation, and that the counting process can be studied through its relationship with the partial-sum process.
+
+However, these conjectures are not arbitrary.
+
+The more mathematical knowledge we possess, the more constraints we can impose on the unknown quantities, and the less we need to rely on blind guessing.
+
+Perhaps mathematical discovery is not about eliminating guessing completely, but about transforming guessing into a process increasingly constrained by mathematical reasoning.
+
+In the original exercise, we verified a given asymptotic form.
+
+In this extended investigation, we attempted to understand how such a form could have been discovered in the first place.
+
+
+$\textbf{Note:}$ The investigation above was written with the aid of AI. To explain why I chose to do this, I would like to quote Richard Feynman:
+
+> What I cannot create, I do not understand.
+
+Merely verifying the given asymptotic form is relatively easy. However, if I do not understand how to construct this form in the first place, I cannot claim that I truly understand this exercise.

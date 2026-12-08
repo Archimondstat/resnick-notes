@@ -6,7 +6,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <title>Chap 9, Characteristic Functions and the Central Limit Theorem | Notes on A Probability Path (Resnick)</title>
   <meta name="description" content="Chap 9, Characteristic Functions and the Central Limit Theorem | Notes on A Probability Path (Resnick)" />
-  <meta name="generator" content="bookdown 0.42 and GitBook 2.6.7" />
+  <meta name="generator" content="bookdown 0.46 and GitBook 2.6.7" />
 
   <meta property="og:title" content="Chap 9, Characteristic Functions and the Central Limit Theorem | Notes on A Probability Path (Resnick)" />
   <meta property="og:type" content="book" />
@@ -23,7 +23,7 @@
 <meta name="author" content="Zhanwen Peng" />
 
 
-<meta name="date" content="2026-12-07" />
+<meta name="date" content="2026-12-08" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -729,6 +729,10 @@
 <li class="chapter" data-level="" data-path="chap-9-characteristic-functions-and-the-central-limit-theorem.html"><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#b-47"><i class="fa fa-check"></i>(b)</a></li>
 </ul></li>
 <li class="chapter" data-level="" data-path="chap-9-characteristic-functions-and-the-central-limit-theorem.html"><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#ex-37-2"><i class="fa fa-check"></i>Ex 37</a></li>
+<li class="chapter" data-level="" data-path="chap-9-characteristic-functions-and-the-central-limit-theorem.html"><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#ex-39-2"><i class="fa fa-check"></i>Ex 39</a>
+<ul>
+<li class="chapter" data-level="" data-path="chap-9-characteristic-functions-and-the-central-limit-theorem.html"><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#beyond-exercise-39-from-verification-to-discovery"><i class="fa fa-check"></i>Beyond Exercise 39: From Verification to Discovery</a></li>
+</ul></li>
 </ul></li>
 </ul></li>
 </ul>
@@ -4117,7 +4121,781 @@ P(|Z|\geq45.86199).
 <p>The hypothesis test itself cannot identify which explanation is responsible.</p>
 <p>Thus, the data are inconsistent with the joint model of independent Bernoulli births with probability <span class="math inline">\(1/2\)</span>, but the calculation alone does not establish the reason for this inconsistency.</p>
 <p>In particular, we cannot conclude solely from this test that the true biological probability differs from <span class="math inline">\(1/2\)</span>, nor can we conclude that the recorded data must be incorrect.</p>
+</div>
+<div id="ex-39-2" class="section level3 hasAnchor">
+<h3>Ex 39<a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#ex-39-2" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div class="problem">
+<p><strong>Renewal theory.</strong> Suppose <span class="math inline">\(\{X_n,n\geq1\}\)</span> are iid non-negative random variables with common mean <span class="math inline">\(\mu\)</span> and variance <span class="math inline">\(\sigma^2\)</span>. Use the central limit theorem to derive an asymptotic normality result for</p>
+<p><span class="math display">\[
+N(t)=\sup\{n:S_n\leq t\},
+\]</span></p>
+<p>namely,</p>
+<p><span class="math display">\[
+\frac{N(t)-\frac{t}{\mu}}
+{\sigma t^{1/2}\mu^{-3/2}}
+\Rightarrow N(0,1).
+\]</span></p>
+</div>
+<p><span class="math inline">\(\textbf{Answer:}\)</span></p>
+<p>Suppose <span class="math inline">\(0&lt;\mu&lt;\infty\)</span> and <span class="math inline">\(0&lt;\sigma^2&lt;\infty\)</span>.</p>
+<p>In this exercise, we are asked to verify the asymptotic form</p>
+<p><span class="math display">\[
+\frac{N(t)-t/\mu}
+{\sigma\sqrt t\,\mu^{-3/2}}
+\Rightarrow N(0,1).
+\]</span></p>
+<p>Recall that</p>
+<p><span class="math display">\[
+S_n=\sum_{k=1}^nX_k
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+N(t)=\sup\{n:S_n\leq t\}.
+\]</span></p>
+<p>Since <span class="math inline">\(\{X_n\}\)</span> are non-negative random variables, <span class="math inline">\(S_n\)</span> is non-decreasing in <span class="math inline">\(n\)</span>.</p>
+<p>Therefore,</p>
+<p><span class="math display">\[
+\{N(t)\geq n\}=\{S_n\leq t\}.
+\]</span></p>
+<p>Taking complements, we have</p>
+<p><span class="math display">\[
+\boxed{
+\{N(t)&lt;n\}=\{S_n&gt;t\}.
+}
+\]</span></p>
+<p>For any fixed <span class="math inline">\(x\in\mathbb R\)</span>, consider</p>
+<p><span class="math display">\[
+\begin{aligned}
+&amp;P\left(
+\frac{N(t)-t/\mu}
+{\sigma\sqrt t\,\mu^{-3/2}}
+\leq x
+\right)\\
+&amp;\quad=
+P\left(
+N(t)\leq
+\frac t\mu+x\sigma\sqrt t\,\mu^{-3/2}
+\right).
+\end{aligned}
+\]</span></p>
+<p>Since <span class="math inline">\(N(t)\)</span> is integer-valued, define</p>
+<p><span class="math display">\[
+n_t=
+\left\lfloor
+\frac t\mu+x\sigma\sqrt t\,\mu^{-3/2}
+\right\rfloor+1.
+\]</span></p>
+<p>Then</p>
+<p><span class="math display">\[
+n_t=\frac t\mu+x\sigma\sqrt t\,\mu^{-3/2}+O(1).
+\]</span></p>
+<p>Consequently,</p>
+<p><span class="math display">\[
+\frac{n_t}{t}
+=
+\frac1\mu
++x\sigma t^{-1/2}\mu^{-3/2}
++O(t^{-1})
+\longrightarrow\frac1\mu.
+\]</span></p>
+<p>In particular,</p>
+<p><span class="math display">\[
+n_t\longrightarrow\infty
+\qquad(t\to\infty).
+\]</span></p>
+<p>Now we have changed the original problem into investigating <span class="math inline">\(P(N(t)\leq n_t-1)\)</span>.</p>
+<p>Using the event identity established above,</p>
+<p><span class="math display">\[
+\begin{aligned}
+&amp;P\left(
+\frac{N(t)-t/\mu}
+{\sigma\sqrt t\,\mu^{-3/2}}
+\leq x
+\right)\\
+&amp;\quad=P(N(t)\leq n_t-1)\\
+&amp;\quad=P(N(t)&lt;n_t)\\
+&amp;\quad=P(S_{n_t}&gt;t)\\
+&amp;\quad=
+P\left(
+\frac{S_{n_t}-\mu n_t}
+{\sigma\sqrt{n_t}}
+&gt;
+\frac{t-\mu n_t}
+{\sigma\sqrt{n_t}}
+\right).
+\end{aligned}
+\]</span></p>
+<p>By the central limit theorem,</p>
+<p><span class="math display">\[
+\frac{S_n-\mu n}{\sigma\sqrt n}
+\Rightarrow N(0,1).
+\]</span></p>
+<p>Since <span class="math inline">\(n_t\)</span> is deterministic and <span class="math inline">\(n_t\to\infty\)</span>, we have</p>
+<p><span class="math display">\[
+\frac{S_{n_t}-\mu n_t}
+{\sigma\sqrt{n_t}}
+\Rightarrow N(0,1).
+\]</span></p>
+<p>We now investigate the threshold on the RHS,</p>
+<p><span class="math display">\[
+\frac{t-\mu n_t}{\sigma\sqrt{n_t}}.
+\]</span></p>
+<p>For the numerator, since</p>
+<p><span class="math display">\[
+n_t=\frac t\mu+x\sigma\sqrt t\,\mu^{-3/2}+O(1),
+\]</span></p>
+<p>we obtain</p>
+<p><span class="math display">\[
+\begin{aligned}
+t-\mu n_t
+&amp;=t-\mu\left(
+\frac t\mu
++x\sigma\sqrt t\,\mu^{-3/2}
++O(1)
+\right)\\
+&amp;=-x\sigma\sqrt t\,\mu^{-1/2}+O(1).
+\end{aligned}
+\]</span></p>
+<p>For the denominator, since <span class="math inline">\(n_t/t\to1/\mu\)</span>,</p>
+<p><span class="math display">\[
+\begin{aligned}
+\sigma\sqrt{n_t}
+&amp;=\sigma\sqrt t\sqrt{\frac{n_t}{t}}\\
+&amp;\sim\sigma\sqrt t\,\mu^{-1/2}.
+\end{aligned}
+\]</span></p>
+<p>Therefore,</p>
+<p><span class="math display">\[
+\begin{aligned}
+\frac{t-\mu n_t}{\sigma\sqrt{n_t}}
+&amp;=
+\frac{
+-x\sigma\sqrt t\,\mu^{-1/2}+O(1)
+}{
+\sigma\sqrt t\sqrt{n_t/t}
+}\\
+&amp;=
+\frac{
+-x\sigma\mu^{-1/2}+O(t^{-1/2})
+}{
+\sigma\sqrt{n_t/t}
+}\\
+&amp;\longrightarrow
+\frac{-x\sigma\mu^{-1/2}}
+{\sigma\mu^{-1/2}}\\
+&amp;=-x.
+\end{aligned}
+\]</span></p>
+<p>Hence, we have established that</p>
+<p><span class="math display">\[
+\frac{S_{n_t}-\mu n_t}
+{\sigma\sqrt{n_t}}
+\Rightarrow N(0,1)
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+\frac{t-\mu n_t}
+{\sigma\sqrt{n_t}}
+\longrightarrow-x.
+\]</span></p>
+<p>Let <span class="math inline">\(Z\sim N(0,1)\)</span>, with distribution function <span class="math inline">\(\Phi\)</span>.</p>
+<p>Since <span class="math inline">\(\Phi\)</span> is continuous everywhere, by weak convergence and the convergence of the deterministic threshold,</p>
+<p><span class="math display">\[
+\begin{aligned}
+&amp;P\left(
+\frac{N(t)-t/\mu}
+{\sigma\sqrt t\,\mu^{-3/2}}
+\leq x
+\right)\\
+&amp;\quad=
+P\left(
+\frac{S_{n_t}-\mu n_t}
+{\sigma\sqrt{n_t}}
+&gt;
+\frac{t-\mu n_t}
+{\sigma\sqrt{n_t}}
+\right)\\
+&amp;\quad\longrightarrow P(Z&gt;-x)\\
+&amp;\quad=1-\Phi(-x)\\
+&amp;\quad=\Phi(x).
+\end{aligned}
+\]</span></p>
+<p>The last equality follows from the symmetry of the standard normal distribution.</p>
+<p>Since this holds for every <span class="math inline">\(x\in\mathbb R\)</span>, we conclude that</p>
+<p><span class="math display">\[
+\boxed{
+\frac{N(t)-t/\mu}
+{\sigma\sqrt t\,\mu^{-3/2}}
+\Rightarrow N(0,1),
+\qquad t\to\infty.
+}
+\]</span></p>
+<p>This completes the proof.</p>
+<div id="beyond-exercise-39-from-verification-to-discovery" class="section level4 hasAnchor">
+<h4>Beyond Exercise 39: From Verification to Discovery<a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#beyond-exercise-39-from-verification-to-discovery" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<p>When we were in high school, mathematical problems tended to be arranged in a perfect form. The form of a question was often so delicately designed that we could guess the solution from the question itself.</p>
+<p>However, this exercise reminds me of the inverse problem: how do we arrive at such a delicate form in the first place?</p>
+<p>In Exercise 39, we are given the asymptotic form of the renewal process and asked to verify it. Once the normalization is given, the direction of the proof becomes relatively clear.</p>
+<p>But suppose we are given only the definition of <span class="math inline">\(N(t)\)</span>, without knowing either the normalization or the limiting distribution. How could we discover them?</p>
+<p>Would the process inevitably involve guessing, or could we develop a systematic approach based on the mathematical knowledge we already possess?</p>
+<p>This is what I would like to investigate beyond the original exercise.</p>
+<div id="the-original-question" class="section level5 hasAnchor">
+<h5>1. The original question<a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#the-original-question" class="anchor-section" aria-label="Anchor link to header"></a></h5>
+<p>Suppose we only start from</p>
+<p><span class="math display">\[
+N(t)=\sup\{n:S_n\leq t\},
+\]</span></p>
+<p>where</p>
+<p><span class="math display">\[
+S_n=\sum_{k=1}^n X_k,
+\]</span></p>
+<p>and <span class="math inline">\(\{X_n\}\)</span> are iid non-negative random variables with</p>
+<p><span class="math display">\[
+E[X_n]=\mu&gt;0,
+\qquad
+0&lt;\operatorname{Var}(X_n)=\sigma^2&lt;\infty.
+\]</span></p>
+<p>We want to find deterministic functions <span class="math inline">\(a(t)\)</span> and <span class="math inline">\(b(t)&gt;0\)</span>, and investigate the limiting distribution of</p>
+<p><span class="math display">\[
+\frac{N(t)-a(t)}{b(t)}.
+\]</span></p>
+<p>More precisely, we want to find <span class="math inline">\(a(t)\)</span> and <span class="math inline">\(b(t)\)</span> such that</p>
+<p><span class="math display">\[
+\frac{N(t)-a(t)}{b(t)}
+\Rightarrow Y,
+\]</span></p>
+<p>where <span class="math inline">\(Y\)</span> has a proper, non-degenerate distribution.</p>
+<p>At this stage, neither the normalization nor the limiting distribution is assumed.</p>
+</div>
+<div id="first-order-behavior-discovering-the-centering-parameter" class="section level5 hasAnchor">
+<h5>2. First-order behavior: Discovering the centering parameter<a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#first-order-behavior-discovering-the-centering-parameter" class="anchor-section" aria-label="Anchor link to header"></a></h5>
+<p>By the strong law of large numbers,</p>
+<p><span class="math display">\[
+\frac{S_n}{n}\xrightarrow{a.s.}\mu.
+\]</span></p>
+<p>Since <span class="math inline">\(\mu&gt;0\)</span>, we have <span class="math inline">\(S_n\to\infty\)</span> almost surely, and hence <span class="math inline">\(N(t)\)</span> is finite almost surely for each finite <span class="math inline">\(t\)</span>.</p>
+<p>Furthermore, since every fixed partial sum <span class="math inline">\(S_n\)</span> is finite almost surely,</p>
+<p><span class="math display">\[
+N(t)\to\infty
+\qquad a.s.
+\]</span></p>
+<p>Recall that</p>
+<p><span class="math display">\[
+S_{N(t)}\leq t&lt;S_{N(t)+1}.
+\]</span></p>
+<p>Dividing by <span class="math inline">\(N(t)\)</span>, for sufficiently large <span class="math inline">\(t\)</span>, we obtain</p>
+<p><span class="math display">\[
+\frac{S_{N(t)}}{N(t)}
+\leq
+\frac{t}{N(t)}
+&lt;
+\frac{S_{N(t)+1}}{N(t)+1}
+\frac{N(t)+1}{N(t)}.
+\]</span></p>
+<p>Since <span class="math inline">\(N(t)\to\infty\)</span> almost surely, by the SLLN,</p>
+<p><span class="math display">\[
+\frac{S_{N(t)}}{N(t)}
+\xrightarrow{a.s.}\mu
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+\frac{S_{N(t)+1}}{N(t)+1}
+\xrightarrow{a.s.}\mu.
+\]</span></p>
+<p>Also,</p>
+<p><span class="math display">\[
+\frac{N(t)+1}{N(t)}
+\xrightarrow{a.s.}1.
+\]</span></p>
+<p>Therefore, by the squeeze theorem,</p>
+<p><span class="math display">\[
+\frac{t}{N(t)}
+\xrightarrow{a.s.}\mu.
+\]</span></p>
+<p>Equivalently,</p>
+<p><span class="math display">\[
+\boxed{
+\frac{N(t)}{t}
+\xrightarrow{a.s.}\frac1\mu.
+}
+\]</span></p>
+<p>This means that the first-order behavior of <span class="math inline">\(N(t)\)</span> is</p>
+<p><span class="math display">\[
+N(t)\sim\frac t\mu
+\qquad a.s.
+\]</span></p>
+<p>Therefore, a natural choice of the centering parameter is</p>
+<p><span class="math display">\[
+\boxed{
+a(t)=\frac t\mu.
+}
+\]</span></p>
+<p>However, the SLLN only tells us the first-order behavior of <span class="math inline">\(N(t)\)</span>. It does not tell us the magnitude or distribution of the random fluctuations around this deterministic trend.</p>
+</div>
+<div id="second-order-behavior-a-heuristic-derivation" class="section level5 hasAnchor">
+<h5>3. Second-order behavior: A heuristic derivation<a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#second-order-behavior-a-heuristic-derivation" class="anchor-section" aria-label="Anchor link to header"></a></h5>
+<p>By the central limit theorem,</p>
+<p><span class="math display">\[
+\frac{S_n-n\mu}{\sigma\sqrt n}
+\Rightarrow Z,
+\qquad Z\sim N(0,1).
+\]</span></p>
+<p>Heuristically, we may interpret this as</p>
+<p><span class="math display">\[
+S_n\approx n\mu+\sigma\sqrt n\,Z.
+\]</span></p>
+<p>The first term represents the deterministic trend, while the second term represents the random fluctuation around that trend.</p>
+<p>Since</p>
+<p><span class="math display">\[
+N(t)\approx\frac t\mu,
+\]</span></p>
+<p>we may expect the fluctuation in accumulated waiting time near the renewal index <span class="math inline">\(N(t)\)</span> to have scale</p>
+<p><span class="math display">\[
+\sigma\sqrt{\frac t\mu}.
+\]</span></p>
+<p>However, this is the fluctuation in time rather than the fluctuation in the number of renewals.</p>
+<p>Since each renewal requires, on average, <span class="math inline">\(\mu\)</span> units of time, we divide the fluctuation in time by <span class="math inline">\(\mu\)</span> to convert it into a fluctuation in the number of renewals.</p>
+<p>This suggests</p>
+<p><span class="math display">\[
+\begin{aligned}
+b(t)
+&amp;=\frac{\sigma\sqrt{t/\mu}}{\mu}\\
+&amp;=\sigma\mu^{-3/2}\sqrt t.
+\end{aligned}
+\]</span></p>
+<p>Hence a candidate for the scaling parameter is</p>
+<p><span class="math display">\[
+\boxed{
+b(t)=\sigma\mu^{-3/2}\sqrt t.
+}
+\]</span></p>
+<p>There is, however, a technical problem in this heuristic argument.</p>
+<p>Unlike almost-sure convergence, convergence in distribution does not generally allow us to replace a deterministic index by a random index tending to infinity.</p>
+<p>In particular,</p>
+<p><span class="math display">\[
+\frac{S_n-n\mu}{\sigma\sqrt n}
+\Rightarrow Z
+\]</span></p>
+<p>does not automatically imply</p>
+<p><span class="math display">\[
+\frac{S_{N(t)}-\mu N(t)}
+{\sigma\sqrt{N(t)}}
+\Rightarrow Z.
+\]</span></p>
+<p>Therefore, the above argument should be regarded as a heuristic derivation rather than a rigorous proof.</p>
+<p>Although it provides a natural candidate for <span class="math inline">\(b(t)\)</span>, we would still like to investigate whether the scaling parameter can be discovered in a more systematic manner.</p>
+</div>
+<div id="introducing-an-unknown-perturbation" class="section level5 hasAnchor">
+<h5>4. Introducing an unknown perturbation<a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#introducing-an-unknown-perturbation" class="anchor-section" aria-label="Anchor link to header"></a></h5>
+<p>From the SLLN, we have already discovered the first-order behavior</p>
+<p><span class="math display">\[
+N(t)\sim\frac t\mu
+\qquad a.s.
+\]</span></p>
+<p>Instead of assuming that the fluctuation is of order <span class="math inline">\(\sqrt t\)</span>, we introduce an unknown deterministic perturbation <span class="math inline">\(h(t)\)</span> satisfying</p>
+<p><span class="math display">\[
+h(t)=o(t).
+\]</span></p>
+<p>This allows us to investigate fluctuations around the first-order deterministic trend.</p>
+<p>Define</p>
+<p><span class="math display">\[
+n_t=
+\left\lfloor
+\frac t\mu+h(t)
+\right\rfloor+1.
+\]</span></p>
+<p>Then</p>
+<p><span class="math display">\[
+n_t=\frac t\mu+h(t)+O(1).
+\]</span></p>
+<p>Since <span class="math inline">\(h(t)=o(t)\)</span>,</p>
+<p><span class="math display">\[
+\frac{n_t}{t}\to\frac1\mu,
+\]</span></p>
+<p>and consequently,</p>
+<p><span class="math display">\[
+n_t\to\infty.
+\]</span></p>
+<p>Recall the event identity</p>
+<p><span class="math display">\[
+\{N(t)&lt;n\}=\{S_n&gt;t\}.
+\]</span></p>
+<p>Therefore,</p>
+<p><span class="math display">\[
+\begin{aligned}
+P(N(t)&lt;n_t)
+&amp;=P(S_{n_t}&gt;t)\\
+&amp;=
+P\left(
+\frac{S_{n_t}-\mu n_t}
+{\sigma\sqrt{n_t}}
+&gt;
+\frac{t-\mu n_t}
+{\sigma\sqrt{n_t}}
+\right).
+\end{aligned}
+\]</span></p>
+<p>Since <span class="math inline">\(n_t\)</span> is deterministic and <span class="math inline">\(n_t\to\infty\)</span>, by the CLT,</p>
+<p><span class="math display">\[
+\frac{S_{n_t}-\mu n_t}
+{\sigma\sqrt{n_t}}
+\Rightarrow N(0,1).
+\]</span></p>
+<p>Therefore, the remaining problem is to investigate the deterministic threshold</p>
+<p><span class="math display">\[
+c_t=\frac{t-\mu n_t}{\sigma\sqrt{n_t}}.
+\]</span></p>
+<p>Substituting the expression of <span class="math inline">\(n_t\)</span>, we obtain</p>
+<p><span class="math display">\[
+\begin{aligned}
+t-\mu n_t
+&amp;=
+t-\mu\left(
+\frac t\mu+h(t)+O(1)
+\right)\\
+&amp;=-\mu h(t)+O(1).
+\end{aligned}
+\]</span></p>
+<p>For the denominator,</p>
+<p><span class="math display">\[
+\begin{aligned}
+\sigma\sqrt{n_t}
+&amp;=\sigma\sqrt t\sqrt{\frac{n_t}{t}}\\
+&amp;=\sigma\sqrt t
+\sqrt{\frac1\mu+o(1)}.
+\end{aligned}
+\]</span></p>
+<p>Hence,</p>
+<p><span class="math display">\[
+\begin{aligned}
+c_t
+&amp;=
+\frac{-\mu h(t)+O(1)}
+{\sigma\sqrt t\sqrt{1/\mu+o(1)}}\\
+&amp;=
+\frac{-\mu h(t)/\sqrt t+O(t^{-1/2})}
+{\sigma\sqrt{1/\mu+o(1)}}.
+\end{aligned}
+\]</span></p>
+<p>Equivalently,</p>
+<p><span class="math display">\[
+\boxed{
+c_t=
+-\frac{\mu^{3/2}}{\sigma}
+\frac{h(t)}{\sqrt t}(1+o(1))
++O(t^{-1/2}).
+}
+\]</span></p>
+<p>Notice that we have not assumed that <span class="math inline">\(h(t)\)</span> is of order <span class="math inline">\(\sqrt t\)</span>.</p>
+<p>Instead, the quantity</p>
+<p><span class="math display">\[
+\boxed{\frac{h(t)}{\sqrt t}}
+\]</span></p>
+<p>emerges naturally from standardizing the partial sum.</p>
+<p>This is the critical quantity determining the limiting behavior of the probability <span class="math inline">\(P(N(t)&lt;n_t)\)</span>.</p>
+</div>
+<div id="determining-the-order-of-the-fluctuations" class="section level5 hasAnchor">
+<h5>5. Determining the order of the fluctuations<a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#determining-the-order-of-the-fluctuations" class="anchor-section" aria-label="Anchor link to header"></a></h5>
+<p>We now want to investigate</p>
+<p><span class="math display">\[
+W_t=\frac{N(t)-t/\mu}{b(t)},
+\]</span></p>
+<p>where <span class="math inline">\(b(t)&gt;0\)</span> is still unknown.</p>
+<p>For any fixed <span class="math inline">\(x\in\mathbb R\)</span>, let</p>
+<p><span class="math display">\[
+h(t)=xb(t).
+\]</span></p>
+<p>Then</p>
+<p><span class="math display">\[
+n_t=
+\left\lfloor
+\frac t\mu+xb(t)
+\right\rfloor+1,
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+P(W_t\leq x)
+=
+P(N(t)&lt;n_t)
+=
+P(S_{n_t}&gt;t).
+\]</span></p>
+<p>Suppose first that <span class="math inline">\(b(t)=o(t)\)</span>.</p>
+<p>From the preceding calculation,</p>
+<p><span class="math display">\[
+c_t=
+-\frac{\mu^{3/2}}{\sigma}
+x\frac{b(t)}{\sqrt t}(1+o(1))
++O(t^{-1/2}).
+\]</span></p>
+<p>Thus, the limiting behavior depends on the relative magnitude of <span class="math inline">\(b(t)\)</span> and <span class="math inline">\(\sqrt t\)</span>.</p>
+<p><strong>Case I: The scaling parameter is too small.</strong></p>
+<p>Suppose</p>
+<p><span class="math display">\[
+b(t)=o(\sqrt t).
+\]</span></p>
+<p>Then, for every fixed <span class="math inline">\(x\in\mathbb R\)</span>,</p>
+<p><span class="math display">\[
+c_t\to0.
+\]</span></p>
+<p>By the CLT and the continuity of the standard normal distribution function,</p>
+<p><span class="math display">\[
+\begin{aligned}
+P(W_t\leq x)
+&amp;\to P(Z&gt;0)\\
+&amp;=\frac12.
+\end{aligned}
+\]</span></p>
+<p>Therefore, the pointwise limit of the distribution functions is</p>
+<p><span class="math display">\[
+F(x)=\frac12,
+\qquad x\in\mathbb R.
+\]</span></p>
+<p>However, this is not a proper distribution function, since</p>
+<p><span class="math display">\[
+\lim_{x\to-\infty}F(x)
+=
+\lim_{x\to\infty}F(x)
+=
+\frac12.
+\]</span></p>
+<p>Consequently, this normalization cannot produce a proper weak limit.</p>
+<p>Intuitively, the scaling parameter is too small, so the fluctuations of the normalized random variable become excessively large.</p>
+<p><strong>Case II: The scaling parameter is too large.</strong></p>
+<p>Suppose</p>
+<p><span class="math display">\[
+\sqrt t=o(b(t)),
+\qquad b(t)=o(t).
+\]</span></p>
+<p>Then</p>
+<p><span class="math display">\[
+\frac{b(t)}{\sqrt t}\to\infty.
+\]</span></p>
+<p>For <span class="math inline">\(x&gt;0\)</span>,</p>
+<p><span class="math display">\[
+c_t\to-\infty,
+\]</span></p>
+<p>and hence</p>
+<p><span class="math display">\[
+P(W_t\leq x)\to1.
+\]</span></p>
+<p>For <span class="math inline">\(x&lt;0\)</span>,</p>
+<p><span class="math display">\[
+c_t\to+\infty,
+\]</span></p>
+<p>and hence</p>
+<p><span class="math display">\[
+P(W_t\leq x)\to0.
+\]</span></p>
+<p>Therefore,</p>
+<p><span class="math display">\[
+W_t\Rightarrow0.
+\]</span></p>
+<p>The limiting distribution is degenerate at zero.</p>
+<p>Notice that we do not need convergence of the distribution functions at <span class="math inline">\(x=0\)</span>, since zero is a discontinuity point of the limiting distribution function.</p>
+<p>Intuitively, the scaling parameter is too large, so the fluctuations are compressed toward zero.</p>
+<p><strong>Case III: The scaling parameter has the appropriate order.</strong></p>
+<p>Suppose</p>
+<p><span class="math display">\[
+\frac{b(t)}{\sqrt t}\to c,
+\qquad 0&lt;c&lt;\infty.
+\]</span></p>
+<p>Then</p>
+<p><span class="math display">\[
+c_t\to
+-\frac{\mu^{3/2}}{\sigma}cx.
+\]</span></p>
+<p>Consequently,</p>
+<p><span class="math display">\[
+\begin{aligned}
+P(W_t\leq x)
+&amp;\to
+P\left(
+Z&gt;-\frac{\mu^{3/2}}{\sigma}cx
+\right)\\
+&amp;=
+\Phi\left(
+\frac{\mu^{3/2}}{\sigma}cx
+\right).
+\end{aligned}
+\]</span></p>
+<p>This is a proper, non-degenerate distribution function.</p>
+<p>Therefore, among these possible asymptotic orders, the appropriate fluctuation scale is</p>
+<p><span class="math display">\[
+\boxed{
+b(t)\asymp\sqrt t.
+}
+\]</span></p>
+<p>In particular, choosing a scale satisfying</p>
+<p><span class="math display">\[
+b(t)\sim c\sqrt t,
+\qquad 0&lt;c&lt;\infty,
+\]</span></p>
+<p>produces a proper, non-degenerate limiting distribution.</p>
+<p>The order of the fluctuations has emerged from the mathematical constraints rather than being assumed beforehand.</p>
+</div>
+<div id="discovering-the-limiting-distribution" class="section level5 hasAnchor">
+<h5>6. Discovering the limiting distribution<a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#discovering-the-limiting-distribution" class="anchor-section" aria-label="Anchor link to header"></a></h5>
+<p>Now that we have discovered the appropriate fluctuation order, we choose the simplest scaling parameter of this order:</p>
+<p><span class="math display">\[
+b(t)=\sqrt t.
+\]</span></p>
+<p>Consider</p>
+<p><span class="math display">\[
+W_t=\frac{N(t)-t/\mu}{\sqrt t}.
+\]</span></p>
+<p>From Case III, with <span class="math inline">\(c=1\)</span>, we have</p>
+<p><span class="math display">\[
+\begin{aligned}
+P(W_t\leq x)
+&amp;\to
+\Phi\left(
+\frac{\mu^{3/2}}{\sigma}x
+\right)\\
+&amp;=
+\Phi\left(
+\frac{x}{\sqrt{\sigma^2/\mu^3}}
+\right).
+\end{aligned}
+\]</span></p>
+<p>Recall that if</p>
+<p><span class="math display">\[
+Y\sim N(0,\tau^2),
+\]</span></p>
+<p>then its distribution function is</p>
+<p><span class="math display">\[
+P(Y\leq x)=\Phi\left(\frac x\tau\right).
+\]</span></p>
+<p>Comparing the two expressions, we identify</p>
+<p><span class="math display">\[
+\tau=\frac{\sigma}{\mu^{3/2}},
+\]</span></p>
+<p>and therefore,</p>
+<p><span class="math display">\[
+\tau^2=\frac{\sigma^2}{\mu^3}.
+\]</span></p>
+<p>Consequently,</p>
+<p><span class="math display">\[
+\boxed{
+\frac{N(t)-t/\mu}{\sqrt t}
+\Rightarrow
+N\left(0,\frac{\sigma^2}{\mu^3}\right).
+}
+\]</span></p>
+<p>Notice that we did not assume the limiting distribution of the normalized renewal count beforehand.</p>
+<p>Its distribution has emerged from the CLT, the renewal event identity, and the appropriate choice of fluctuation order.</p>
+<p>Finally, if we want the limiting distribution to be <span class="math inline">\(N(0,1)\)</span>, we standardize the limiting normal distribution by dividing by</p>
+<p><span class="math display">\[
+\frac{\sigma}{\mu^{3/2}}.
+\]</span></p>
+<p>Hence,</p>
+<p><span class="math display">\[
+\boxed{
+\frac{N(t)-t/\mu}
+{\sigma\mu^{-3/2}\sqrt t}
+\Rightarrow N(0,1).
+}
+\]</span></p>
+<p>Thus, we have discovered both the normalization and the limiting distribution appearing in Exercise 39.</p>
+<p>The centering parameter is</p>
+<p><span class="math display">\[
+\boxed{a(t)=\frac t\mu,}
+\]</span></p>
+<p>and the scaling parameter for a standard normal limit is</p>
+<p><span class="math display">\[
+\boxed{b(t)=\sigma\mu^{-3/2}\sqrt t.}
+\]</span></p>
+</div>
+<div id="a-connection-to-the-delta-method-and-asymptotic-inversion" class="section level5 hasAnchor">
+<h5>7. A connection to the delta method and asymptotic inversion<a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#a-connection-to-the-delta-method-and-asymptotic-inversion" class="anchor-section" aria-label="Anchor link to header"></a></h5>
+<p>There is another way to understand the scaling parameter.</p>
+<p>Suppose a process has a deterministic trend</p>
+<p><span class="math display">\[
+s=g(n)
+\]</span></p>
+<p>and a random fluctuation with scale <span class="math inline">\(r(n)\)</span>.</p>
+<p>Heuristically, when we invert this process, the deterministic trend becomes</p>
+<p><span class="math display">\[
+n=g^{-1}(s).
+\]</span></p>
+<p>By local linearization,</p>
+<p><span class="math display">\[
+g(n+\Delta n)-g(n)
+\approx g&#39;(n)\Delta n.
+\]</span></p>
+<p>Therefore, a fluctuation in <span class="math inline">\(s\)</span> of magnitude <span class="math inline">\(r(n)\)</span> corresponds approximately to a fluctuation in <span class="math inline">\(n\)</span> of magnitude</p>
+<p><span class="math display">\[
+\frac{r(n)}{|g&#39;(n)|}.
+\]</span></p>
+<p>In the renewal process, the deterministic trend is</p>
+<p><span class="math display">\[
+g(n)=\mu n,
+\]</span></p>
+<p>with inverse</p>
+<p><span class="math display">\[
+g^{-1}(t)=\frac t\mu.
+\]</span></p>
+<p>The CLT tells us that the fluctuation scale of <span class="math inline">\(S_n\)</span> is</p>
+<p><span class="math display">\[
+r(n)=\sigma\sqrt n.
+\]</span></p>
+<p>Since</p>
+<p><span class="math display">\[
+g&#39;(n)=\mu,
+\]</span></p>
+<p>the inverse fluctuation scale is heuristically</p>
+<p><span class="math display">\[
+\begin{aligned}
+\frac{r(g^{-1}(t))}
+{|g&#39;(g^{-1}(t))|}
+&amp;=
+\frac{\sigma\sqrt{t/\mu}}{\mu}\\
+&amp;=\sigma\mu^{-3/2}\sqrt t.
+\end{aligned}
+\]</span></p>
+<p>This is consistent with the scaling parameter discovered above.</p>
+<p>The underlying intuition is closely related to the delta method: local linearization transfers random fluctuations through a transformation.</p>
+<p>However, this is a heuristic principle of asymptotic inversion, rather than a direct application of the ordinary delta method.</p>
+<p>For the renewal process, the rigorous justification comes from the deterministic-index event conversion established earlier.</p>
+</div>
+<div id="from-mathematical-verification-to-mathematical-discovery" class="section level5 hasAnchor">
+<h5>8. From mathematical verification to mathematical discovery<a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#from-mathematical-verification-to-mathematical-discovery" class="anchor-section" aria-label="Anchor link to header"></a></h5>
+<p>Looking back at the original exercise, the normalization</p>
+<p><span class="math display">\[
+\frac{N(t)-t/\mu}
+{\sigma\mu^{-3/2}\sqrt t}
+\]</span></p>
+<p>already contains several pieces of mathematical knowledge:</p>
+<ul>
+<li>The first-order deterministic behavior of <span class="math inline">\(N(t)\)</span>.</li>
+<li>The order of its random fluctuations.</li>
+<li>The relationship between the fluctuations of a process and those of its inverse.</li>
+<li>The variance of the limiting distribution.</li>
+</ul>
+<p>When the exercise provides us with this expression, it has already answered several mathematical questions before we even begin the proof.</p>
+<p>If we are only given the definition of <span class="math inline">\(N(t)\)</span>, the investigation can instead be arranged as follows:</p>
+<ol style="list-style-type: decimal">
+<li><p>Use the SLLN to investigate the first-order behavior and identify a natural centering parameter.</p></li>
+<li><p>Introduce an unknown perturbation around the deterministic trend without assuming its order beforehand.</p></li>
+<li><p>Use the CLT to investigate the second-order behavior.</p></li>
+<li><p>Examine which fluctuation scales can produce a proper, non-degenerate limiting distribution.</p></li>
+<li><p>Identify the limiting distribution and its parameters.</p></li>
+<li><p>Standardize the limiting distribution if necessary.</p></li>
+</ol>
+<p>There is still an element of conjecture in this process. For example, we must recognize that the SLLN and the CLT are relevant to the investigation, and that the counting process can be studied through its relationship with the partial-sum process.</p>
+<p>However, these conjectures are not arbitrary.</p>
+<p>The more mathematical knowledge we possess, the more constraints we can impose on the unknown quantities, and the less we need to rely on blind guessing.</p>
+<p>Perhaps mathematical discovery is not about eliminating guessing completely, but about transforming guessing into a process increasingly constrained by mathematical reasoning.</p>
+<p>In the original exercise, we verified a given asymptotic form.</p>
+<p>In this extended investigation, we attempted to understand how such a form could have been discovered in the first place.</p>
+<p><span class="math inline">\(\textbf{Note:}\)</span> The investigation above was written with the aid of AI. To explain why I chose to do this, I would like to quote Richard Feynman:</p>
+<blockquote>
+<p>What I cannot create, I do not understand.</p>
+</blockquote>
+<p>Merely verifying the given asymptotic form is relatively easy. However, if I do not understand how to construct this form in the first place, I cannot claim that I truly understand this exercise.</p>
 
+</div>
+</div>
 </div>
 </div>
 </div>
