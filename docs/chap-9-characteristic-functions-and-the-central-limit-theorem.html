@@ -6,7 +6,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <title>Chap 9, Characteristic Functions and the Central Limit Theorem | Notes on A Probability Path (Resnick)</title>
   <meta name="description" content="Chap 9, Characteristic Functions and the Central Limit Theorem | Notes on A Probability Path (Resnick)" />
-  <meta name="generator" content="bookdown 0.46 and GitBook 2.6.7" />
+  <meta name="generator" content="bookdown 0.42 and GitBook 2.6.7" />
 
   <meta property="og:title" content="Chap 9, Characteristic Functions and the Central Limit Theorem | Notes on A Probability Path (Resnick)" />
   <meta property="og:type" content="book" />
@@ -23,7 +23,7 @@
 <meta name="author" content="Zhanwen Peng" />
 
 
-<meta name="date" content="2026-12-08" />
+<meta name="date" content="2026-12-10" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -732,6 +732,12 @@
 <li class="chapter" data-level="" data-path="chap-9-characteristic-functions-and-the-central-limit-theorem.html"><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#ex-39-2"><i class="fa fa-check"></i>Ex 39</a>
 <ul>
 <li class="chapter" data-level="" data-path="chap-9-characteristic-functions-and-the-central-limit-theorem.html"><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#beyond-exercise-39-from-verification-to-discovery"><i class="fa fa-check"></i>Beyond Exercise 39: From Verification to Discovery</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="chap-9-characteristic-functions-and-the-central-limit-theorem.html"><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#ex-15-5"><i class="fa fa-check"></i>Ex 15</a>
+<ul>
+<li class="chapter" data-level="" data-path="chap-9-characteristic-functions-and-the-central-limit-theorem.html"><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#i-3"><i class="fa fa-check"></i>(i)</a></li>
+<li class="chapter" data-level="" data-path="chap-9-characteristic-functions-and-the-central-limit-theorem.html"><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#ii-3"><i class="fa fa-check"></i>(ii)</a></li>
+<li class="chapter" data-level="" data-path="chap-9-characteristic-functions-and-the-central-limit-theorem.html"><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#iii-2"><i class="fa fa-check"></i>(iii)</a></li>
 </ul></li>
 </ul></li>
 </ul></li>
@@ -4893,6 +4899,532 @@ g&#39;(n)=\mu,
 <p>What I cannot create, I do not understand.</p>
 </blockquote>
 <p>Merely verifying the given asymptotic form is relatively easy. However, if I do not understand how to construct this form in the first place, I cannot claim that I truly understand this exercise.</p>
+</div>
+</div>
+</div>
+<div id="ex-15-5" class="section level3 hasAnchor">
+<h3>Ex 15<a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#ex-15-5" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div class="problem">
+<ol style="list-style-type: lower-roman">
+<li><p>Suppose <span class="math inline">\(\{E_n,n\geq 1\}\)</span> are iid unit exponential random variables so that <span class="math inline">\(P[E_1&gt;x]=e^{-x}\)</span>, <span class="math inline">\(x&gt;0\)</span>. Show <span class="math inline">\((\sum_{i=1}^n E_i-n)/\sqrt n\)</span> is asymptotically normal.</p></li>
+<li><p>Now suppose <span class="math inline">\(X_t\)</span> is a random variable with gamma density</p></li>
+</ol>
+<p><span class="math display">\[
+F_t(x)=\frac{e^{-x}x^{t-1}}{\Gamma(t)},
+\qquad t&gt;0,\ x&gt;0.
+\]</span></p>
+<p>Use characteristic functions to show that</p>
+<p><span class="math display">\[
+(X_t-t)/\sqrt t\Rightarrow N
+\]</span></p>
+<p>where <span class="math inline">\(N\)</span> is a <span class="math inline">\(N(0,1)\)</span> random variable.</p>
+<ol start="3" style="list-style-type: lower-roman">
+<li>Show total variation convergence of the distribution of <span class="math inline">\((X_t-t)/\sqrt t\)</span> to the distribution of <span class="math inline">\(N\)</span>:</li>
+</ol>
+<p><span class="math display">\[
+\sup_{B\in\mathcal B(\mathbb R)}
+\left|
+P\left[\frac{X_t-t}{\sqrt t}\in B\right]
+-P[N\in B]
+\right|
+\to0
+\]</span></p>
+<p>as <span class="math inline">\(t\to\infty\)</span>. (Hint: Use Scheffe; approximate <span class="math inline">\(\Gamma(t)\)</span> via Stirling’s formula.)</p>
+</div>
+<p><span class="math inline">\(\textbf{Answer:}\)</span></p>
+<div id="i-3" class="section level4 hasAnchor">
+<h4>(i)<a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#i-3" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<p>Since <span class="math inline">\(\{E_n\}\)</span> are iid unit exponential random variables,</p>
+<p><span class="math display">\[
+E[E_n]=1,
+\qquad
+\operatorname{Var}(E_n)=1.
+\]</span></p>
+<p>Therefore, by the central limit theorem, we directly have</p>
+<p><span class="math display">\[
+\boxed{
+\frac{\sum_{i=1}^n E_i-n}{\sqrt n}
+\Rightarrow N(0,1).
+}
+\]</span></p>
+</div>
+<div id="ii-3" class="section level4 hasAnchor">
+<h4>(ii)<a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#ii-3" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<p>Let</p>
+<p><span class="math display">\[
+Y_t=\frac{X_t-t}{\sqrt t}.
+\]</span></p>
+<p>Then the characteristic function of <span class="math inline">\(Y_t\)</span> is</p>
+<p><span class="math display">\[
+\begin{aligned}
+\phi_{Y_t}(s)
+&amp;=\phi_{X_t/\sqrt t}(s)
+\phi_{-\sqrt t}(s)\\
+&amp;=\phi_{X_t}\left(\frac{s}{\sqrt t}\right)
+e^{-is\sqrt t}.
+\end{aligned}
+\]</span></p>
+<p>We use the known result that the characteristic function of a gamma random variable with shape parameter <span class="math inline">\(t\)</span> and rate parameter <span class="math inline">\(1\)</span> is</p>
+<p><span class="math display">\[
+\phi_{X_t}(s)=(1-is)^{-t}.
+\]</span></p>
+<p>Therefore,</p>
+<p><span class="math display">\[
+\phi_{Y_t}(s)
+=
+\left(1-\frac{is}{\sqrt t}\right)^{-t}
+e^{-is\sqrt t}.
+\]</span></p>
+<p>Using the principal complex logarithm, define</p>
+<p><span class="math display">\[
+A_t(s)
+=
+-t\operatorname{Log}
+\left(1-\frac{is}{\sqrt t}\right)
+-is\sqrt t.
+\]</span></p>
+<p>Then</p>
+<p><span class="math display">\[
+\phi_{Y_t}(s)=\exp\{A_t(s)\}.
+\]</span></p>
+<p>Recall the Taylor expansion</p>
+<p><span class="math display">\[
+\operatorname{Log}(1-z)
+=
+-z-\frac{z^2}{2}+o(|z|^2),
+\qquad z\to0.
+\]</span></p>
+<p>For every fixed <span class="math inline">\(s\in\mathbb R\)</span>, as <span class="math inline">\(t\to\infty\)</span>,</p>
+<p><span class="math display">\[
+\operatorname{Log}
+\left(1-\frac{is}{\sqrt t}\right)
+=
+-\frac{is}{\sqrt t}
+-\frac12\left(\frac{is}{\sqrt t}\right)^2
++o\left(\frac1t\right).
+\]</span></p>
+<p>Therefore,</p>
+<p><span class="math display">\[
+\begin{aligned}
+A_t(s)
+&amp;=
+-t\operatorname{Log}
+\left(1-\frac{is}{\sqrt t}\right)
+-is\sqrt t\\
+&amp;=
+-t\left(
+-\frac{is}{\sqrt t}
+-\frac12\left(\frac{is}{\sqrt t}\right)^2
++o\left(\frac1t\right)
+\right)
+-is\sqrt t\\
+&amp;=
+is\sqrt t
+-\frac{s^2}{2}
++o(1)
+-is\sqrt t\\
+&amp;=
+-\frac{s^2}{2}+o(1)\\
+&amp;\longrightarrow-\frac{s^2}{2}.
+\end{aligned}
+\]</span></p>
+<p>Consequently,</p>
+<p><span class="math display">\[
+\phi_{Y_t}(s)
+=
+\exp\{A_t(s)\}
+\longrightarrow
+\exp\left\{-\frac{s^2}{2}\right\}.
+\]</span></p>
+<p>Since <span class="math inline">\(\exp\{-s^2/2\}\)</span> is the characteristic function of a standard normal random variable, by the continuity theorem,</p>
+<p><span class="math display">\[
+\boxed{
+Y_t=\frac{X_t-t}{\sqrt t}
+\Rightarrow N(0,1).
+}
+\]</span></p>
+</div>
+<div id="iii-2" class="section level4 hasAnchor">
+<h4>(iii)<a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#iii-2" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<div id="proof-1-stirlings-formula-and-scheffes-theorem" class="section level5 hasAnchor">
+<h5>Proof 1: Stirling’s formula and Scheffe’s theorem<a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#proof-1-stirlings-formula-and-scheffes-theorem" class="anchor-section" aria-label="Anchor link to header"></a></h5>
+<p>Recall that the density of <span class="math inline">\(X_t\)</span> is</p>
+<p><span class="math display">\[
+f_{X_t}(x)
+=
+\begin{cases}
+\dfrac{e^{-x}x^{t-1}}{\Gamma(t)}, &amp; x&gt;0,\\
+0, &amp; x\leq0.
+\end{cases}
+\]</span></p>
+<p>Let</p>
+<p><span class="math display">\[
+Y_t=\frac{X_t-t}{\sqrt t}.
+\]</span></p>
+<p>Since</p>
+<p><span class="math display">\[
+X_t=\sqrt t\,Y_t+t,
+\]</span></p>
+<p>by the transformation of densities, for <span class="math inline">\(x&gt;-\sqrt t\)</span>,</p>
+<p><span class="math display">\[
+\begin{aligned}
+f_{Y_t}(x)
+&amp;=
+\sqrt t\,f_{X_t}(\sqrt t\,x+t)\\
+&amp;=
+\frac{
+\sqrt t\,e^{-(\sqrt t\,x+t)}
+(\sqrt t\,x+t)^{t-1}
+}{
+\Gamma(t)
+}.
+\end{aligned}
+\]</span></p>
+<p>For <span class="math inline">\(x\leq-\sqrt t\)</span>, we define <span class="math inline">\(f_{Y_t}(x)=0\)</span>.</p>
+<p>For every fixed <span class="math inline">\(x\in\mathbb R\)</span>, the condition <span class="math inline">\(x&gt;-\sqrt t\)</span> is satisfied for sufficiently large <span class="math inline">\(t\)</span>.</p>
+<p>By Stirling’s formula,</p>
+<p><span class="math display">\[
+\begin{aligned}
+\Gamma(t)
+&amp;\sim
+\sqrt{\frac{2\pi}{t}}
+\left(\frac te\right)^t\\
+&amp;=
+\sqrt{2\pi}\,t^{t-1/2}e^{-t}.
+\end{aligned}
+\]</span></p>
+<p>Therefore, for every fixed <span class="math inline">\(x\in\mathbb R\)</span>,</p>
+<p><span class="math display">\[
+\begin{aligned}
+f_{Y_t}(x)
+&amp;=
+\frac{
+\sqrt t\,e^{-(\sqrt t\,x+t)}
+(\sqrt t\,x+t)^{t-1}
+}{
+\Gamma(t)
+}\\
+&amp;\sim
+\frac{
+\sqrt t\,e^{-\sqrt t\,x}e^{-t}
+t^{t-1}
+\left(1+\frac{x}{\sqrt t}\right)^{t-1}
+}{
+\sqrt{2\pi}\,t^{t-1/2}e^{-t}
+}\\
+&amp;=
+\frac1{\sqrt{2\pi}}
+e^{-\sqrt t\,x}
+\left(1+\frac{x}{\sqrt t}\right)^{t-1}\\
+&amp;=
+\frac1{\sqrt{2\pi}}
+\exp\left\{
+(t-1)\log\left(1+\frac{x}{\sqrt t}\right)
+-\sqrt t\,x
+\right\}.
+\end{aligned}
+\]</span></p>
+<p>Now consider the exponent</p>
+<p><span class="math display">\[
+(t-1)\log\left(1+\frac{x}{\sqrt t}\right)
+-\sqrt t\,x.
+\]</span></p>
+<p>Recall the Taylor expansion</p>
+<p><span class="math display">\[
+\log(1+u)=u-\frac{u^2}{2}+o(u^2),
+\qquad u\to0.
+\]</span></p>
+<p>For every fixed <span class="math inline">\(x\in\mathbb R\)</span>,</p>
+<p><span class="math display">\[
+\log\left(1+\frac{x}{\sqrt t}\right)
+=
+\frac{x}{\sqrt t}
+-\frac{x^2}{2t}
++o\left(\frac1t\right).
+\]</span></p>
+<p>Therefore,</p>
+<p><span class="math display">\[
+\begin{aligned}
+&amp;(t-1)\log\left(1+\frac{x}{\sqrt t}\right)\\
+&amp;=
+(t-1)\left(
+\frac{x}{\sqrt t}
+-\frac{x^2}{2t}
++o\left(\frac1t\right)
+\right)\\
+&amp;=
+\sqrt t\,x
+-\frac{x^2}{2}
+-\frac{x}{\sqrt t}
++\frac{x^2}{2t}
++o(1).
+\end{aligned}
+\]</span></p>
+<p>Consequently,</p>
+<p><span class="math display">\[
+\begin{aligned}
+&amp;(t-1)\log\left(1+\frac{x}{\sqrt t}\right)
+-\sqrt t\,x\\
+&amp;=
+-\frac{x^2}{2}
+-\frac{x}{\sqrt t}
++\frac{x^2}{2t}
++o(1)\\
+&amp;\longrightarrow-\frac{x^2}{2}.
+\end{aligned}
+\]</span></p>
+<p>Hence,</p>
+<p><span class="math display">\[
+\boxed{
+f_{Y_t}(x)
+\longrightarrow
+\frac1{\sqrt{2\pi}}
+\exp\left\{-\frac{x^2}{2}\right\}
+}
+\]</span></p>
+<p>for every <span class="math inline">\(x\in\mathbb R\)</span>.</p>
+<p>Let</p>
+<p><span class="math display">\[
+\phi(x)=
+\frac1{\sqrt{2\pi}}
+\exp\left\{-\frac{x^2}{2}\right\},
+\]</span></p>
+<p>which is the density of a standard normal random variable.</p>
+<p>Since <span class="math inline">\(f_{Y_t}\)</span> is a probability density for every <span class="math inline">\(t&gt;0\)</span>, <span class="math inline">\(\phi\)</span> is also a probability density, and</p>
+<p><span class="math display">\[
+f_{Y_t}(x)\to\phi(x)
+\]</span></p>
+<p>for every <span class="math inline">\(x\in\mathbb R\)</span>, by Scheffe’s theorem,</p>
+<p><span class="math display">\[
+\int_{\mathbb R}
+|f_{Y_t}(x)-\phi(x)|\,dx
+\longrightarrow0.
+\]</span></p>
+<p>Let <span class="math inline">\(N\sim N(0,1)\)</span>. Then</p>
+<p><span class="math display">\[
+\begin{aligned}
+&amp;\sup_{B\in\mathcal B(\mathbb R)}
+\left|P(Y_t\in B)-P(N\in B)\right|\\
+&amp;=
+\sup_{B\in\mathcal B(\mathbb R)}
+\left|
+\int_B(f_{Y_t}(x)-\phi(x))\,dx
+\right|\\
+&amp;=
+\frac12
+\int_{\mathbb R}
+|f_{Y_t}(x)-\phi(x)|\,dx\\
+&amp;\longrightarrow0.
+\end{aligned}
+\]</span></p>
+<p>Therefore,</p>
+<p><span class="math display">\[
+\boxed{
+\sup_{B\in\mathcal B(\mathbb R)}
+\left|
+P\left(\frac{X_t-t}{\sqrt t}\in B\right)
+-P(N\in B)
+\right|
+\longrightarrow0.
+}
+\]</span></p>
+<p>This establishes total variation convergence, which is stronger than the weak convergence established in part (ii).</p>
+</div>
+<div id="proof-2-characteristic-functions-exercise-27-and-scheffes-theorem" class="section level5 hasAnchor">
+<h5>Proof 2: Characteristic functions, Exercise 27 and Scheffe’s theorem<a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#proof-2-characteristic-functions-exercise-27-and-scheffes-theorem" class="anchor-section" aria-label="Anchor link to header"></a></h5>
+<p>In part (ii), we have already established that</p>
+<p><span class="math display">\[
+Y_t=\frac{X_t-t}{\sqrt t}
+\Rightarrow N(0,1).
+\]</span></p>
+<p>In particular, we have pointwise convergence of the characteristic functions:</p>
+<p><span class="math display">\[
+\phi_{Y_t}(s)\longrightarrow e^{-s^2/2},
+\qquad \forall s\in\mathbb R.
+\]</span></p>
+<p>Recall from Exercise 27 that if the characteristic functions are integrable and converge in <span class="math inline">\(L^1\)</span>, then the corresponding continuous densities converge uniformly.</p>
+<p>Since</p>
+<p><span class="math display">\[
+e^{-s^2/2}\in L^1(\mathbb R),
+\]</span></p>
+<p>if we can establish that <span class="math inline">\(\phi_{Y_t}\)</span> is dominated in absolute value by some integrable function independent of <span class="math inline">\(t\)</span>, then by the dominated convergence theorem we can establish</p>
+<p><span class="math display">\[
+\phi_{Y_t}\xrightarrow{L^1}e^{-s^2/2}.
+\]</span></p>
+<p>From part (ii),</p>
+<p><span class="math display">\[
+\phi_{Y_t}(s)
+=
+\left(1-\frac{is}{\sqrt t}\right)^{-t}
+e^{-is\sqrt t}.
+\]</span></p>
+<p>Taking the absolute value, we obtain</p>
+<p><span class="math display">\[
+\begin{aligned}
+|\phi_{Y_t}(s)|
+&amp;=
+\left|1-\frac{is}{\sqrt t}\right|^{-t}
+\left|e^{-is\sqrt t}\right|\\
+&amp;=
+\left(1+\frac{s^2}{t}\right)^{-t/2}.
+\end{aligned}
+\]</span></p>
+<p>Recall Bernoulli’s inequality:</p>
+<p><span class="math display">\[
+(1+x)^r\geq 1+rx,
+\qquad x&gt;-1,\quad r\geq1.
+\]</span></p>
+<p>For <span class="math inline">\(t\geq2\)</span>, taking</p>
+<p><span class="math display">\[
+x=\frac{s^2}{t},
+\qquad r=\frac t2,
+\]</span></p>
+<p>we obtain</p>
+<p><span class="math display">\[
+\begin{aligned}
+\left(1+\frac{s^2}{t}\right)^{t/2}
+&amp;\geq
+1+\frac t2\frac{s^2}{t}\\
+&amp;=
+1+\frac{s^2}{2}.
+\end{aligned}
+\]</span></p>
+<p>Taking reciprocals,</p>
+<p><span class="math display">\[
+\left(1+\frac{s^2}{t}\right)^{-t/2}
+\leq
+\frac1{1+s^2/2}.
+\]</span></p>
+<p>Therefore,</p>
+<p><span class="math display">\[
+\boxed{
+|\phi_{Y_t}(s)|
+\leq
+\frac1{1+s^2/2},
+\qquad t\geq2.
+}
+\]</span></p>
+<p>Furthermore,</p>
+<p><span class="math display">\[
+\begin{aligned}
+\int_{\mathbb R}\frac1{1+s^2/2}\,ds
+&amp;=
+\sqrt2\int_{\mathbb R}\frac1{1+u^2}\,du\\
+&amp;=
+\sqrt2\pi\\
+&amp;&lt;\infty.
+\end{aligned}
+\]</span></p>
+<p>Hence,</p>
+<p><span class="math display">\[
+g(s)=\frac1{1+s^2/2}
+\]</span></p>
+<p>is an integrable dominating function independent of <span class="math inline">\(t\)</span>.</p>
+<p>In particular, <span class="math inline">\(\phi_{Y_t}\in L^1(\mathbb R)\)</span> for every <span class="math inline">\(t\geq2\)</span>.</p>
+<p>Now, since</p>
+<p><span class="math display">\[
+\phi_{Y_t}(s)\to e^{-s^2/2}
+\]</span></p>
+<p>pointwise, we have</p>
+<p><span class="math display">\[
+|\phi_{Y_t}(s)-e^{-s^2/2}|\to0.
+\]</span></p>
+<p>By the triangle inequality,</p>
+<p><span class="math display">\[
+\begin{aligned}
+|\phi_{Y_t}(s)-e^{-s^2/2}|
+&amp;\leq
+|\phi_{Y_t}(s)|+e^{-s^2/2}\\
+&amp;\leq
+\frac1{1+s^2/2}+e^{-s^2/2}.
+\end{aligned}
+\]</span></p>
+<p>Since both terms on the RHS are integrable, by the dominated convergence theorem,</p>
+<p><span class="math display">\[
+\boxed{
+\int_{\mathbb R}
+|\phi_{Y_t}(s)-e^{-s^2/2}|\,ds
+\longrightarrow0.
+}
+\]</span></p>
+<p>Equivalently,</p>
+<p><span class="math display">\[
+\phi_{Y_t}\xrightarrow{L^1}e^{-s^2/2}.
+\]</span></p>
+<p>All the conditions of Exercise 27 are now satisfied for <span class="math inline">\(t\geq2\)</span>.</p>
+<p>Let</p>
+<p><span class="math display">\[
+\phi(x)=\frac1{\sqrt{2\pi}}e^{-x^2/2}
+\]</span></p>
+<p>be the density of the standard normal distribution.</p>
+<p>Since the densities <span class="math inline">\(f_{Y_t}\)</span> are continuous for <span class="math inline">\(t\geq2\)</span>, using the result of Exercise 27, we obtain</p>
+<p><span class="math display">\[
+\begin{aligned}
+\sup_{x\in\mathbb R}
+|f_{Y_t}(x)-\phi(x)|
+&amp;\leq
+\frac1{2\pi}
+\int_{\mathbb R}
+|\phi_{Y_t}(s)-e^{-s^2/2}|\,ds\\
+&amp;\longrightarrow0.
+\end{aligned}
+\]</span></p>
+<p>Therefore,</p>
+<p><span class="math display">\[
+\boxed{
+\sup_{x\in\mathbb R}
+\left|
+f_{Y_t}(x)
+-\frac1{\sqrt{2\pi}}e^{-x^2/2}
+\right|
+\longrightarrow0.
+}
+\]</span></p>
+<p>That is, the densities converge uniformly.</p>
+<p>In particular, uniform convergence implies pointwise convergence:</p>
+<p><span class="math display">\[
+f_{Y_t}(x)\to\phi(x),
+\qquad \forall x\in\mathbb R.
+\]</span></p>
+<p>Since <span class="math inline">\(f_{Y_t}\)</span> and <span class="math inline">\(\phi\)</span> are probability densities, by Scheffe’s theorem,</p>
+<p><span class="math display">\[
+\boxed{
+\int_{\mathbb R}
+|f_{Y_t}(x)-\phi(x)|\,dx
+\longrightarrow0.
+}
+\]</span></p>
+<p>Consequently,</p>
+<p><span class="math display">\[
+\begin{aligned}
+&amp;\sup_{B\in\mathcal B(\mathbb R)}
+|P(Y_t\in B)-P(N\in B)|\\
+&amp;=
+\frac12\int_{\mathbb R}
+|f_{Y_t}(x)-\phi(x)|\,dx\\
+&amp;\longrightarrow0.
+\end{aligned}
+\]</span></p>
+<p>Hence,</p>
+<p><span class="math display">\[
+\boxed{
+\sup_{B\in\mathcal B(\mathbb R)}
+\left|
+P\left(\frac{X_t-t}{\sqrt t}\in B\right)
+-P(N\in B)
+\right|
+\longrightarrow0.
+}
+\]</span></p>
+<p>This completes the alternative proof.</p>
+<p>Compared with Proof 1, this proof does not require Stirling’s formula. Instead, it makes use of the pointwise convergence of characteristic functions already established in part (ii).</p>
+<p>By establishing an integrable dominating function, we strengthen the pointwise convergence of characteristic functions to convergence in <span class="math inline">\(L^1\)</span>.</p>
+<p>Exercise 27 then gives uniform convergence of the densities, which, together with Scheffe’s theorem, gives total variation convergence.</p>
+<p>In particular, this proof also establishes the additional result</p>
+<p><span class="math display">\[
+\sup_{x\in\mathbb R}
+|f_{Y_t}(x)-\phi(x)|\longrightarrow0.
+\]</span></p>
 
 </div>
 </div>
