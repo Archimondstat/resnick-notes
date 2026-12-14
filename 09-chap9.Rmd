@@ -343,6 +343,784 @@ F_n\Rightarrow F_\infty.
 $$
 
 
+### Lindeberg Condition — Motivational Reconstruction
+
+Although we have already seen the Lindeberg condition in the book, here we pretend that we do not know this condition and try to investigate how such a condition naturally arises from the original assumptions and the desired conclusion.
+
+#### 1. What we have and what we want
+
+Suppose we start from the beginning. What we have is only a sequence of independent but not necessarily identically distributed random variables $\{X_n,n\geq 1\}$, with
+
+$$
+E(|X_k|)<\infty,\qquad E(X_k^2)<\infty.
+$$
+
+For simplicity, we can assume that $E(X_k)=0$, or else we can just consider $X_k-E(X_k)$.
+
+Denote
+
+$$
+\sigma_k^2=\operatorname{Var}(X_k),
+$$
+
+and let
+
+$$
+S_n=\sum_{k=1}^n X_k,
+\qquad
+s_n^2=\operatorname{Var}(S_n)
+=\sum_{k=1}^n\sigma_k^2.
+$$
+
+We assume that $s_n>0$ for sufficiently large $n$.
+
+In the classical iid CLT, we have
+
+$$
+\sigma_k^2=\sigma^2,\qquad \forall k,
+$$
+
+and
+
+$$
+\frac{S_n}{\sqrt{\sum_{k=1}^n\sigma_k^2}}
+=
+\frac{S_n}{\sqrt{n\sigma^2}}
+=
+\frac{S_n}{\sigma\sqrt n}
+\Rightarrow N(0,1).
+$$
+
+So the question becomes: when the random variables are no longer identically distributed, what extra assumptions should we make to get
+
+$$
+\frac{S_n}{s_n}\Rightarrow N(0,1)?
+$$
+
+#### 2. From the product form to the summation form
+
+Intuitively, we shall start from the characteristic function.
+
+Denote the chf of $X_k$ by $\phi_k$. Since $\{X_k\}$ are independent, we have
+
+$$
+\phi_{S_n/s_n}(t)
+=
+\prod_{k=1}^n\phi_{X_k/s_n}(t)
+=
+\prod_{k=1}^n\phi_k\left(\frac{t}{s_n}\right).
+$$
+
+The task is to find conditions such that
+
+$$
+\prod_{k=1}^n\phi_k\left(\frac{t}{s_n}\right)
+\longrightarrow e^{-t^2/2},
+\qquad \forall t\in\mathbb R.
+$$
+
+Then the result will follow from the Continuity Theorem.
+
+It is really hard to deal with the product form, so we may try to find a method to change it into the summation form.
+
+Formally, if the logarithms are well defined, we may write
+
+$$
+\begin{aligned}
+\prod_{k=1}^n\phi_k\left(\frac{t}{s_n}\right)
+&=
+\exp\left\{
+\sum_{k=1}^n
+\log\phi_k\left(\frac{t}{s_n}\right)
+\right\}\\
+&=
+\exp\left\{
+\sum_{k=1}^n
+\log\left(
+1+\phi_k\left(\frac{t}{s_n}\right)-1
+\right)
+\right\}.
+\end{aligned}
+$$
+
+Recall that locally around zero,
+
+$$
+\log(1+z)\approx z.
+$$
+
+This suggests that
+
+$$
+\prod_{k=1}^n\phi_k\left(\frac{t}{s_n}\right)
+\approx
+\exp\left\{
+\sum_{k=1}^n
+\left(
+\phi_k\left(\frac{t}{s_n}\right)-1
+\right)
+\right\}.
+$$
+
+The logarithm here is only used to motivate the approximation. We will justify the approximation directly without dealing with the complex logarithm.
+
+So far, we have reduced the original question to finding some extra conditions such that
+
+$$
+\begin{aligned}
+\text{(I)}\quad
+\Bigg|
+&\exp\left\{
+\sum_{k=1}^n
+\left(\phi_k\left(\frac{t}{s_n}\right)-1\right)
+\right\}\\
+&-
+\prod_{k=1}^n\phi_k\left(\frac{t}{s_n}\right)
+\Bigg|
+\longrightarrow0,
+\end{aligned}
+$$
+
+and
+
+$$
+\text{(II)}\quad
+\sum_{k=1}^n
+\left(
+\phi_k\left(\frac{t}{s_n}\right)-1
+\right)
+\longrightarrow-\frac{t^2}{2}.
+$$
+
+#### 3. Investigate (I): the Feller condition
+
+Start from (I). By the Product Comparison Lemma, we have
+
+$$
+\begin{aligned}
+&\left|
+\prod_{k=1}^n
+\exp\left\{
+\phi_k\left(\frac{t}{s_n}\right)-1
+\right\}
+-
+\prod_{k=1}^n
+\phi_k\left(\frac{t}{s_n}\right)
+\right|\\
+&\leq
+\sum_{k=1}^n
+\left|
+\exp\left\{
+\phi_k\left(\frac{t}{s_n}\right)-1
+\right\}
+-
+\phi_k\left(\frac{t}{s_n}\right)
+\right|.
+\end{aligned}
+$$
+
+This is because $\phi_k$ are chfs, so
+
+$$
+\left|\phi_k\left(\frac{t}{s_n}\right)\right|
+\leq1,
+$$
+
+and also
+
+$$
+\begin{aligned}
+\left|
+\exp\left\{
+\phi_k\left(\frac{t}{s_n}\right)-1
+\right\}
+\right|
+&=
+\exp\left\{
+\operatorname{Re}
+\phi_k\left(\frac{t}{s_n}\right)-1
+\right\}\\
+&\leq1.
+\end{aligned}
+$$
+
+Let
+
+$$
+z_{nk}=\phi_k\left(\frac{t}{s_n}\right)-1.
+$$
+
+Then the right-hand side becomes
+
+$$
+\sum_{k=1}^n|e^{z_{nk}}-1-z_{nk}|.
+$$
+
+For each $k$, we investigate
+
+$$
+\begin{aligned}
+|e^{z_{nk}}-1-z_{nk}|
+&\leq
+\sum_{j=2}^{\infty}\frac{|z_{nk}|^j}{j!}\\
+&\leq
+\sum_{j=2}^{\infty}|z_{nk}|^j\\
+&=
+\frac{|z_{nk}|^2}{1-|z_{nk}|}.
+\end{aligned}
+$$
+
+For any $0<\delta<1$, when
+
+$$
+|z_{nk}|<\frac{\delta}{2}<\frac12,
+$$
+
+we have
+
+$$
+|e^{z_{nk}}-1-z_{nk}|
+\leq2|z_{nk}|^2
+\leq\delta|z_{nk}|.
+$$
+
+So what we get is
+
+$$
+\text{(I)}
+\leq
+\delta\sum_{k=1}^n
+\left|
+\phi_k\left(\frac{t}{s_n}\right)-1
+\right|,
+$$
+
+provided that all $|z_{nk}|$ are sufficiently small.
+
+Then, for
+
+$$
+\left|\phi_k\left(\frac{t}{s_n}\right)-1\right|,
+$$
+
+recall that $E(X_k)=0$ and that
+
+$$
+|e^{iu}-1-iu|\leq\frac{u^2}{2},
+\qquad u\in\mathbb R.
+$$
+
+Therefore,
+
+$$
+\begin{aligned}
+\left|\phi_k\left(\frac{t}{s_n}\right)-1\right|
+&=
+\left|
+E\left(e^{itX_k/s_n}-1\right)
+\right|\\
+&=
+\left|
+E\left(
+e^{itX_k/s_n}-1-\frac{itX_k}{s_n}
+\right)
+\right|\\
+&\leq
+\frac{t^2}{2s_n^2}E(X_k^2)\\
+&=
+\frac{t^2}{2}\frac{\sigma_k^2}{s_n^2}.
+\end{aligned}
+$$
+
+Note that
+
+$$
+\begin{aligned}
+\sum_{k=1}^n
+\left|
+\phi_k\left(\frac{t}{s_n}\right)-1
+\right|
+&\leq
+\frac{t^2}{2}
+\sum_{k=1}^n\frac{\sigma_k^2}{s_n^2}\\
+&=\frac{t^2}{2}.
+\end{aligned}
+$$
+
+Consequently,
+
+$$
+\text{(I)}\leq\frac{\delta t^2}{2}.
+$$
+
+Since $\delta$ can be arbitrarily small, what we need in (I) is to make sure that, for sufficiently large $n$,
+
+$$
+|z_{nk}|<\frac{\delta}{2},
+\qquad k=1,\ldots,n.
+$$
+
+That is, we want
+
+$$
+\max_{1\leq k\leq n}|z_{nk}|
+\longrightarrow0.
+$$
+
+Since
+
+$$
+\max_{1\leq k\leq n}|z_{nk}|
+\leq
+\frac{t^2}{2}
+\max_{1\leq k\leq n}\frac{\sigma_k^2}{s_n^2},
+$$
+
+a sufficient condition for (I) is
+
+$$
+\boxed{
+\max_{1\leq k\leq n}
+\frac{\sigma_k^2}{s_n^2}
+\longrightarrow0.
+}
+$$
+
+This is the Feller condition.
+
+So the Feller condition naturally arises when we try to change the product form into the exponential of the summation form.
+
+#### 4. Investigate (II): the Lindeberg condition
+
+Then in (II), we rearrange
+
+$$
+\begin{aligned}
+&\sum_{k=1}^n
+\left(
+\phi_k\left(\frac{t}{s_n}\right)-1
+\right)
++\frac{t^2}{2}\\
+&=
+\sum_{k=1}^n
+E\left(e^{itX_k/s_n}-1\right)
++\frac{t^2}{2}\\
+&=
+\sum_{k=1}^n
+E\left(
+e^{itX_k/s_n}
+-1
+-\frac{itX_k}{s_n}
+-\frac12\left(\frac{itX_k}{s_n}\right)^2
+\right).
+\end{aligned}
+$$
+
+The term $itX_k/s_n$ appears because $E(X_k)=0$, and the last term appears because
+
+$$
+s_n^2=\sum_{k=1}^n\sigma_k^2.
+$$
+
+Denote the part inside the expectation by $A_{nk}$, that is,
+
+$$
+A_{nk}
+=
+e^{itX_k/s_n}
+-1
+-\frac{itX_k}{s_n}
+-\frac12\left(\frac{itX_k}{s_n}\right)^2.
+$$
+
+So what we want is
+
+$$
+\sum_{k=1}^n E(A_{nk})\longrightarrow0.
+$$
+
+Try using a constant $a>0$ to divide it into two parts:
+
+$$
+1_{\{\text{something}\leq a\}},
+\qquad
+1_{\{\text{something}>a\}}.
+$$
+
+This "something" shall come from the form of $A_{nk}$, that is, the relationship between
+
+$$
+e^{itX_k/s_n}
+$$
+
+and its Taylor expansion
+
+$$
+\sum_{j=0}^{\infty}
+\frac{(itX_k/s_n)^j}{j!}.
+$$
+
+The Taylor series of $e^{iu}$ does not converge uniformly on the whole real line, but it converges locally uniformly.
+
+Moreover, the second-order approximation becomes relatively accurate when $u$ is small. Therefore, it is natural to investigate the small and large values of $|X_k/s_n|$ separately.
+
+So we divide the expectation into
+
+$$
+\begin{aligned}
+\sum_{k=1}^n E(A_{nk})
+&=
+\sum_{k=1}^n
+E\left[
+A_{nk}1_{\{|X_k|/s_n\leq a\}}
+\right]\\
+&\quad+
+\sum_{k=1}^n
+E\left[
+A_{nk}1_{\{|X_k|/s_n>a\}}
+\right]\\
+&=:I_n(a)+II_n(a).
+\end{aligned}
+$$
+
+##### Small-value part
+
+For
+
+$$
+1_{\{|X_k|/s_n\leq a\}},
+$$
+
+using the Taylor remainder inequality
+
+$$
+\left|e^{iu}-1-iu-\frac{(iu)^2}{2}\right|
+\leq\frac{|u|^3}{3!},
+$$
+
+we have
+
+$$
+\begin{aligned}
+|I_n(a)|
+&\leq
+\sum_{k=1}^n
+E\left[
+|A_{nk}|
+1_{\{|X_k|/s_n\leq a\}}
+\right]\\
+&\leq
+\frac{|t|^3}{6}
+\sum_{k=1}^n
+E\left[
+\left|\frac{X_k}{s_n}\right|^3
+1_{\{|X_k|/s_n\leq a\}}
+\right]\\
+&\leq
+\frac{|t|^3}{6}a
+\sum_{k=1}^n
+E\left[
+\left|\frac{X_k}{s_n}\right|^2
+1_{\{|X_k|/s_n\leq a\}}
+\right]\\
+&\leq
+\frac{|t|^3}{6}a
+\sum_{k=1}^n
+\frac{\sigma_k^2}{s_n^2}\\
+&=
+\frac{|t|^3}{6}a.
+\end{aligned}
+$$
+
+So for this part, we can let $a$ be arbitrarily small.
+
+Notice that we do not need to assume the existence of the third moment, because on the set $\{|X_k|/s_n\leq a\}$, the cubic term can be controlled by the quadratic term.
+
+##### Large-value part
+
+Now we focus on the other part. That is, we want, for every fixed $a>0$,
+
+$$
+\sum_{k=1}^n
+E\left[
+A_{nk}1_{\{|X_k|/s_n>a\}}
+\right]
+\longrightarrow0.
+$$
+
+For this part, instead of using the cubic bound, we use the quadratic bound
+
+$$
+\begin{aligned}
+\left|e^{iu}-1-iu-\frac{(iu)^2}{2}\right|
+&\leq
+|e^{iu}-1-iu|
++\frac{u^2}{2}\\
+&\leq u^2.
+\end{aligned}
+$$
+
+Therefore,
+
+$$
+\begin{aligned}
+|II_n(a)|
+&\leq
+\sum_{k=1}^n
+E\left[
+|A_{nk}|
+1_{\{|X_k|/s_n>a\}}
+\right]\\
+&\leq
+t^2\sum_{k=1}^n
+E\left[
+\frac{X_k^2}{s_n^2}
+1_{\{|X_k|/s_n>a\}}
+\right]\\
+&=
+\frac{t^2}{s_n^2}
+\sum_{k=1}^n
+E\left[
+X_k^2
+1_{\{|X_k|/s_n>a\}}
+\right].
+\end{aligned}
+$$
+
+So a sufficient condition for the large-value part to converge to zero is
+
+$$
+\boxed{
+\forall a>0,\qquad
+\frac{1}{s_n^2}
+\sum_{k=1}^n
+E\left[
+X_k^2
+1_{\{|X_k|/s_n>a\}}
+\right]
+\longrightarrow0.
+}
+$$
+
+This is exactly the Lindeberg condition.
+
+Under this condition, for any fixed $a>0$, we have
+
+$$
+\limsup_{n\to\infty}
+\left|
+\sum_{k=1}^n E(A_{nk})
+\right|
+\leq
+\frac{|t|^3}{6}a.
+$$
+
+Since $a>0$ is arbitrary, letting $a\downarrow0$, we get
+
+$$
+\sum_{k=1}^n E(A_{nk})
+\longrightarrow0.
+$$
+
+Thus,
+
+$$
+\sum_{k=1}^n
+\left(
+\phi_k\left(\frac{t}{s_n}\right)-1
+\right)
+\longrightarrow-\frac{t^2}{2}.
+$$
+
+That is, (II) is established.
+
+#### 5. Does the Lindeberg condition also control (I)?
+
+So far, we have obtained two conditions from two different problems:
+
+- For (I), we have the Feller condition.
+- For (II), we have the Lindeberg condition.
+
+What is left is to investigate whether we can use
+
+$$
+\frac{1}{s_n^2}
+\sum_{k=1}^n
+E\left[
+X_k^2
+1_{\{|X_k|/s_n>a\}}
+\right]
+\longrightarrow0
+$$
+
+to control
+
+$$
+\max_{1\leq k\leq n}|z_{nk}|.
+$$
+
+Recall that
+
+$$
+\max_{1\leq k\leq n}|z_{nk}|
+\leq
+\frac{t^2}{2}
+\max_{1\leq k\leq n}
+\frac{\sigma_k^2}{s_n^2}.
+$$
+
+Using the same decomposition as before, for every $a>0$, we have
+
+$$
+\begin{aligned}
+\frac{\sigma_k^2}{s_n^2}
+&=
+\frac{E(X_k^2)}{s_n^2}\\
+&=
+\frac{
+E\left[X_k^2 1_{\{|X_k|/s_n\leq a\}}\right]
+}{s_n^2}\\
+&\quad+
+\frac{
+E\left[X_k^2 1_{\{|X_k|/s_n>a\}}\right]
+}{s_n^2}\\
+&\leq
+a^2+
+\frac{
+E\left[X_k^2 1_{\{|X_k|/s_n>a\}}\right]
+}{s_n^2}.
+\end{aligned}
+$$
+
+Therefore,
+
+$$
+\begin{aligned}
+\max_{1\leq k\leq n}
+\frac{\sigma_k^2}{s_n^2}
+&\leq
+a^2+
+\frac{1}{s_n^2}
+\max_{1\leq k\leq n}
+E\left[
+X_k^2
+1_{\{|X_k|/s_n>a\}}
+\right]\\
+&\leq
+a^2+
+\frac{1}{s_n^2}
+\sum_{k=1}^n
+E\left[
+X_k^2
+1_{\{|X_k|/s_n>a\}}
+\right].
+\end{aligned}
+$$
+
+By the Lindeberg condition,
+
+$$
+0\leq
+\limsup_{n\to\infty}
+\max_{1\leq k\leq n}
+\frac{\sigma_k^2}{s_n^2}
+\leq a^2.
+$$
+
+Since $a>0$ is arbitrary, we get
+
+$$
+\max_{1\leq k\leq n}
+\frac{\sigma_k^2}{s_n^2}
+\longrightarrow0.
+$$
+
+And consequently,
+
+$$
+\max_{1\leq k\leq n}|z_{nk}|
+\leq
+\frac{t^2}{2}
+\max_{1\leq k\leq n}
+\frac{\sigma_k^2}{s_n^2}
+\longrightarrow0.
+$$
+
+Thus, the Lindeberg condition also implies the Feller condition, which makes sure that (I) holds.
+
+#### 6. Put everything together
+
+Now we see that the single condition
+
+$$
+\forall a>0,\qquad
+\frac{1}{s_n^2}
+\sum_{k=1}^n
+E\left[
+X_k^2
+1_{\{|X_k|/s_n>a\}}
+\right]
+\longrightarrow0
+$$
+
+makes sure that both (I) and (II) hold.
+
+From (II), we have
+
+$$
+\exp\left\{
+\sum_{k=1}^n
+\left(
+\phi_k\left(\frac{t}{s_n}\right)-1
+\right)
+\right\}
+\longrightarrow e^{-t^2/2}.
+$$
+
+And from (I), we have
+
+$$
+\prod_{k=1}^n
+\phi_k\left(\frac{t}{s_n}\right)
+\longrightarrow e^{-t^2/2}.
+$$
+
+Therefore,
+
+$$
+\phi_{S_n/s_n}(t)
+\longrightarrow e^{-t^2/2},
+\qquad \forall t\in\mathbb R.
+$$
+
+By the Continuity Theorem,
+
+$$
+\boxed{
+\frac{S_n}{s_n}\Rightarrow N(0,1).
+}
+$$
+
+#### 7. Summary of the reconstruction
+
+The idea of this reconstruction is to pretend that we do not know the Lindeberg condition and see what conditions naturally arise when we try to generalize the classical CLT.
+
+Starting from the desired conclusion, we encounter two problems.
+
+The first problem is how to change the product of characteristic functions into the exponential of a summation. From this problem, we obtain the Feller condition.
+
+The second problem is how to control the accumulated Taylor remainder. Since we only assume the existence of the second moments, we divide the normalized random variables into a small-value part and a large-value part.
+
+The small-value part can be controlled by choosing the threshold $a$ sufficiently small, whereas the large-value part requires an extra condition. This gives us the Lindeberg condition.
+
+Finally, we observe that the Lindeberg condition also implies the Feller condition. Thus, instead of imposing two separate conditions, we only need the Lindeberg condition.
+
+Although we already knew the condition before doing this reconstruction, the purpose of this process is to understand why such a condition naturally arises, rather than simply assume it and then prove that it works.
+
+This reconstruction does not establish that the Lindeberg condition is necessary for every CLT. Instead, it explains how the condition arises naturally from the mathematical obstacles encountered in this particular approach.
+
+
+
 ##  Exercises
 
 

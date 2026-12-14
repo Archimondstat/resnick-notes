@@ -23,7 +23,7 @@
 <meta name="author" content="Zhanwen Peng" />
 
 
-<meta name="date" content="2026-12-10" />
+<meta name="date" content="2026-12-14" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -662,6 +662,16 @@
 <li class="chapter" data-level="" data-path="chap-9-characteristic-functions-and-the-central-limit-theorem.html"><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#proof-idea"><i class="fa fa-check"></i>Proof idea</a></li>
 <li class="chapter" data-level="" data-path="chap-9-characteristic-functions-and-the-central-limit-theorem.html"><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#summary-of-the-proof"><i class="fa fa-check"></i>Summary of the proof</a></li>
 </ul></li>
+<li class="chapter" data-level="" data-path="chap-9-characteristic-functions-and-the-central-limit-theorem.html"><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#lindeberg-condition-motivational-reconstruction"><i class="fa fa-check"></i>Lindeberg Condition — Motivational Reconstruction</a>
+<ul>
+<li class="chapter" data-level="" data-path="chap-9-characteristic-functions-and-the-central-limit-theorem.html"><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#what-we-have-and-what-we-want"><i class="fa fa-check"></i>1. What we have and what we want</a></li>
+<li class="chapter" data-level="" data-path="chap-9-characteristic-functions-and-the-central-limit-theorem.html"><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#from-the-product-form-to-the-summation-form"><i class="fa fa-check"></i>2. From the product form to the summation form</a></li>
+<li class="chapter" data-level="" data-path="chap-9-characteristic-functions-and-the-central-limit-theorem.html"><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#investigate-i-the-feller-condition"><i class="fa fa-check"></i>3. Investigate (I): the Feller condition</a></li>
+<li class="chapter" data-level="" data-path="chap-9-characteristic-functions-and-the-central-limit-theorem.html"><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#investigate-ii-the-lindeberg-condition"><i class="fa fa-check"></i>4. Investigate (II): the Lindeberg condition</a></li>
+<li class="chapter" data-level="" data-path="chap-9-characteristic-functions-and-the-central-limit-theorem.html"><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#does-the-lindeberg-condition-also-control-i"><i class="fa fa-check"></i>5. Does the Lindeberg condition also control (I)?</a></li>
+<li class="chapter" data-level="" data-path="chap-9-characteristic-functions-and-the-central-limit-theorem.html"><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#put-everything-together"><i class="fa fa-check"></i>6. Put everything together</a></li>
+<li class="chapter" data-level="" data-path="chap-9-characteristic-functions-and-the-central-limit-theorem.html"><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#summary-of-the-reconstruction"><i class="fa fa-check"></i>7. Summary of the reconstruction</a></li>
+</ul></li>
 </ul></li>
 <li class="chapter" data-level="" data-path="chap-9-characteristic-functions-and-the-central-limit-theorem.html"><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#exercises-4"><i class="fa fa-check"></i>Exercises</a>
 <ul>
@@ -1001,6 +1011,642 @@ F_{n_{k_j}}(x)\longrightarrow F_\infty(x).
 F_n\Rightarrow F_\infty.
 \end{gathered}
 \]</span></p>
+</div>
+</div>
+<div id="lindeberg-condition-motivational-reconstruction" class="section level3 hasAnchor">
+<h3>Lindeberg Condition — Motivational Reconstruction<a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#lindeberg-condition-motivational-reconstruction" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Although we have already seen the Lindeberg condition in the book, here we pretend that we do not know this condition and try to investigate how such a condition naturally arises from the original assumptions and the desired conclusion.</p>
+<div id="what-we-have-and-what-we-want" class="section level4 hasAnchor">
+<h4>1. What we have and what we want<a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#what-we-have-and-what-we-want" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<p>Suppose we start from the beginning. What we have is only a sequence of independent but not necessarily identically distributed random variables <span class="math inline">\(\{X_n,n\geq 1\}\)</span>, with</p>
+<p><span class="math display">\[
+E(|X_k|)&lt;\infty,\qquad E(X_k^2)&lt;\infty.
+\]</span></p>
+<p>For simplicity, we can assume that <span class="math inline">\(E(X_k)=0\)</span>, or else we can just consider <span class="math inline">\(X_k-E(X_k)\)</span>.</p>
+<p>Denote</p>
+<p><span class="math display">\[
+\sigma_k^2=\operatorname{Var}(X_k),
+\]</span></p>
+<p>and let</p>
+<p><span class="math display">\[
+S_n=\sum_{k=1}^n X_k,
+\qquad
+s_n^2=\operatorname{Var}(S_n)
+=\sum_{k=1}^n\sigma_k^2.
+\]</span></p>
+<p>We assume that <span class="math inline">\(s_n&gt;0\)</span> for sufficiently large <span class="math inline">\(n\)</span>.</p>
+<p>In the classical iid CLT, we have</p>
+<p><span class="math display">\[
+\sigma_k^2=\sigma^2,\qquad \forall k,
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+\frac{S_n}{\sqrt{\sum_{k=1}^n\sigma_k^2}}
+=
+\frac{S_n}{\sqrt{n\sigma^2}}
+=
+\frac{S_n}{\sigma\sqrt n}
+\Rightarrow N(0,1).
+\]</span></p>
+<p>So the question becomes: when the random variables are no longer identically distributed, what extra assumptions should we make to get</p>
+<p><span class="math display">\[
+\frac{S_n}{s_n}\Rightarrow N(0,1)?
+\]</span></p>
+</div>
+<div id="from-the-product-form-to-the-summation-form" class="section level4 hasAnchor">
+<h4>2. From the product form to the summation form<a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#from-the-product-form-to-the-summation-form" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<p>Intuitively, we shall start from the characteristic function.</p>
+<p>Denote the chf of <span class="math inline">\(X_k\)</span> by <span class="math inline">\(\phi_k\)</span>. Since <span class="math inline">\(\{X_k\}\)</span> are independent, we have</p>
+<p><span class="math display">\[
+\phi_{S_n/s_n}(t)
+=
+\prod_{k=1}^n\phi_{X_k/s_n}(t)
+=
+\prod_{k=1}^n\phi_k\left(\frac{t}{s_n}\right).
+\]</span></p>
+<p>The task is to find conditions such that</p>
+<p><span class="math display">\[
+\prod_{k=1}^n\phi_k\left(\frac{t}{s_n}\right)
+\longrightarrow e^{-t^2/2},
+\qquad \forall t\in\mathbb R.
+\]</span></p>
+<p>Then the result will follow from the Continuity Theorem.</p>
+<p>It is really hard to deal with the product form, so we may try to find a method to change it into the summation form.</p>
+<p>Formally, if the logarithms are well defined, we may write</p>
+<p><span class="math display">\[
+\begin{aligned}
+\prod_{k=1}^n\phi_k\left(\frac{t}{s_n}\right)
+&amp;=
+\exp\left\{
+\sum_{k=1}^n
+\log\phi_k\left(\frac{t}{s_n}\right)
+\right\}\\
+&amp;=
+\exp\left\{
+\sum_{k=1}^n
+\log\left(
+1+\phi_k\left(\frac{t}{s_n}\right)-1
+\right)
+\right\}.
+\end{aligned}
+\]</span></p>
+<p>Recall that locally around zero,</p>
+<p><span class="math display">\[
+\log(1+z)\approx z.
+\]</span></p>
+<p>This suggests that</p>
+<p><span class="math display">\[
+\prod_{k=1}^n\phi_k\left(\frac{t}{s_n}\right)
+\approx
+\exp\left\{
+\sum_{k=1}^n
+\left(
+\phi_k\left(\frac{t}{s_n}\right)-1
+\right)
+\right\}.
+\]</span></p>
+<p>The logarithm here is only used to motivate the approximation. We will justify the approximation directly without dealing with the complex logarithm.</p>
+<p>So far, we have reduced the original question to finding some extra conditions such that</p>
+<p><span class="math display">\[
+\begin{aligned}
+\text{(I)}\quad
+\Bigg|
+&amp;\exp\left\{
+\sum_{k=1}^n
+\left(\phi_k\left(\frac{t}{s_n}\right)-1\right)
+\right\}\\
+&amp;-
+\prod_{k=1}^n\phi_k\left(\frac{t}{s_n}\right)
+\Bigg|
+\longrightarrow0,
+\end{aligned}
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+\text{(II)}\quad
+\sum_{k=1}^n
+\left(
+\phi_k\left(\frac{t}{s_n}\right)-1
+\right)
+\longrightarrow-\frac{t^2}{2}.
+\]</span></p>
+</div>
+<div id="investigate-i-the-feller-condition" class="section level4 hasAnchor">
+<h4>3. Investigate (I): the Feller condition<a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#investigate-i-the-feller-condition" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<p>Start from (I). By the Product Comparison Lemma, we have</p>
+<p><span class="math display">\[
+\begin{aligned}
+&amp;\left|
+\prod_{k=1}^n
+\exp\left\{
+\phi_k\left(\frac{t}{s_n}\right)-1
+\right\}
+-
+\prod_{k=1}^n
+\phi_k\left(\frac{t}{s_n}\right)
+\right|\\
+&amp;\leq
+\sum_{k=1}^n
+\left|
+\exp\left\{
+\phi_k\left(\frac{t}{s_n}\right)-1
+\right\}
+-
+\phi_k\left(\frac{t}{s_n}\right)
+\right|.
+\end{aligned}
+\]</span></p>
+<p>This is because <span class="math inline">\(\phi_k\)</span> are chfs, so</p>
+<p><span class="math display">\[
+\left|\phi_k\left(\frac{t}{s_n}\right)\right|
+\leq1,
+\]</span></p>
+<p>and also</p>
+<p><span class="math display">\[
+\begin{aligned}
+\left|
+\exp\left\{
+\phi_k\left(\frac{t}{s_n}\right)-1
+\right\}
+\right|
+&amp;=
+\exp\left\{
+\operatorname{Re}
+\phi_k\left(\frac{t}{s_n}\right)-1
+\right\}\\
+&amp;\leq1.
+\end{aligned}
+\]</span></p>
+<p>Let</p>
+<p><span class="math display">\[
+z_{nk}=\phi_k\left(\frac{t}{s_n}\right)-1.
+\]</span></p>
+<p>Then the right-hand side becomes</p>
+<p><span class="math display">\[
+\sum_{k=1}^n|e^{z_{nk}}-1-z_{nk}|.
+\]</span></p>
+<p>For each <span class="math inline">\(k\)</span>, we investigate</p>
+<p><span class="math display">\[
+\begin{aligned}
+|e^{z_{nk}}-1-z_{nk}|
+&amp;\leq
+\sum_{j=2}^{\infty}\frac{|z_{nk}|^j}{j!}\\
+&amp;\leq
+\sum_{j=2}^{\infty}|z_{nk}|^j\\
+&amp;=
+\frac{|z_{nk}|^2}{1-|z_{nk}|}.
+\end{aligned}
+\]</span></p>
+<p>For any <span class="math inline">\(0&lt;\delta&lt;1\)</span>, when</p>
+<p><span class="math display">\[
+|z_{nk}|&lt;\frac{\delta}{2}&lt;\frac12,
+\]</span></p>
+<p>we have</p>
+<p><span class="math display">\[
+|e^{z_{nk}}-1-z_{nk}|
+\leq2|z_{nk}|^2
+\leq\delta|z_{nk}|.
+\]</span></p>
+<p>So what we get is</p>
+<p><span class="math display">\[
+\text{(I)}
+\leq
+\delta\sum_{k=1}^n
+\left|
+\phi_k\left(\frac{t}{s_n}\right)-1
+\right|,
+\]</span></p>
+<p>provided that all <span class="math inline">\(|z_{nk}|\)</span> are sufficiently small.</p>
+<p>Then, for</p>
+<p><span class="math display">\[
+\left|\phi_k\left(\frac{t}{s_n}\right)-1\right|,
+\]</span></p>
+<p>recall that <span class="math inline">\(E(X_k)=0\)</span> and that</p>
+<p><span class="math display">\[
+|e^{iu}-1-iu|\leq\frac{u^2}{2},
+\qquad u\in\mathbb R.
+\]</span></p>
+<p>Therefore,</p>
+<p><span class="math display">\[
+\begin{aligned}
+\left|\phi_k\left(\frac{t}{s_n}\right)-1\right|
+&amp;=
+\left|
+E\left(e^{itX_k/s_n}-1\right)
+\right|\\
+&amp;=
+\left|
+E\left(
+e^{itX_k/s_n}-1-\frac{itX_k}{s_n}
+\right)
+\right|\\
+&amp;\leq
+\frac{t^2}{2s_n^2}E(X_k^2)\\
+&amp;=
+\frac{t^2}{2}\frac{\sigma_k^2}{s_n^2}.
+\end{aligned}
+\]</span></p>
+<p>Note that</p>
+<p><span class="math display">\[
+\begin{aligned}
+\sum_{k=1}^n
+\left|
+\phi_k\left(\frac{t}{s_n}\right)-1
+\right|
+&amp;\leq
+\frac{t^2}{2}
+\sum_{k=1}^n\frac{\sigma_k^2}{s_n^2}\\
+&amp;=\frac{t^2}{2}.
+\end{aligned}
+\]</span></p>
+<p>Consequently,</p>
+<p><span class="math display">\[
+\text{(I)}\leq\frac{\delta t^2}{2}.
+\]</span></p>
+<p>Since <span class="math inline">\(\delta\)</span> can be arbitrarily small, what we need in (I) is to make sure that, for sufficiently large <span class="math inline">\(n\)</span>,</p>
+<p><span class="math display">\[
+|z_{nk}|&lt;\frac{\delta}{2},
+\qquad k=1,\ldots,n.
+\]</span></p>
+<p>That is, we want</p>
+<p><span class="math display">\[
+\max_{1\leq k\leq n}|z_{nk}|
+\longrightarrow0.
+\]</span></p>
+<p>Since</p>
+<p><span class="math display">\[
+\max_{1\leq k\leq n}|z_{nk}|
+\leq
+\frac{t^2}{2}
+\max_{1\leq k\leq n}\frac{\sigma_k^2}{s_n^2},
+\]</span></p>
+<p>a sufficient condition for (I) is</p>
+<p><span class="math display">\[
+\boxed{
+\max_{1\leq k\leq n}
+\frac{\sigma_k^2}{s_n^2}
+\longrightarrow0.
+}
+\]</span></p>
+<p>This is the Feller condition.</p>
+<p>So the Feller condition naturally arises when we try to change the product form into the exponential of the summation form.</p>
+</div>
+<div id="investigate-ii-the-lindeberg-condition" class="section level4 hasAnchor">
+<h4>4. Investigate (II): the Lindeberg condition<a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#investigate-ii-the-lindeberg-condition" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<p>Then in (II), we rearrange</p>
+<p><span class="math display">\[
+\begin{aligned}
+&amp;\sum_{k=1}^n
+\left(
+\phi_k\left(\frac{t}{s_n}\right)-1
+\right)
++\frac{t^2}{2}\\
+&amp;=
+\sum_{k=1}^n
+E\left(e^{itX_k/s_n}-1\right)
++\frac{t^2}{2}\\
+&amp;=
+\sum_{k=1}^n
+E\left(
+e^{itX_k/s_n}
+-1
+-\frac{itX_k}{s_n}
+-\frac12\left(\frac{itX_k}{s_n}\right)^2
+\right).
+\end{aligned}
+\]</span></p>
+<p>The term <span class="math inline">\(itX_k/s_n\)</span> appears because <span class="math inline">\(E(X_k)=0\)</span>, and the last term appears because</p>
+<p><span class="math display">\[
+s_n^2=\sum_{k=1}^n\sigma_k^2.
+\]</span></p>
+<p>Denote the part inside the expectation by <span class="math inline">\(A_{nk}\)</span>, that is,</p>
+<p><span class="math display">\[
+A_{nk}
+=
+e^{itX_k/s_n}
+-1
+-\frac{itX_k}{s_n}
+-\frac12\left(\frac{itX_k}{s_n}\right)^2.
+\]</span></p>
+<p>So what we want is</p>
+<p><span class="math display">\[
+\sum_{k=1}^n E(A_{nk})\longrightarrow0.
+\]</span></p>
+<p>Try using a constant <span class="math inline">\(a&gt;0\)</span> to divide it into two parts:</p>
+<p><span class="math display">\[
+1_{\{\text{something}\leq a\}},
+\qquad
+1_{\{\text{something}&gt;a\}}.
+\]</span></p>
+<p>This “something” shall come from the form of <span class="math inline">\(A_{nk}\)</span>, that is, the relationship between</p>
+<p><span class="math display">\[
+e^{itX_k/s_n}
+\]</span></p>
+<p>and its Taylor expansion</p>
+<p><span class="math display">\[
+\sum_{j=0}^{\infty}
+\frac{(itX_k/s_n)^j}{j!}.
+\]</span></p>
+<p>The Taylor series of <span class="math inline">\(e^{iu}\)</span> does not converge uniformly on the whole real line, but it converges locally uniformly.</p>
+<p>Moreover, the second-order approximation becomes relatively accurate when <span class="math inline">\(u\)</span> is small. Therefore, it is natural to investigate the small and large values of <span class="math inline">\(|X_k/s_n|\)</span> separately.</p>
+<p>So we divide the expectation into</p>
+<p><span class="math display">\[
+\begin{aligned}
+\sum_{k=1}^n E(A_{nk})
+&amp;=
+\sum_{k=1}^n
+E\left[
+A_{nk}1_{\{|X_k|/s_n\leq a\}}
+\right]\\
+&amp;\quad+
+\sum_{k=1}^n
+E\left[
+A_{nk}1_{\{|X_k|/s_n&gt;a\}}
+\right]\\
+&amp;=:I_n(a)+II_n(a).
+\end{aligned}
+\]</span></p>
+<div id="small-value-part" class="section level5 hasAnchor">
+<h5>Small-value part<a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#small-value-part" class="anchor-section" aria-label="Anchor link to header"></a></h5>
+<p>For</p>
+<p><span class="math display">\[
+1_{\{|X_k|/s_n\leq a\}},
+\]</span></p>
+<p>using the Taylor remainder inequality</p>
+<p><span class="math display">\[
+\left|e^{iu}-1-iu-\frac{(iu)^2}{2}\right|
+\leq\frac{|u|^3}{3!},
+\]</span></p>
+<p>we have</p>
+<p><span class="math display">\[
+\begin{aligned}
+|I_n(a)|
+&amp;\leq
+\sum_{k=1}^n
+E\left[
+|A_{nk}|
+1_{\{|X_k|/s_n\leq a\}}
+\right]\\
+&amp;\leq
+\frac{|t|^3}{6}
+\sum_{k=1}^n
+E\left[
+\left|\frac{X_k}{s_n}\right|^3
+1_{\{|X_k|/s_n\leq a\}}
+\right]\\
+&amp;\leq
+\frac{|t|^3}{6}a
+\sum_{k=1}^n
+E\left[
+\left|\frac{X_k}{s_n}\right|^2
+1_{\{|X_k|/s_n\leq a\}}
+\right]\\
+&amp;\leq
+\frac{|t|^3}{6}a
+\sum_{k=1}^n
+\frac{\sigma_k^2}{s_n^2}\\
+&amp;=
+\frac{|t|^3}{6}a.
+\end{aligned}
+\]</span></p>
+<p>So for this part, we can let <span class="math inline">\(a\)</span> be arbitrarily small.</p>
+<p>Notice that we do not need to assume the existence of the third moment, because on the set <span class="math inline">\(\{|X_k|/s_n\leq a\}\)</span>, the cubic term can be controlled by the quadratic term.</p>
+</div>
+<div id="large-value-part" class="section level5 hasAnchor">
+<h5>Large-value part<a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#large-value-part" class="anchor-section" aria-label="Anchor link to header"></a></h5>
+<p>Now we focus on the other part. That is, we want, for every fixed <span class="math inline">\(a&gt;0\)</span>,</p>
+<p><span class="math display">\[
+\sum_{k=1}^n
+E\left[
+A_{nk}1_{\{|X_k|/s_n&gt;a\}}
+\right]
+\longrightarrow0.
+\]</span></p>
+<p>For this part, instead of using the cubic bound, we use the quadratic bound</p>
+<p><span class="math display">\[
+\begin{aligned}
+\left|e^{iu}-1-iu-\frac{(iu)^2}{2}\right|
+&amp;\leq
+|e^{iu}-1-iu|
++\frac{u^2}{2}\\
+&amp;\leq u^2.
+\end{aligned}
+\]</span></p>
+<p>Therefore,</p>
+<p><span class="math display">\[
+\begin{aligned}
+|II_n(a)|
+&amp;\leq
+\sum_{k=1}^n
+E\left[
+|A_{nk}|
+1_{\{|X_k|/s_n&gt;a\}}
+\right]\\
+&amp;\leq
+t^2\sum_{k=1}^n
+E\left[
+\frac{X_k^2}{s_n^2}
+1_{\{|X_k|/s_n&gt;a\}}
+\right]\\
+&amp;=
+\frac{t^2}{s_n^2}
+\sum_{k=1}^n
+E\left[
+X_k^2
+1_{\{|X_k|/s_n&gt;a\}}
+\right].
+\end{aligned}
+\]</span></p>
+<p>So a sufficient condition for the large-value part to converge to zero is</p>
+<p><span class="math display">\[
+\boxed{
+\forall a&gt;0,\qquad
+\frac{1}{s_n^2}
+\sum_{k=1}^n
+E\left[
+X_k^2
+1_{\{|X_k|/s_n&gt;a\}}
+\right]
+\longrightarrow0.
+}
+\]</span></p>
+<p>This is exactly the Lindeberg condition.</p>
+<p>Under this condition, for any fixed <span class="math inline">\(a&gt;0\)</span>, we have</p>
+<p><span class="math display">\[
+\limsup_{n\to\infty}
+\left|
+\sum_{k=1}^n E(A_{nk})
+\right|
+\leq
+\frac{|t|^3}{6}a.
+\]</span></p>
+<p>Since <span class="math inline">\(a&gt;0\)</span> is arbitrary, letting <span class="math inline">\(a\downarrow0\)</span>, we get</p>
+<p><span class="math display">\[
+\sum_{k=1}^n E(A_{nk})
+\longrightarrow0.
+\]</span></p>
+<p>Thus,</p>
+<p><span class="math display">\[
+\sum_{k=1}^n
+\left(
+\phi_k\left(\frac{t}{s_n}\right)-1
+\right)
+\longrightarrow-\frac{t^2}{2}.
+\]</span></p>
+<p>That is, (II) is established.</p>
+</div>
+</div>
+<div id="does-the-lindeberg-condition-also-control-i" class="section level4 hasAnchor">
+<h4>5. Does the Lindeberg condition also control (I)?<a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#does-the-lindeberg-condition-also-control-i" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<p>So far, we have obtained two conditions from two different problems:</p>
+<ul>
+<li>For (I), we have the Feller condition.</li>
+<li>For (II), we have the Lindeberg condition.</li>
+</ul>
+<p>What is left is to investigate whether we can use</p>
+<p><span class="math display">\[
+\frac{1}{s_n^2}
+\sum_{k=1}^n
+E\left[
+X_k^2
+1_{\{|X_k|/s_n&gt;a\}}
+\right]
+\longrightarrow0
+\]</span></p>
+<p>to control</p>
+<p><span class="math display">\[
+\max_{1\leq k\leq n}|z_{nk}|.
+\]</span></p>
+<p>Recall that</p>
+<p><span class="math display">\[
+\max_{1\leq k\leq n}|z_{nk}|
+\leq
+\frac{t^2}{2}
+\max_{1\leq k\leq n}
+\frac{\sigma_k^2}{s_n^2}.
+\]</span></p>
+<p>Using the same decomposition as before, for every <span class="math inline">\(a&gt;0\)</span>, we have</p>
+<p><span class="math display">\[
+\begin{aligned}
+\frac{\sigma_k^2}{s_n^2}
+&amp;=
+\frac{E(X_k^2)}{s_n^2}\\
+&amp;=
+\frac{
+E\left[X_k^2 1_{\{|X_k|/s_n\leq a\}}\right]
+}{s_n^2}\\
+&amp;\quad+
+\frac{
+E\left[X_k^2 1_{\{|X_k|/s_n&gt;a\}}\right]
+}{s_n^2}\\
+&amp;\leq
+a^2+
+\frac{
+E\left[X_k^2 1_{\{|X_k|/s_n&gt;a\}}\right]
+}{s_n^2}.
+\end{aligned}
+\]</span></p>
+<p>Therefore,</p>
+<p><span class="math display">\[
+\begin{aligned}
+\max_{1\leq k\leq n}
+\frac{\sigma_k^2}{s_n^2}
+&amp;\leq
+a^2+
+\frac{1}{s_n^2}
+\max_{1\leq k\leq n}
+E\left[
+X_k^2
+1_{\{|X_k|/s_n&gt;a\}}
+\right]\\
+&amp;\leq
+a^2+
+\frac{1}{s_n^2}
+\sum_{k=1}^n
+E\left[
+X_k^2
+1_{\{|X_k|/s_n&gt;a\}}
+\right].
+\end{aligned}
+\]</span></p>
+<p>By the Lindeberg condition,</p>
+<p><span class="math display">\[
+0\leq
+\limsup_{n\to\infty}
+\max_{1\leq k\leq n}
+\frac{\sigma_k^2}{s_n^2}
+\leq a^2.
+\]</span></p>
+<p>Since <span class="math inline">\(a&gt;0\)</span> is arbitrary, we get</p>
+<p><span class="math display">\[
+\max_{1\leq k\leq n}
+\frac{\sigma_k^2}{s_n^2}
+\longrightarrow0.
+\]</span></p>
+<p>And consequently,</p>
+<p><span class="math display">\[
+\max_{1\leq k\leq n}|z_{nk}|
+\leq
+\frac{t^2}{2}
+\max_{1\leq k\leq n}
+\frac{\sigma_k^2}{s_n^2}
+\longrightarrow0.
+\]</span></p>
+<p>Thus, the Lindeberg condition also implies the Feller condition, which makes sure that (I) holds.</p>
+</div>
+<div id="put-everything-together" class="section level4 hasAnchor">
+<h4>6. Put everything together<a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#put-everything-together" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<p>Now we see that the single condition</p>
+<p><span class="math display">\[
+\forall a&gt;0,\qquad
+\frac{1}{s_n^2}
+\sum_{k=1}^n
+E\left[
+X_k^2
+1_{\{|X_k|/s_n&gt;a\}}
+\right]
+\longrightarrow0
+\]</span></p>
+<p>makes sure that both (I) and (II) hold.</p>
+<p>From (II), we have</p>
+<p><span class="math display">\[
+\exp\left\{
+\sum_{k=1}^n
+\left(
+\phi_k\left(\frac{t}{s_n}\right)-1
+\right)
+\right\}
+\longrightarrow e^{-t^2/2}.
+\]</span></p>
+<p>And from (I), we have</p>
+<p><span class="math display">\[
+\prod_{k=1}^n
+\phi_k\left(\frac{t}{s_n}\right)
+\longrightarrow e^{-t^2/2}.
+\]</span></p>
+<p>Therefore,</p>
+<p><span class="math display">\[
+\phi_{S_n/s_n}(t)
+\longrightarrow e^{-t^2/2},
+\qquad \forall t\in\mathbb R.
+\]</span></p>
+<p>By the Continuity Theorem,</p>
+<p><span class="math display">\[
+\boxed{
+\frac{S_n}{s_n}\Rightarrow N(0,1).
+}
+\]</span></p>
+</div>
+<div id="summary-of-the-reconstruction" class="section level4 hasAnchor">
+<h4>7. Summary of the reconstruction<a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#summary-of-the-reconstruction" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<p>The idea of this reconstruction is to pretend that we do not know the Lindeberg condition and see what conditions naturally arise when we try to generalize the classical CLT.</p>
+<p>Starting from the desired conclusion, we encounter two problems.</p>
+<p>The first problem is how to change the product of characteristic functions into the exponential of a summation. From this problem, we obtain the Feller condition.</p>
+<p>The second problem is how to control the accumulated Taylor remainder. Since we only assume the existence of the second moments, we divide the normalized random variables into a small-value part and a large-value part.</p>
+<p>The small-value part can be controlled by choosing the threshold <span class="math inline">\(a\)</span> sufficiently small, whereas the large-value part requires an extra condition. This gives us the Lindeberg condition.</p>
+<p>Finally, we observe that the Lindeberg condition also implies the Feller condition. Thus, instead of imposing two separate conditions, we only need the Lindeberg condition.</p>
+<p>Although we already knew the condition before doing this reconstruction, the purpose of this process is to understand why such a condition naturally arises, rather than simply assume it and then prove that it works.</p>
+<p>This reconstruction does not establish that the Lindeberg condition is necessary for every CLT. Instead, it explains how the condition arises naturally from the mathematical obstacles encountered in this particular approach.</p>
 </div>
 </div>
 </div>
