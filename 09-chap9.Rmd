@@ -6985,3 +6985,982 @@ $$
 \sup_{x\in\mathbb R}
 |f_{Y_t}(x)-\phi(x)|\longrightarrow0.
 $$
+
+### Ex 1
+
+::: problem
+
+**Triangular arrays.** Suppose for each $n$, that $\{X_{k,n},1\leq k\leq n\}$ are independent and define $S_n=\sum_{k=1}^n X_{k,n}$. Assume $E(X_{k,n})=0$ and $\operatorname{Var}(S_n)=1$, and
+
+$$
+\sum_{k=1}^n E\left(
+|X_{k,n}|^2\mathbf 1_{\{|X_{k,n}|>t\}}
+\right)\to0
+$$
+
+as $n\to\infty$ for every $t>0$. Adapt the proof of the sufficiency part of the Lindeberg-Feller CLT to show $S_n\Rightarrow N(0,1)$.
+
+:::
+
+$\textbf{Answer:}$
+
+Since $\{X_{k,n},1\leq k\leq n\}$ are independent for each $n$, we have
+
+$$
+\phi_{S_n}(t)
+=
+\prod_{k=1}^n\phi_{k,n}(t),
+$$
+
+where $\phi_{k,n}(t)$ is the characteristic function of $X_{k,n}$.
+
+Since $E(X_{k,n})=0$ and $\operatorname{Var}(S_n)=1$, we also have
+
+$$
+\sum_{k=1}^n E(X_{k,n}^2)
+=
+\sum_{k=1}^n\operatorname{Var}(X_{k,n})
+=
+\operatorname{Var}(S_n)
+=
+1.
+$$
+
+Still, we want to establish that
+
+$$
+\prod_{k=1}^n\phi_{k,n}(t)
+\longrightarrow e^{-t^2/2}
+$$
+
+for every fixed $t\in\mathbb R$.
+
+Consider the bridge
+
+$$
+\exp\left\{
+\sum_{k=1}^n(\phi_{k,n}(t)-1)
+\right\}.
+$$
+
+Therefore, it suffices to establish the following two results:
+
+$$
+\left|
+\exp\left\{
+\sum_{k=1}^n(\phi_{k,n}(t)-1)
+\right\}
+-
+\prod_{k=1}^n\phi_{k,n}(t)
+\right|
+\longrightarrow0,
+\tag{1}
+$$
+
+and
+
+$$
+\sum_{k=1}^n(\phi_{k,n}(t)-1)
+\longrightarrow-\frac{t^2}{2}.
+\tag{2}
+$$
+
+* Proof of (1)
+
+Since $\phi_{k,n}(t)$ is a characteristic function,
+
+$$
+|\phi_{k,n}(t)|\leq1.
+$$
+
+Furthermore,
+
+$$
+\begin{aligned}
+\left|\exp\{\phi_{k,n}(t)-1\}\right|
+&=
+\exp\{\operatorname{Re}(\phi_{k,n}(t))-1\}\\
+&\leq1.
+\end{aligned}
+$$
+
+Therefore, by the product comparison inequality,
+
+$$
+\begin{aligned}
+&\left|
+\exp\left\{
+\sum_{k=1}^n(\phi_{k,n}(t)-1)
+\right\}
+-
+\prod_{k=1}^n\phi_{k,n}(t)
+\right|\\
+&=
+\left|
+\prod_{k=1}^n
+\exp\{\phi_{k,n}(t)-1\}
+-
+\prod_{k=1}^n\phi_{k,n}(t)
+\right|\\
+&\leq
+\sum_{k=1}^n
+\left|
+\exp\{\phi_{k,n}(t)-1\}
+-\phi_{k,n}(t)
+\right|.
+\end{aligned}
+$$
+
+Let
+
+$$
+z_{k,n}=\phi_{k,n}(t)-1.
+$$
+
+Then
+
+$$
+\begin{aligned}
+|e^{z_{k,n}}-(1+z_{k,n})|
+&\leq
+\sum_{j=2}^{\infty}\frac{|z_{k,n}|^j}{j!}\\
+&\leq
+\sum_{j=2}^{\infty}|z_{k,n}|^j\\
+&=
+\frac{|z_{k,n}|^2}{1-|z_{k,n}|},
+\end{aligned}
+$$
+
+provided that $|z_{k,n}|<1$.
+
+For any $0<\delta<1$, whenever
+
+$$
+|z_{k,n}|\leq\frac{\delta}{2}<\frac12,
+$$
+
+we have
+
+$$
+\begin{aligned}
+|e^{z_{k,n}}-(1+z_{k,n})|
+&\leq
+\frac{|z_{k,n}|^2}{1-|z_{k,n}|}\\
+&\leq2|z_{k,n}|^2\\
+&\leq\delta|z_{k,n}|.
+\end{aligned}
+$$
+
+However, we need to ensure that the condition
+
+$$
+|z_{k,n}|\leq\frac{\delta}{2}
+$$
+
+holds uniformly over $1\leq k\leq n$ for sufficiently large $n$.
+
+Since $E(X_{k,n})=0$, we have
+
+$$
+\begin{aligned}
+|z_{k,n}|
+&=
+|\phi_{k,n}(t)-1|\\
+&=
+\left|E(e^{itX_{k,n}}-1)\right|\\
+&=
+\left|E(e^{itX_{k,n}}-1-itX_{k,n})\right|\\
+&\leq
+E\left|e^{itX_{k,n}}-1-itX_{k,n}\right|.
+\end{aligned}
+$$
+
+Using the inequality
+
+$$
+|e^{iu}-1-iu|\leq\frac{u^2}{2},
+\qquad u\in\mathbb R,
+$$
+
+we obtain
+
+$$
+|\phi_{k,n}(t)-1|
+\leq
+\frac{t^2}{2}E(X_{k,n}^2).
+$$
+
+Therefore,
+
+$$
+\max_{1\leq k\leq n}|z_{k,n}|
+\leq
+\frac{t^2}{2}
+\max_{1\leq k\leq n}E(X_{k,n}^2).
+$$
+
+Thus, it suffices to establish
+
+$$
+\max_{1\leq k\leq n}E(X_{k,n}^2)
+\longrightarrow0.
+$$
+
+For any $a>0$, consider
+
+$$
+\begin{aligned}
+E(X_{k,n}^2)
+&=
+E\left[
+X_{k,n}^2
+\mathbf 1_{\{|X_{k,n}|>a\}}
+\right]\\
+&\quad+
+E\left[
+X_{k,n}^2
+\mathbf 1_{\{|X_{k,n}|\leq a\}}
+\right]\\
+&\leq
+E\left[
+X_{k,n}^2
+\mathbf 1_{\{|X_{k,n}|>a\}}
+\right]+a^2.
+\end{aligned}
+$$
+
+Consequently,
+
+$$
+\begin{aligned}
+\max_{1\leq k\leq n}E(X_{k,n}^2)
+&\leq
+a^2+
+\max_{1\leq k\leq n}
+E\left[
+X_{k,n}^2
+\mathbf 1_{\{|X_{k,n}|>a\}}
+\right]\\
+&\leq
+a^2+
+\sum_{k=1}^n
+E\left[
+X_{k,n}^2
+\mathbf 1_{\{|X_{k,n}|>a\}}
+\right].
+\end{aligned}
+$$
+
+By the Lindeberg condition, for every fixed $a>0$,
+
+$$
+\sum_{k=1}^n
+E\left[
+X_{k,n}^2
+\mathbf 1_{\{|X_{k,n}|>a\}}
+\right]
+\longrightarrow0.
+$$
+
+Therefore,
+
+$$
+0\leq
+\limsup_{n\to\infty}
+\max_{1\leq k\leq n}E(X_{k,n}^2)
+\leq a^2.
+$$
+
+Since $a>0$ is arbitrary, letting $a\downarrow0$ gives
+
+$$
+\boxed{
+\max_{1\leq k\leq n}E(X_{k,n}^2)
+\longrightarrow0.
+}
+$$
+
+Hence,
+
+$$
+\boxed{
+\max_{1\leq k\leq n}|z_{k,n}|
+\longrightarrow0.
+}
+$$
+
+Consequently, for any fixed $0<\delta<1$, there exists $N$ such that for every $n\geq N$,
+
+$$
+\max_{1\leq k\leq n}|z_{k,n}|
+\leq\frac{\delta}{2}.
+$$
+
+Returning to (1), for sufficiently large $n$, we have
+
+$$
+\begin{aligned}
+&\left|
+\exp\left\{
+\sum_{k=1}^n(\phi_{k,n}(t)-1)
+\right\}
+-
+\prod_{k=1}^n\phi_{k,n}(t)
+\right|\\
+&\leq
+\sum_{k=1}^n|e^{z_{k,n}}-(1+z_{k,n})|\\
+&\leq
+\delta\sum_{k=1}^n|z_{k,n}|\\
+&=
+\delta\sum_{k=1}^n|\phi_{k,n}(t)-1|\\
+&\leq
+\frac{\delta t^2}{2}
+\sum_{k=1}^n E(X_{k,n}^2)\\
+&=
+\frac{\delta t^2}{2}\operatorname{Var}(S_n)\\
+&=
+\frac{\delta t^2}{2}.
+\end{aligned}
+$$
+
+Therefore,
+
+$$
+\begin{aligned}
+&\limsup_{n\to\infty}
+\left|
+\exp\left\{
+\sum_{k=1}^n(\phi_{k,n}(t)-1)
+\right\}
+-
+\prod_{k=1}^n\phi_{k,n}(t)
+\right|\\
+&\leq\frac{\delta t^2}{2}.
+\end{aligned}
+$$
+
+Since $\delta>0$ can be arbitrarily small, letting $\delta\downarrow0$ gives
+
+$$
+\boxed{
+\left|
+\exp\left\{
+\sum_{k=1}^n(\phi_{k,n}(t)-1)
+\right\}
+-
+\prod_{k=1}^n\phi_{k,n}(t)
+\right|
+\longrightarrow0.
+}
+$$
+
+This completes the proof of (1).
+
+* Proof of (2)
+
+In (2), we use the same method of investigating the Taylor remainder.
+
+Since
+
+$$
+E(X_{k,n})=0
+$$
+
+and
+
+$$
+\sum_{k=1}^n E(X_{k,n}^2)
+=
+\operatorname{Var}(S_n)=1,
+$$
+
+we have
+
+$$
+\begin{aligned}
+&\sum_{k=1}^n(\phi_{k,n}(t)-1)
++\frac{t^2}{2}\\
+&=
+\sum_{k=1}^n E(e^{itX_{k,n}}-1)
++\frac{t^2}{2}\\
+&=
+\sum_{k=1}^n
+E\left[
+e^{itX_{k,n}}
+-1-itX_{k,n}
+-\frac{(it)^2}{2}X_{k,n}^2
+\right].
+\end{aligned}
+$$
+
+Still, denote the inner part by
+
+$$
+A_{k,n}
+=
+e^{itX_{k,n}}
+-1-itX_{k,n}
+-\frac{(it)^2}{2}X_{k,n}^2.
+$$
+
+For any $\varepsilon>0$, we split the summation into two parts:
+
+$$
+\begin{aligned}
+\sum_{k=1}^n E(A_{k,n})
+&=
+\sum_{k=1}^n
+E\left[
+A_{k,n}
+\mathbf 1_{\{|X_{k,n}|>\varepsilon\}}
+\right]\\
+&\quad+
+\sum_{k=1}^n
+E\left[
+A_{k,n}
+\mathbf 1_{\{|X_{k,n}|\leq\varepsilon\}}
+\right]\\
+&=:I_n+II_n.
+\end{aligned}
+$$
+
+First, consider $I_n$.
+
+Using the inequality
+
+$$
+|e^{iu}-1-iu|\leq\frac{u^2}{2},
+\qquad u\in\mathbb R,
+$$
+
+and the triangle inequality, we obtain
+
+$$
+\begin{aligned}
+|A_{k,n}|
+&=
+\left|
+e^{itX_{k,n}}
+-1-itX_{k,n}
+-\frac{(it)^2}{2}X_{k,n}^2
+\right|\\
+&\leq
+|e^{itX_{k,n}}-1-itX_{k,n}|
++
+\left|
+\frac{(it)^2}{2}X_{k,n}^2
+\right|\\
+&\leq
+\frac{t^2}{2}X_{k,n}^2
++
+\frac{t^2}{2}X_{k,n}^2\\
+&=
+t^2X_{k,n}^2.
+\end{aligned}
+$$
+
+Therefore,
+
+$$
+\begin{aligned}
+|I_n|
+&=
+\left|
+\sum_{k=1}^n
+E\left[
+A_{k,n}
+\mathbf 1_{\{|X_{k,n}|>\varepsilon\}}
+\right]
+\right|\\
+&\leq
+\sum_{k=1}^n
+E\left[
+|A_{k,n}|
+\mathbf 1_{\{|X_{k,n}|>\varepsilon\}}
+\right]\\
+&\leq
+t^2\sum_{k=1}^n
+E\left[
+X_{k,n}^2
+\mathbf 1_{\{|X_{k,n}|>\varepsilon\}}
+\right]\\
+&\longrightarrow0
+\end{aligned}
+$$
+
+by the Lindeberg condition.
+
+Now consider $II_n$.
+
+Recall the Taylor remainder inequality
+
+$$
+\left|
+e^{iu}-1-iu-\frac{(iu)^2}{2}
+\right|
+\leq
+\frac{|u|^3}{6},
+\qquad u\in\mathbb R.
+$$
+
+Consequently,
+
+$$
+\begin{aligned}
+|II_n|
+&=
+\left|
+\sum_{k=1}^n
+E\left[
+A_{k,n}
+\mathbf 1_{\{|X_{k,n}|\leq\varepsilon\}}
+\right]
+\right|\\
+&\leq
+\frac{|t|^3}{6}
+\sum_{k=1}^n
+E\left[
+|X_{k,n}|^3
+\mathbf 1_{\{|X_{k,n}|\leq\varepsilon\}}
+\right]\\
+&\leq
+\frac{\varepsilon|t|^3}{6}
+\sum_{k=1}^n
+E\left[
+X_{k,n}^2
+\mathbf 1_{\{|X_{k,n}|\leq\varepsilon\}}
+\right]\\
+&\leq
+\frac{\varepsilon|t|^3}{6}
+\sum_{k=1}^nE(X_{k,n}^2)\\
+&=
+\frac{\varepsilon|t|^3}{6}
+\operatorname{Var}(S_n)\\
+&=
+\frac{\varepsilon|t|^3}{6}.
+\end{aligned}
+$$
+
+Combining the two parts, we have
+
+$$
+\begin{aligned}
+\left|
+\sum_{k=1}^n(\phi_{k,n}(t)-1)
++\frac{t^2}{2}
+\right|
+&=
+|I_n+II_n|\\
+&\leq
+|I_n|+|II_n|.
+\end{aligned}
+$$
+
+For every fixed $\varepsilon>0$, since $|I_n|\to0$, we obtain
+
+$$
+\limsup_{n\to\infty}
+\left|
+\sum_{k=1}^n(\phi_{k,n}(t)-1)
++\frac{t^2}{2}
+\right|
+\leq
+\frac{\varepsilon|t|^3}{6}.
+$$
+
+Since $\varepsilon>0$ can be arbitrarily small, letting $\varepsilon\downarrow0$ gives
+
+$$
+\boxed{
+\sum_{k=1}^n(\phi_{k,n}(t)-1)
+\longrightarrow-\frac{t^2}{2}.
+}
+$$
+
+This completes the proof of (2).
+
+* Conclusion
+
+By (2) and the continuity of the exponential function,
+
+$$
+\exp\left\{
+\sum_{k=1}^n(\phi_{k,n}(t)-1)
+\right\}
+\longrightarrow
+e^{-t^2/2}.
+$$
+
+Combining (1) and (2), we obtain
+
+$$
+\begin{aligned}
+&\left|\phi_{S_n}(t)-e^{-t^2/2}\right|\\
+&=
+\left|
+\prod_{k=1}^n\phi_{k,n}(t)
+-e^{-t^2/2}
+\right|\\
+&\leq
+\left|
+\prod_{k=1}^n\phi_{k,n}(t)
+-
+\exp\left\{
+\sum_{k=1}^n(\phi_{k,n}(t)-1)
+\right\}
+\right|\\
+&\quad+
+\left|
+\exp\left\{
+\sum_{k=1}^n(\phi_{k,n}(t)-1)
+\right\}
+-e^{-t^2/2}
+\right|\\
+&\longrightarrow0.
+\end{aligned}
+$$
+
+Therefore,
+
+$$
+\phi_{S_n}(t)
+\longrightarrow e^{-t^2/2},
+\qquad \forall t\in\mathbb R.
+$$
+
+Since $e^{-t^2/2}$ is the characteristic function of a standard normal random variable, by the continuity theorem,
+
+$$
+\boxed{
+S_n=\sum_{k=1}^n X_{k,n}
+\Rightarrow N(0,1).
+}
+$$
+
+This completes the proof.
+
+
+$\textbf{Note:}$
+
+In this exercise, we already have the assumption that
+
+$$
+\operatorname{Var}(S_n)=1.
+$$
+
+Why do we still need the Lindeberg-Feller type condition here?
+
+The variance normalization controls the total variance, but it tells us neither how the variance is distributed among the individual random variables nor how the variance of each random variable arises from its possible realizations.
+
+**1. Why do we need the Feller condition?**
+
+The first reason is that we need to chop the total variance into sufficiently small pieces.
+
+To see this, consider an example in which
+
+$$
+\operatorname{Var}(X_{1,n})=1,
+$$
+
+and all the other random variables satisfy
+
+$$
+\operatorname{Var}(X_{k,n})=0,
+\qquad k=2,\ldots,n.
+$$
+
+Since all the random variables have mean zero, we have
+
+$$
+S_n=X_{1,n}
+\qquad a.s.
+$$
+
+Now suppose that, for every $n$, $X_{1,n}$ follows the Rademacher distribution:
+
+$$
+P(X_{1,n}=1)
+=
+P(X_{1,n}=-1)
+=
+\frac12.
+$$
+
+Then
+
+$$
+\operatorname{Var}(S_n)=1,
+$$
+
+but $S_n$ has the same Rademacher distribution for every $n$, and therefore
+
+$$
+S_n\not\Rightarrow N(0,1).
+$$
+
+In this example, the entire variance is concentrated in a single random variable.
+
+This motivates the Feller condition:
+
+$$
+\boxed{
+\max_{1\leq k\leq n}
+\operatorname{Var}(X_{k,n})
+\longrightarrow0.
+}
+$$
+
+Under the variance normalization, the Feller condition ensures that no individual random variable contributes a non-negligible proportion of the total variance.
+
+In other words, we want to chop the total variance into sufficiently small pieces.
+
+Strictly speaking, the Feller condition is not necessary for every possible normal limit. For example, if $X_{1,n}\sim N(0,1)$ and all the other random variables are zero almost surely, then $S_n\sim N(0,1)$ for every $n$, although the Feller condition fails.
+
+However, the Feller condition describes the mechanism of asymptotic normality arising from the aggregation of individually negligible variance contributions, rather than from a single dominant random variable.
+
+**2. Why is chopping the variance into small pieces not enough?**
+
+Suppose now that
+
+$$
+\operatorname{Var}(X_{k,n})=\frac1n,
+\qquad k=1,\ldots,n.
+$$
+
+By independence,
+
+$$
+\operatorname{Var}(S_n)
+=
+\sum_{k=1}^n\operatorname{Var}(X_{k,n})
+=1.
+$$
+
+Furthermore,
+
+$$
+\max_{1\leq k\leq n}
+\operatorname{Var}(X_{k,n})
+=
+\frac1n
+\longrightarrow0.
+$$
+
+Therefore, both the variance normalization and the Feller condition are satisfied.
+
+But what if the variance of each random variable comes entirely from realizations whose magnitudes exceed some fixed $\varepsilon>0$?
+
+Suppose, for example, that
+
+$$
+E\left[
+X_{k,n}^2
+\mathbf1_{\{|X_{k,n}|>\varepsilon\}}
+\right]
+=
+\frac1n
+$$
+
+for some fixed $\varepsilon>0$.
+
+Then
+
+$$
+\begin{aligned}
+\sum_{k=1}^n
+E\left[
+X_{k,n}^2
+\mathbf1_{\{|X_{k,n}|>\varepsilon\}}
+\right]
+&=
+\sum_{k=1}^n\frac1n\\
+&=1\\
+&\not\longrightarrow0.
+\end{aligned}
+$$
+
+Thus, the Lindeberg condition still fails, even though the total variance has been chopped into sufficiently small pieces.
+
+To construct a concrete example, suppose that the independent random variables within each row have the following distribution:
+
+$$
+X_{k,n}=
+\begin{cases}
+1, & \text{with probability } \dfrac1{2n},\\[6pt]
+-1, & \text{with probability } \dfrac1{2n},\\[6pt]
+0, & \text{with probability } 1-\dfrac1n.
+\end{cases}
+$$
+
+Then
+
+$$
+E(X_{k,n})
+=
+\frac1{2n}-\frac1{2n}
+=0,
+$$
+
+and
+
+$$
+\begin{aligned}
+\operatorname{Var}(X_{k,n})
+&=E(X_{k,n}^2)\\
+&=\frac1{2n}+\frac1{2n}\\
+&=\frac1n.
+\end{aligned}
+$$
+
+Consequently,
+
+$$
+\operatorname{Var}(S_n)=1,
+$$
+
+and
+
+$$
+\max_{1\leq k\leq n}
+\operatorname{Var}(X_{k,n})
+=\frac1n\to0.
+$$
+
+However, for any fixed $0<\varepsilon<1$,
+
+$$
+\begin{aligned}
+E\left[
+X_{k,n}^2
+\mathbf1_{\{|X_{k,n}|>\varepsilon\}}
+\right]
+&=
+\frac1{2n}+\frac1{2n}\\
+&=\frac1n.
+\end{aligned}
+$$
+
+Therefore,
+
+$$
+\boxed{
+\sum_{k=1}^n
+E\left[
+X_{k,n}^2
+\mathbf1_{\{|X_{k,n}|>\varepsilon\}}
+\right]
+=1\not\longrightarrow0.
+}
+$$
+
+In this example, although the variance of each individual random variable tends to zero, the magnitude of its nonzero realizations does not become smaller.
+
+Instead, these realizations become increasingly rare.
+
+Nevertheless, their collective contribution to the total variance does not diminish.
+
+Moreover, $S_n$ is integer-valued for every $n$. Since $\mathbb Z$ is a closed subset of $\mathbb R$, any weak limit of $S_n$ must also be concentrated on $\mathbb Z$, by the Portmanteau theorem.
+
+Consequently,
+
+$$
+S_n\not\Rightarrow N(0,1).
+$$
+
+This demonstrates that the Feller condition alone is insufficient to establish asymptotic normality.
+
+**3. What is the Lindeberg condition actually telling us?**
+
+We can now see that the Lindeberg condition is suggesting something stronger than simply chopping the total variance into sufficiently small pieces.
+
+Recall the Lindeberg condition:
+
+$$
+\boxed{
+\sum_{k=1}^n
+E\left[
+X_{k,n}^2
+\mathbf1_{\{|X_{k,n}|>\varepsilon\}}
+\right]
+\longrightarrow0,
+\qquad \forall\varepsilon>0.
+}
+$$
+
+It requires that the collective contribution to the total variance from realizations exceeding any fixed positive magnitude must diminish as $n\to\infty$.
+
+Here we should distinguish truncated second moments from truncated variances. In general,
+
+$$
+\begin{aligned}
+&\operatorname{Var}
+\left(
+X_{k,n}\mathbf1_{\{|X_{k,n}|>\varepsilon\}}
+\right)\\
+&=
+E\left[
+X_{k,n}^2
+\mathbf1_{\{|X_{k,n}|>\varepsilon\}}
+\right]\\
+&\quad-
+\left(
+E\left[
+X_{k,n}
+\mathbf1_{\{|X_{k,n}|>\varepsilon\}}
+\right]
+\right)^2.
+\end{aligned}
+$$
+
+Although $E(X_{k,n})=0$, the truncated random variable need not have mean zero.
+
+Therefore, the Lindeberg condition is formulated in terms of truncated second moments rather than truncated variances.
+
+Since the original random variables are centered, their second moments equal their variances. We may therefore interpret the Lindeberg condition as requiring the contribution to the total variance from large realizations to become asymptotically negligible.
+
+**4. The relationship between the three conditions**
+
+The three conditions can now be understood from different perspectives.
+
+The variance normalization
+
+$$
+\sum_{k=1}^n\operatorname{Var}(X_{k,n})=1
+$$
+
+controls the total amount of variance.
+
+The Feller condition
+
+$$
+\max_{1\leq k\leq n}
+\operatorname{Var}(X_{k,n})\to0
+$$
+
+ensures that no individual random variable carries a substantial proportion of the total variance.
+
+The Lindeberg condition
+
+$$
+\sum_{k=1}^n
+E\left[
+X_{k,n}^2
+\mathbf1_{\{|X_{k,n}|>\varepsilon\}}
+\right]
+\to0,
+\qquad \forall\varepsilon>0,
+$$
+
+ensures that large realizations do not collectively carry a substantial proportion of the total variance.
+
+In fact, as established in the proof of this exercise, the Lindeberg condition implies the Feller condition under our assumptions.
+
+However, the converse is not true, as demonstrated by the example above.
+
+The essential distinction is that the Feller condition concerns the variance contributions of individual random variables, whereas the Lindeberg condition further investigates where those variance contributions come from.
+
+A random variable having a small variance does not necessarily mean that its possible realizations are small. Its variance may be small simply because large realizations occur with very small probabilities.
+
+Therefore, chopping the total variance into small pieces is not enough. We must also ensure that these small pieces of variance do not arise collectively from rare but large realizations.
+
+This is the additional information provided by the Lindeberg condition.
