@@ -23,7 +23,7 @@
 <meta name="author" content="Zhanwen Peng" />
 
 
-<meta name="date" content="2026-12-15" />
+<meta name="date" content="2026-12-17" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -750,6 +750,12 @@
 <li class="chapter" data-level="" data-path="chap-9-characteristic-functions-and-the-central-limit-theorem.html"><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#iii-2"><i class="fa fa-check"></i>(iii)</a></li>
 </ul></li>
 <li class="chapter" data-level="" data-path="chap-9-characteristic-functions-and-the-central-limit-theorem.html"><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#ex-1-4"><i class="fa fa-check"></i>Ex 1</a></li>
+<li class="chapter" data-level="" data-path="chap-9-characteristic-functions-and-the-central-limit-theorem.html"><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#ex-3-4"><i class="fa fa-check"></i>Ex 3</a></li>
+<li class="chapter" data-level="" data-path="chap-9-characteristic-functions-and-the-central-limit-theorem.html"><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#ex-4-4"><i class="fa fa-check"></i>Ex 4</a>
+<ul>
+<li class="chapter" data-level="" data-path="chap-9-characteristic-functions-and-the-central-limit-theorem.html"><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#a-48"><i class="fa fa-check"></i>(a)</a></li>
+<li class="chapter" data-level="" data-path="chap-9-characteristic-functions-and-the-central-limit-theorem.html"><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#b-48"><i class="fa fa-check"></i>(b)</a></li>
+</ul></li>
 </ul></li>
 </ul></li>
 </ul>
@@ -6858,7 +6864,313 @@ X_{k,n}^2
 <p>A random variable having a small variance does not necessarily mean that its possible realizations are small. Its variance may be small simply because large realizations occur with very small probabilities.</p>
 <p>Therefore, chopping the total variance into small pieces is not enough. We must also ensure that these small pieces of variance do not arise collectively from rare but large realizations.</p>
 <p>This is the additional information provided by the Lindeberg condition.</p>
+</div>
+<div id="ex-3-4" class="section level3 hasAnchor">
+<h3>Ex 3<a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#ex-3-4" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div class="problem">
+<p>Let <span class="math inline">\(\{X_k, k\geq 1\}\)</span> be independent with the range of <span class="math inline">\(X_k\)</span> equal to <span class="math inline">\(\{\pm 1,\pm k\}\)</span> and</p>
+<p><span class="math display">\[
+P[X_k=\pm 1]=\frac{1}{2}\left(1-\frac{1}{k^2}\right),
+\qquad
+P[X_k=\pm k]=\frac{1}{2k^2}.
+\]</span></p>
+<p>By simple truncation, prove that <span class="math inline">\(S_n/\sqrt{n}\)</span> behaves asymptotically in the same way as if <span class="math inline">\(X_k=\pm 1\)</span> with probability <span class="math inline">\(1/2\)</span>. Thus the distribution of <span class="math inline">\(S_n/\sqrt{n}\)</span> tends to <span class="math inline">\(N(0,1)\)</span> but</p>
+<p><span class="math display">\[
+\operatorname{Var}(S_n/\sqrt{n})\to 2.
+\]</span></p>
+</div>
+<p><span class="math inline">\(\textbf{Answer:}\)</span></p>
+<p>Since the two pairs of possible values coincide when <span class="math inline">\(k=1\)</span>, we first consider <span class="math inline">\(k\geq 2\)</span>.</p>
+<p>Let</p>
+<p><span class="math display">\[
+Y_k=X_k\mathbf{1}_{[|X_k|\leq 1]},
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+R_k=X_k-Y_k=X_k\mathbf{1}_{[|X_k|&gt;1]}.
+\]</span></p>
+<p>We then have</p>
+<p><span class="math display">\[
+E(Y_k)=0,
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+E(Y_k^2)=1-\frac{1}{k^2}
+=\operatorname{Var}(Y_k).
+\]</span></p>
+<p>Denote</p>
+<p><span class="math display">\[
+s_n^2
+=\sum_{k=2}^n\operatorname{Var}(Y_k)
+=n-1-\sum_{k=2}^n\frac{1}{k^2}.
+\]</span></p>
+<p>Since <span class="math inline">\(\{X_k\}\)</span> are independent, so are <span class="math inline">\(\{Y_k\}\)</span>.</p>
+<p>Consider the Lindeberg condition. For any <span class="math inline">\(\epsilon&gt;0\)</span>,</p>
+<p><span class="math display">\[
+\frac{1}{s_n^2}
+\sum_{k=2}^n
+E\left(Y_k^2\mathbf{1}_{[|Y_k|&gt;\epsilon s_n]}\right).
+\]</span></p>
+<p>Since</p>
+<p><span class="math display">\[
+\epsilon s_n
+=\epsilon\sqrt{n-1-\sum_{k=2}^n\frac{1}{k^2}}
+\to\infty,
+\]</span></p>
+<p><span class="math inline">\(\epsilon s_n\)</span> will eventually be greater than <span class="math inline">\(1\)</span>.</p>
+<p>On the other hand, <span class="math inline">\(|Y_k|\leq 1\)</span> for all <span class="math inline">\(k\)</span>. Therefore,</p>
+<p><span class="math display">\[
+\frac{1}{s_n^2}
+\sum_{k=2}^n
+E\left(Y_k^2\mathbf{1}_{[|Y_k|&gt;\epsilon s_n]}\right)
+=0
+\]</span></p>
+<p>for sufficiently large <span class="math inline">\(n\)</span>, and hence the Lindeberg condition holds.</p>
+<p>By the Lindeberg CLT,</p>
+<p><span class="math display">\[
+\frac{\sum_{k=2}^nY_k}{s_n}
+\Rightarrow N(0,1).
+\]</span></p>
+<p>Further,</p>
+<p><span class="math display">\[
+\frac{s_n^2}{n}
+=\frac{n-1-\sum_{k=2}^n k^{-2}}{n}
+\to 1.
+\]</span></p>
+<p>By Slutsky’s theorem,</p>
+<p><span class="math display">\[
+\frac{\sum_{k=2}^nY_k}{\sqrt{n}}
+=
+\frac{\sum_{k=2}^nY_k}{s_n}
+\cdot\frac{s_n}{\sqrt{n}}
+\Rightarrow N(0,1).
+\]</span></p>
+<p>Then we turn to the remainder term</p>
+<p><span class="math display">\[
+\frac{1}{\sqrt{n}}\sum_{k=2}^nR_k.
+\]</span></p>
+<p>Recall that</p>
+<p><span class="math display">\[
+P(R_k\neq 0)
+=P(|X_k|&gt;1)
+=\frac{1}{k^2}.
+\]</span></p>
+<p>Since</p>
+<p><span class="math display">\[
+\sum_{k=2}^{\infty}P(R_k\neq 0)
+=\sum_{k=2}^{\infty}\frac{1}{k^2}
+&lt;\infty,
+\]</span></p>
+<p>by the first Borel–Cantelli lemma, we have</p>
+<p><span class="math display">\[
+\begin{aligned}
+P([R_k\neq 0]\text{ i.o.})
+&amp;=P\left(\limsup_{k\to\infty}[R_k\neq 0]\right)\\
+&amp;=P\left(
+\bigcap_{m=2}^{\infty}
+\bigcup_{k=m}^{\infty}[R_k\neq 0]
+\right)\\
+&amp;=0.
+\end{aligned}
+\]</span></p>
+<p>Taking the complement, we get</p>
+<p><span class="math display">\[
+P\left(
+\bigcup_{m=2}^{\infty}
+\bigcap_{k=m}^{\infty}[R_k=0]
+\right)=1.
+\]</span></p>
+<p>That means, for almost every <span class="math inline">\(\omega\in\Omega\)</span>, there exists a finite integer <span class="math inline">\(N(\omega)\geq 2\)</span> such that</p>
+<p><span class="math display">\[
+R_k(\omega)=0,\qquad k\geq N(\omega).
+\]</span></p>
+<p>Therefore, for <span class="math inline">\(n\geq N(\omega)\)</span>,</p>
+<p><span class="math display">\[
+\begin{aligned}
+\left|
+\frac{1}{\sqrt{n}}\sum_{k=2}^nR_k(\omega)
+\right|
+&amp;\leq
+\frac{1}{\sqrt{n}}\sum_{k=2}^n|R_k(\omega)|\\
+&amp;=
+\frac{1}{\sqrt{n}}
+\sum_{k=2}^{N(\omega)-1}|R_k(\omega)|\\
+&amp;\to 0.
+\end{aligned}
+\]</span></p>
+<p>Thus,</p>
+<p><span class="math display">\[
+\frac{1}{\sqrt{n}}\sum_{k=2}^nR_k
+\xrightarrow{\text{a.s.}}0,
+\]</span></p>
+<p>which implies</p>
+<p><span class="math display">\[
+\frac{1}{\sqrt{n}}\sum_{k=2}^nR_k
+\xrightarrow{P}0.
+\]</span></p>
+<p>Also,</p>
+<p><span class="math display">\[
+\frac{X_1}{\sqrt{n}}
+\xrightarrow{\text{a.s.}}0.
+\]</span></p>
+<p>Therefore, by Slutsky’s theorem,</p>
+<p><span class="math display">\[
+\begin{aligned}
+\frac{S_n}{\sqrt{n}}
+&amp;=\frac{X_1}{\sqrt{n}}
++\frac{\sum_{k=2}^nY_k}{\sqrt{n}}
++\frac{\sum_{k=2}^nR_k}{\sqrt{n}}\\
+&amp;\Rightarrow N(0,1).
+\end{aligned}
+\]</span></p>
+<p>This is the same limiting distribution as that obtained when the <span class="math inline">\(X_k\)</span> are iid with <span class="math inline">\(P(X_k=\pm 1)=1/2\)</span>, by the classical CLT.</p>
+<p>Finally, for <span class="math inline">\(k\geq 2\)</span>, we have</p>
+<p><span class="math display">\[
+E(X_k)=0,
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+\begin{aligned}
+E(X_k^2)
+&amp;=1-\frac{1}{k^2}
++k^2\cdot\frac{1}{k^2}\\
+&amp;=2-\frac{1}{k^2}\\
+&amp;=\operatorname{Var}(X_k).
+\end{aligned}
+\]</span></p>
+<p>By independence,</p>
+<p><span class="math display">\[
+\begin{aligned}
+\operatorname{Var}\left(\frac{S_n}{\sqrt{n}}\right)
+&amp;=\frac{1}{n}\sum_{k=1}^n\operatorname{Var}(X_k)\\
+&amp;=\frac{\operatorname{Var}(X_1)}{n}
++\frac{1}{n}\sum_{k=2}^n
+\left(2-\frac{1}{k^2}\right)\\
+&amp;=\frac{\operatorname{Var}(X_1)}{n}
++\frac{2(n-1)}{n}
+-\frac{1}{n}\sum_{k=2}^n\frac{1}{k^2}\\
+&amp;\to 2.
+\end{aligned}
+\]</span></p>
+<p>Hence,</p>
+<p><span class="math display">\[
+\frac{S_n}{\sqrt{n}}\Rightarrow N(0,1),
+\qquad
+\operatorname{Var}\left(\frac{S_n}{\sqrt{n}}\right)\to 2.
+\]</span></p>
+<p><span class="math inline">\(\square\)</span></p>
+</div>
+<div id="ex-4-4" class="section level3 hasAnchor">
+<h3>Ex 4<a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#ex-4-4" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div class="problem">
+<p>Let <span class="math inline">\(\{U_k\}\)</span> be an independent sequence of random variables with <span class="math inline">\(U_k\)</span> uniformly distributed on <span class="math inline">\([-a_k,a_k]\)</span>.</p>
+<ol style="list-style-type: lower-alpha">
+<li><p>Show that if there exists <span class="math inline">\(M&gt;0\)</span> such that <span class="math inline">\(|a_k|\leq M\)</span> but <span class="math inline">\(\sum_k a_k^2=\infty\)</span>, then the Lindeberg condition and thus the CLT holds.</p></li>
+<li><p>If <span class="math inline">\(\sum_k a_k^2&lt;\infty\)</span>, then the Lindeberg condition does not hold.</p></li>
+</ol>
+</div>
+<p><span class="math inline">\(\textbf{Answer:}\)</span></p>
+<div id="a-48" class="section level4 hasAnchor">
+<h4>(a)<a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#a-48" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<p>We have</p>
+<p><span class="math display">\[
+E(U_k)
+=\int_{-a_k}^{a_k}\frac{x}{2a_k}dx
+=0,
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+\begin{aligned}
+E(U_k^2)
+&amp;=\frac{1}{2a_k}\int_{-a_k}^{a_k}x^2dx\\
+&amp;=\frac{1}{2a_k}\cdot\frac{2a_k^3}{3}\\
+&amp;=\frac{a_k^2}{3}.
+\end{aligned}
+\]</span></p>
+<p>Thus,</p>
+<p><span class="math display">\[
+\operatorname{Var}(U_k)=\frac{a_k^2}{3}.
+\]</span></p>
+<p>By independence,</p>
+<p><span class="math display">\[
+\operatorname{Var}(S_n)
+=\sum_{k=1}^n\frac{a_k^2}{3}
+=:s_n^2,
+\]</span></p>
+<p>and hence</p>
+<p><span class="math display">\[
+s_n=\sqrt{\frac{1}{3}\sum_{k=1}^na_k^2}.
+\]</span></p>
+<p>Consider the Lindeberg condition. For any <span class="math inline">\(\epsilon&gt;0\)</span>, consider</p>
+<p><span class="math display">\[
+\frac{1}{s_n^2}
+\sum_{k=1}^n
+E\left(U_k^2\mathbf{1}_{[|U_k|&gt;\epsilon s_n]}\right).
+\]</span></p>
+<p>Since there exists <span class="math inline">\(M&gt;0\)</span> such that <span class="math inline">\(|a_k|\leq M\)</span>, we have</p>
+<p><span class="math display">\[
+|U_k|\leq M\quad\text{a.s.}
+\]</span></p>
+<p>On the other hand, since <span class="math inline">\(\sum_k a_k^2=\infty\)</span>,</p>
+<p><span class="math display">\[
+\epsilon s_n
+=\epsilon\sqrt{\frac{1}{3}\sum_{k=1}^na_k^2}
+\to\infty.
+\]</span></p>
+<p>Thus, for any <span class="math inline">\(\epsilon&gt;0\)</span>, we eventually have <span class="math inline">\(\epsilon s_n&gt;M\)</span>, which implies that</p>
+<p><span class="math display">\[
+\mathbf{1}_{[|U_k|&gt;\epsilon s_n]}=0
+\quad\text{a.s.}
+\]</span></p>
+<p>for all <span class="math inline">\(1\leq k\leq n\)</span>.</p>
+<p>That is, the numerator is eventually zero. Therefore,</p>
+<p><span class="math display">\[
+\frac{1}{s_n^2}
+\sum_{k=1}^n
+E\left(U_k^2\mathbf{1}_{[|U_k|&gt;\epsilon s_n]}\right)
+\to 0.
+\]</span></p>
+<p>Hence the Lindeberg condition holds, and by the Lindeberg-Feller CLT,</p>
+<p><span class="math display">\[
+\frac{\sum_{k=1}^nU_k}{s_n}
+\Rightarrow N(0,1).
+\]</span></p>
+</div>
+<div id="b-48" class="section level4 hasAnchor">
+<h4>(b)<a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#b-48" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<p>Recall that the Lindeberg condition implies the Feller condition, i.e.,</p>
+<p><span class="math display">\[
+\frac{\max_{1\leq k\leq n}\operatorname{Var}(U_k)}
+{s_n^2}
+\to 0.
+\]</span></p>
+<p>In our case,</p>
+<p><span class="math display">\[
+\frac{\max_{1\leq k\leq n}\operatorname{Var}(U_k)}
+{s_n^2}
+=
+\frac{\max_{1\leq k\leq n}a_k^2}
+{\sum_{k=1}^na_k^2}.
+\]</span></p>
+<p>Observe that <span class="math inline">\(\max_{1\leq k\leq n}a_k^2\)</span> cannot converge to zero unless all the <span class="math inline">\(a_k\)</span> are zero.</p>
+<p>To be precise, choose a fixed <span class="math inline">\(j\)</span> such that <span class="math inline">\(a_j^2&gt;0\)</span>. Since <span class="math inline">\(\sum_k a_k^2&lt;\infty\)</span>, for all <span class="math inline">\(n\geq j\)</span>, we have</p>
+<p><span class="math display">\[
+\frac{\max_{1\leq k\leq n}a_k^2}
+{\sum_{k=1}^na_k^2}
+\geq
+\frac{a_j^2}{\sum_{k=1}^{\infty}a_k^2}
+&gt;0.
+\]</span></p>
+<p>Consequently,</p>
+<p><span class="math display">\[
+\frac{\max_{1\leq k\leq n}\operatorname{Var}(U_k)}
+{s_n^2}
+\not\to 0.
+\]</span></p>
+<p>Thus the Feller condition fails, and by contraposition, the Lindeberg condition does not hold.</p>
+<p><span class="math inline">\(\square\)</span></p>
 
+</div>
 </div>
 </div>
 </div>
