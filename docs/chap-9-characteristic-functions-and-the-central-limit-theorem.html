@@ -23,7 +23,7 @@
 <meta name="author" content="Zhanwen Peng" />
 
 
-<meta name="date" content="2026-12-21" />
+<meta name="date" content="2026-12-22" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -765,6 +765,7 @@
 <li class="chapter" data-level="" data-path="chap-9-characteristic-functions-and-the-central-limit-theorem.html"><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#ex-34-3"><i class="fa fa-check"></i>Ex 34</a></li>
 <li class="chapter" data-level="" data-path="chap-9-characteristic-functions-and-the-central-limit-theorem.html"><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#ex-35-3"><i class="fa fa-check"></i>Ex 35</a></li>
 <li class="chapter" data-level="" data-path="chap-9-characteristic-functions-and-the-central-limit-theorem.html"><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#ex-46-1"><i class="fa fa-check"></i>Ex 46</a></li>
+<li class="chapter" data-level="" data-path="chap-9-characteristic-functions-and-the-central-limit-theorem.html"><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#ex-19-5"><i class="fa fa-check"></i>Ex 19</a></li>
 </ul></li>
 </ul></li>
 </ul>
@@ -7817,6 +7818,237 @@ E\left((X_k-\alpha_k)^2
 }
 \]</span></p>
 <p><span class="math inline">\(\square\)</span></p>
+</div>
+<div id="ex-19-5" class="section level3 hasAnchor">
+<h3>Ex 19<a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#ex-19-5" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div class="problem">
+<p>Suppose <span class="math inline">\(\{e_n,n\geq 1\}\)</span> are independent exponentially distributed random variables with <span class="math inline">\(E(e_n)=\mu_n\)</span>. If</p>
+<p><span class="math display">\[
+\lim_{n\to\infty}
+\bigvee_{i=1}^n
+\frac{\mu_i}{\sum_{j=1}^n\mu_j}=0,
+\]</span></p>
+<p>then</p>
+<p><span class="math display">\[
+\sum_{i=1}^n(e_i-\mu_i)
+\bigg/
+\sqrt{\sum_{j=1}^n\mu_j^2}
+\Rightarrow N(0,1).
+\]</span></p>
+</div>
+<p><span class="math inline">\(\textbf{Answer:}\)</span></p>
+<p>Firstly, we should note that the assumption given in this exercise is insufficient.</p>
+<p>By letting <span class="math inline">\(E(e_n)=\mu_n=1/n\)</span>, we have <span class="math inline">\(\operatorname{Var}(e_n)=1/n^2\)</span>. Therefore,</p>
+<p><span class="math display">\[
+\lim_{n\to\infty}
+\frac{\max_{1\leq i\leq n}\mu_i}
+{\sum_{i=1}^n\mu_i}
+=
+\lim_{n\to\infty}
+\frac{1}{\sum_{i=1}^n\frac1i}
+=0,
+\]</span></p>
+<p>since <span class="math inline">\(\sum_{n=1}^{\infty}1/n=\infty\)</span>.</p>
+<p>However,</p>
+<p><span class="math display">\[
+\sum_{n=1}^{\infty}\operatorname{Var}(e_n)
+=
+\sum_{n=1}^{\infty}\frac1{n^2}
+=\frac{\pi^2}{6},
+\]</span></p>
+<p>that is,</p>
+<p><span class="math display">\[
+s_n:=
+\sqrt{\sum_{k=1}^n\mu_k^2}
+\longrightarrow\frac{\pi}{\sqrt6}.
+\]</span></p>
+<p>Since <span class="math inline">\(\{e_n-\mu_n\}\)</span> are independent random variables with mean
+zero and</p>
+<p><span class="math display">\[
+\sum_{n=1}^{\infty}
+\operatorname{Var}(e_n-\mu_n)&lt;\infty,
+\]</span></p>
+<p>by Kolmogorov’s convergence criterion,</p>
+<p><span class="math display">\[
+\sum_{n=1}^{\infty}(e_n-\mu_n)
+\]</span></p>
+<p>converges almost surely. Furthermore, the partial sums form a
+Cauchy sequence in <span class="math inline">\(L^2\)</span>. Since <span class="math inline">\(L^2\)</span> is complete, the series
+also converges in <span class="math inline">\(L^2\)</span>.</p>
+<p>Denote this limit by <span class="math inline">\(e_\infty\)</span>. Hence, by Slutsky’s theorem,</p>
+<p><span class="math display">\[
+\frac{\sum_{k=1}^n(e_k-\mu_k)}{s_n}
+\Rightarrow
+\frac{\sqrt6}{\pi}e_\infty.
+\]</span></p>
+<p>Then we claim that <span class="math inline">\(e_\infty\)</span> is not normally distributed.</p>
+<p>Note that</p>
+<p><span class="math display">\[
+e_\infty
+=(e_1-1)+\sum_{k=2}^{\infty}(e_k-\mu_k).
+\]</span></p>
+<p>The two terms on the right-hand side are independent. Therefore,
+by the theorem of Cramér and Lévy mentioned in the hint to
+Exercise 43, if <span class="math inline">\(e_\infty\)</span> were normally distributed, then both</p>
+<p><span class="math display">\[
+e_1-1
+\quad\text{and}\quad
+\sum_{k=2}^{\infty}(e_k-\mu_k)
+\]</span></p>
+<p>would also be normally distributed.</p>
+<p>However, <span class="math inline">\(e_1\sim\operatorname{Exp}(1)\)</span>, so <span class="math inline">\(e_1-1\)</span> is not
+normally distributed.</p>
+<p>Hence <span class="math inline">\(e_\infty\)</span> is not normally distributed, and we have
+constructed a counterexample.</p>
+<p><span class="math inline">\(\textbf{Then how should we correct the assumption?}\)</span></p>
+<p>Returning to the general case, let</p>
+<p><span class="math display">\[
+X_k=e_k-\mu_k,\qquad
+Y_n=\sum_{k=1}^nX_k,\qquad
+s_n^2=\sum_{k=1}^n\mu_k^2.
+\]</span></p>
+<p>Then the chf of <span class="math inline">\(X_k\)</span> is</p>
+<p><span class="math display">\[
+\phi_{X_k}(t)
+=
+\frac{e^{-it\mu_k}}{1-it\mu_k}.
+\]</span></p>
+<p>Therefore,</p>
+<p><span class="math display">\[
+\phi_{X_k/s_n}(t)
+=
+\frac{e^{-it\mu_k/s_n}}
+{1-it\frac{\mu_k}{s_n}}.
+\]</span></p>
+<p>By independence,</p>
+<p><span class="math display">\[
+\phi_{Y_n/s_n}(t)
+=
+\prod_{k=1}^n
+\frac{e^{-it\mu_k/s_n}}
+{1-it\frac{\mu_k}{s_n}}.
+\]</span></p>
+<p>Consider the logarithm of each factor and write</p>
+<p><span class="math display">\[
+\phi_{Y_n/s_n}(t)=\exp\{L_n(t)\},
+\]</span></p>
+<p>where</p>
+<p><span class="math display">\[
+\begin{aligned}
+L_n(t)
+&amp;=
+\sum_{k=1}^n
+\log\left(
+\frac{1}{1-it\frac{\mu_k}{s_n}}
+\right)
+-\sum_{k=1}^n it\frac{\mu_k}{s_n}\\
+&amp;=
+-\sum_{k=1}^n
+\log\left(1-it\frac{\mu_k}{s_n}\right)
+-\sum_{k=1}^n it\frac{\mu_k}{s_n}.
+\end{aligned}
+\]</span></p>
+<p>Here, for real <span class="math inline">\(u\)</span>, we take</p>
+<p><span class="math display">\[
+\log(1-iu)
+=
+\frac12\log(1+u^2)-i\arctan u.
+\]</span></p>
+<p>Using the Taylor expansion</p>
+<p><span class="math display">\[
+\log(1-iu)
+=
+-iu-\frac12(iu)^2+O(|u|^3),
+\qquad u\to0,
+\]</span></p>
+<p>provided that the expansion holds uniformly over
+<span class="math inline">\(1\leq k\leq n\)</span>, we obtain</p>
+<p><span class="math display">\[
+\begin{aligned}
+L_n(t)
+&amp;=
+-\sum_{k=1}^n
+\left(
+-it\frac{\mu_k}{s_n}
+-\frac12\left(it\frac{\mu_k}{s_n}\right)^2
++O\left(\frac{|t|^3\mu_k^3}{s_n^3}\right)
+\right)
+-\sum_{k=1}^n it\frac{\mu_k}{s_n}\\
+&amp;=
+-\frac{t^2}{2}
+\frac{\sum_{k=1}^n\mu_k^2}{s_n^2}
++O\left(
+\frac{|t|^3\sum_{k=1}^n\mu_k^3}{s_n^3}
+\right)\\
+&amp;=
+-\frac{t^2}{2}
++O\left(
+\frac{|t|^3\sum_{k=1}^n\mu_k^3}{s_n^3}
+\right).
+\end{aligned}
+\]</span></p>
+<p>So if we want</p>
+<p><span class="math display">\[
+L_n(t)\longrightarrow-\frac{t^2}{2},
+\]</span></p>
+<p>it suffices to have</p>
+<p><span class="math display">\[
+\frac{\sum_{k=1}^n\mu_k^3}{s_n^3}
+\longrightarrow0.
+\]</span></p>
+<p>Note that</p>
+<p><span class="math display">\[
+\begin{aligned}
+0\leq
+\frac{\sum_{k=1}^n\mu_k^3}{s_n^3}
+&amp;\leq
+\frac{
+\max_{1\leq k\leq n}\mu_k
+\sum_{k=1}^n\mu_k^2
+}{s_n\cdot s_n^2}\\
+&amp;=
+\frac{\max_{1\leq k\leq n}\mu_k}{s_n}.
+\end{aligned}
+\]</span></p>
+<p>Therefore, we should replace the original assumption with</p>
+<p><span class="math display">\[
+\boxed{
+\frac{\max_{1\leq k\leq n}\mu_k}
+{\sqrt{\sum_{k=1}^n\mu_k^2}}
+\longrightarrow0.
+}
+\]</span></p>
+<p>Equivalently,</p>
+<p><span class="math display">\[
+\frac{\max_{1\leq k\leq n}\mu_k^2}
+{\sum_{k=1}^n\mu_k^2}
+\longrightarrow0,
+\]</span></p>
+<p>which is precisely Feller’s condition.</p>
+<p>Furthermore, under this assumption, for every fixed <span class="math inline">\(t\in\mathbb R\)</span>,</p>
+<p><span class="math display">\[
+\max_{1\leq k\leq n}
+\left|t\frac{\mu_k}{s_n}\right|
+=
+|t|\frac{\max_{1\leq k\leq n}\mu_k}{s_n}
+\longrightarrow0.
+\]</span></p>
+<p>Hence the Taylor expansion used above is justified uniformly
+over <span class="math inline">\(1\leq k\leq n\)</span> for sufficiently large <span class="math inline">\(n\)</span>.</p>
+<p>Consequently,</p>
+<p><span class="math display">\[
+\phi_{Y_n/s_n}(t)
+=
+\exp\{L_n(t)\}
+\longrightarrow
+\exp\left\{-\frac{t^2}{2}\right\}.
+\]</span></p>
+<p>By the continuity theorem,</p>
+<p><span class="math display">\[
+\frac{\sum_{k=1}^n(e_k-\mu_k)}
+{\sqrt{\sum_{k=1}^n\mu_k^2}}
+\Rightarrow N(0,1).
+\]</span></p>
 
 </div>
 </div>

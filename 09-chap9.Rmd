@@ -9233,3 +9233,301 @@ $$
 $$
 
 $\square$
+
+### Ex 19
+
+::: problem
+
+Suppose $\{e_n,n\geq 1\}$ are independent exponentially distributed random variables with $E(e_n)=\mu_n$. If
+
+\[
+\lim_{n\to\infty}
+\bigvee_{i=1}^n
+\frac{\mu_i}{\sum_{j=1}^n\mu_j}=0,
+\]
+
+then
+
+\[
+\sum_{i=1}^n(e_i-\mu_i)
+\bigg/
+\sqrt{\sum_{j=1}^n\mu_j^2}
+\Rightarrow N(0,1).
+\]
+
+:::
+
+$\textbf{Answer:}$
+
+Firstly, we should note that the assumption given in this exercise is insufficient.
+
+By letting $E(e_n)=\mu_n=1/n$, we have $\operatorname{Var}(e_n)=1/n^2$. Therefore,
+
+\[
+\lim_{n\to\infty}
+\frac{\max_{1\leq i\leq n}\mu_i}
+{\sum_{i=1}^n\mu_i}
+=
+\lim_{n\to\infty}
+\frac{1}{\sum_{i=1}^n\frac1i}
+=0,
+\]
+
+since $\sum_{n=1}^{\infty}1/n=\infty$.
+
+However,
+
+\[
+\sum_{n=1}^{\infty}\operatorname{Var}(e_n)
+=
+\sum_{n=1}^{\infty}\frac1{n^2}
+=\frac{\pi^2}{6},
+\]
+
+that is,
+
+\[
+s_n:=
+\sqrt{\sum_{k=1}^n\mu_k^2}
+\longrightarrow\frac{\pi}{\sqrt6}.
+\]
+
+Since $\{e_n-\mu_n\}$ are independent random variables with mean
+zero and
+
+\[
+\sum_{n=1}^{\infty}
+\operatorname{Var}(e_n-\mu_n)<\infty,
+\]
+
+by Kolmogorov's convergence criterion,
+
+\[
+\sum_{n=1}^{\infty}(e_n-\mu_n)
+\]
+
+converges almost surely. Furthermore, the partial sums form a
+Cauchy sequence in $L^2$. Since $L^2$ is complete, the series
+also converges in $L^2$.
+
+Denote this limit by $e_\infty$. Hence, by Slutsky's theorem,
+
+\[
+\frac{\sum_{k=1}^n(e_k-\mu_k)}{s_n}
+\Rightarrow
+\frac{\sqrt6}{\pi}e_\infty.
+\]
+
+Then we claim that $e_\infty$ is not normally distributed.
+
+Note that
+
+\[
+e_\infty
+=(e_1-1)+\sum_{k=2}^{\infty}(e_k-\mu_k).
+\]
+
+The two terms on the right-hand side are independent. Therefore,
+by the theorem of Cramér and Lévy mentioned in the hint to
+Exercise 43, if $e_\infty$ were normally distributed, then both
+
+\[
+e_1-1
+\quad\text{and}\quad
+\sum_{k=2}^{\infty}(e_k-\mu_k)
+\]
+
+would also be normally distributed.
+
+However, $e_1\sim\operatorname{Exp}(1)$, so $e_1-1$ is not
+normally distributed.
+
+Hence $e_\infty$ is not normally distributed, and we have
+constructed a counterexample.
+
+$\textbf{Then how should we correct the assumption?}$
+
+Returning to the general case, let
+
+\[
+X_k=e_k-\mu_k,\qquad
+Y_n=\sum_{k=1}^nX_k,\qquad
+s_n^2=\sum_{k=1}^n\mu_k^2.
+\]
+
+Then the chf of $X_k$ is
+
+\[
+\phi_{X_k}(t)
+=
+\frac{e^{-it\mu_k}}{1-it\mu_k}.
+\]
+
+Therefore,
+
+\[
+\phi_{X_k/s_n}(t)
+=
+\frac{e^{-it\mu_k/s_n}}
+{1-it\frac{\mu_k}{s_n}}.
+\]
+
+By independence,
+
+\[
+\phi_{Y_n/s_n}(t)
+=
+\prod_{k=1}^n
+\frac{e^{-it\mu_k/s_n}}
+{1-it\frac{\mu_k}{s_n}}.
+\]
+
+Consider the logarithm of each factor and write
+
+\[
+\phi_{Y_n/s_n}(t)=\exp\{L_n(t)\},
+\]
+
+where
+
+\[
+\begin{aligned}
+L_n(t)
+&=
+\sum_{k=1}^n
+\log\left(
+\frac{1}{1-it\frac{\mu_k}{s_n}}
+\right)
+-\sum_{k=1}^n it\frac{\mu_k}{s_n}\\
+&=
+-\sum_{k=1}^n
+\log\left(1-it\frac{\mu_k}{s_n}\right)
+-\sum_{k=1}^n it\frac{\mu_k}{s_n}.
+\end{aligned}
+\]
+
+Here, for real $u$, we take
+
+\[
+\log(1-iu)
+=
+\frac12\log(1+u^2)-i\arctan u.
+\]
+
+Using the Taylor expansion
+
+\[
+\log(1-iu)
+=
+-iu-\frac12(iu)^2+O(|u|^3),
+\qquad u\to0,
+\]
+
+provided that the expansion holds uniformly over
+$1\leq k\leq n$, we obtain
+
+\[
+\begin{aligned}
+L_n(t)
+&=
+-\sum_{k=1}^n
+\left(
+-it\frac{\mu_k}{s_n}
+-\frac12\left(it\frac{\mu_k}{s_n}\right)^2
++O\left(\frac{|t|^3\mu_k^3}{s_n^3}\right)
+\right)
+-\sum_{k=1}^n it\frac{\mu_k}{s_n}\\
+&=
+-\frac{t^2}{2}
+\frac{\sum_{k=1}^n\mu_k^2}{s_n^2}
++O\left(
+\frac{|t|^3\sum_{k=1}^n\mu_k^3}{s_n^3}
+\right)\\
+&=
+-\frac{t^2}{2}
++O\left(
+\frac{|t|^3\sum_{k=1}^n\mu_k^3}{s_n^3}
+\right).
+\end{aligned}
+\]
+
+So if we want
+
+\[
+L_n(t)\longrightarrow-\frac{t^2}{2},
+\]
+
+it suffices to have
+
+\[
+\frac{\sum_{k=1}^n\mu_k^3}{s_n^3}
+\longrightarrow0.
+\]
+
+Note that
+
+\[
+\begin{aligned}
+0\leq
+\frac{\sum_{k=1}^n\mu_k^3}{s_n^3}
+&\leq
+\frac{
+\max_{1\leq k\leq n}\mu_k
+\sum_{k=1}^n\mu_k^2
+}{s_n\cdot s_n^2}\\
+&=
+\frac{\max_{1\leq k\leq n}\mu_k}{s_n}.
+\end{aligned}
+\]
+
+Therefore, we should replace the original assumption with
+
+\[
+\boxed{
+\frac{\max_{1\leq k\leq n}\mu_k}
+{\sqrt{\sum_{k=1}^n\mu_k^2}}
+\longrightarrow0.
+}
+\]
+
+Equivalently,
+
+\[
+\frac{\max_{1\leq k\leq n}\mu_k^2}
+{\sum_{k=1}^n\mu_k^2}
+\longrightarrow0,
+\]
+
+which is precisely Feller's condition.
+
+Furthermore, under this assumption, for every fixed $t\in\mathbb R$,
+
+\[
+\max_{1\leq k\leq n}
+\left|t\frac{\mu_k}{s_n}\right|
+=
+|t|\frac{\max_{1\leq k\leq n}\mu_k}{s_n}
+\longrightarrow0.
+\]
+
+Hence the Taylor expansion used above is justified uniformly
+over $1\leq k\leq n$ for sufficiently large $n$.
+
+Consequently,
+
+\[
+\phi_{Y_n/s_n}(t)
+=
+\exp\{L_n(t)\}
+\longrightarrow
+\exp\left\{-\frac{t^2}{2}\right\}.
+\]
+
+By the continuity theorem,
+
+\[
+\frac{\sum_{k=1}^n(e_k-\mu_k)}
+{\sqrt{\sum_{k=1}^n\mu_k^2}}
+\Rightarrow N(0,1).
+\]
+
