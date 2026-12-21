@@ -8024,30 +8024,30 @@ $$
 
 Since $\{X_k\}$ are independent, so are $\{Y_k\}$.
 
-Consider the Lindeberg condition. For any $\epsilon>0$,
+Consider the Lindeberg condition. For any $\varepsilon>0$,
 
 $$
 \frac{1}{s_n^2}
 \sum_{k=2}^n
-E\left(Y_k^2\mathbf{1}_{[|Y_k|>\epsilon s_n]}\right).
+E\left(Y_k^2\mathbf{1}_{[|Y_k|>\varepsilon s_n]}\right).
 $$
 
 Since
 
 $$
-\epsilon s_n
-=\epsilon\sqrt{n-1-\sum_{k=2}^n\frac{1}{k^2}}
+\varepsilon s_n
+=\varepsilon\sqrt{n-1-\sum_{k=2}^n\frac{1}{k^2}}
 \to\infty,
 $$
 
-$\epsilon s_n$ will eventually be greater than $1$.
+$\varepsilon s_n$ will eventually be greater than $1$.
 
 On the other hand, $|Y_k|\leq 1$ for all $k$. Therefore,
 
 $$
 \frac{1}{s_n^2}
 \sum_{k=2}^n
-E\left(Y_k^2\mathbf{1}_{[|Y_k|>\epsilon s_n]}\right)
+E\left(Y_k^2\mathbf{1}_{[|Y_k|>\varepsilon s_n]}\right)
 =0
 $$
 
@@ -8279,12 +8279,12 @@ $$
 s_n=\sqrt{\frac{1}{3}\sum_{k=1}^na_k^2}.
 $$
 
-Consider the Lindeberg condition. For any $\epsilon>0$, consider
+Consider the Lindeberg condition. For any $\varepsilon>0$, consider
 
 $$
 \frac{1}{s_n^2}
 \sum_{k=1}^n
-E\left(U_k^2\mathbf{1}_{[|U_k|>\epsilon s_n]}\right).
+E\left(U_k^2\mathbf{1}_{[|U_k|>\varepsilon s_n]}\right).
 $$
 
 Since there exists $M>0$ such that $|a_k|\leq M$, we have
@@ -8296,15 +8296,15 @@ $$
 On the other hand, since $\sum_k a_k^2=\infty$,
 
 $$
-\epsilon s_n
-=\epsilon\sqrt{\frac{1}{3}\sum_{k=1}^na_k^2}
+\varepsilon s_n
+=\varepsilon\sqrt{\frac{1}{3}\sum_{k=1}^na_k^2}
 \to\infty.
 $$
 
-Thus, for any $\epsilon>0$, we eventually have $\epsilon s_n>M$, which implies that
+Thus, for any $\varepsilon>0$, we eventually have $\varepsilon s_n>M$, which implies that
 
 $$
-\mathbf{1}_{[|U_k|>\epsilon s_n]}=0
+\mathbf{1}_{[|U_k|>\varepsilon s_n]}=0
 \quad\text{a.s.}
 $$
 
@@ -8315,7 +8315,7 @@ That is, the numerator is eventually zero. Therefore,
 $$
 \frac{1}{s_n^2}
 \sum_{k=1}^n
-E\left(U_k^2\mathbf{1}_{[|U_k|>\epsilon s_n]}\right)
+E\left(U_k^2\mathbf{1}_{[|U_k|>\varepsilon s_n]}\right)
 \to 0.
 $$
 
@@ -8367,5 +8367,869 @@ $$
 $$
 
 Thus the Feller condition fails, and by contraposition, the Lindeberg condition does not hold.
+
+$\square$
+
+### Ex 12
+
+::: problem
+
+Suppose $\{X_n,n\geq 1\}$ are independent and symmetric random variables so that
+
+$$
+X_k\stackrel{d}{=}-X_k.
+$$
+
+If for every $t>0$, as $n\to\infty$
+
+$$
+\sum_{k=1}^nP[|X_k|>ta_n]\to 0
+$$
+
+$$
+a_n^{-2}\sum_{k=1}^nE\left(X_k^2\mathbf{1}_{[|X_k|\leq ta_n]}\right)\to 1,
+$$
+
+where $a_n>0$, then show
+
+$$
+S_n/a_n\Rightarrow N(0,1).
+$$
+
+Here $S_n=\sum_{i=1}^nX_i$.
+
+Hint: Try truncating at level $a_nt$: Set
+
+$$
+X'_j=X_j\mathbf{1}_{[|X_j|\leq ta_n]}.
+$$
+
+Consider $S'_n$ and show it is enough for $S'_n/a_n\Rightarrow N(0,1)$.
+
+:::
+
+$\textbf{Answer:}$
+
+Let
+
+$$
+X'_{n,k}=X_k\mathbf{1}_{[|X_k|\leq a_n]},
+\qquad 1\leq k\leq n,
+$$
+
+that is, we fix $t=1$. Thus we obtain a triangular array whose random variables are independent within each row.
+
+Since $X_k$ is symmetric, so is $X'_{n,k}$. Therefore,
+
+$$
+E(X'_{n,k})=0,
+$$
+
+and
+
+$$
+\begin{aligned}
+\operatorname{Var}(X'_{n,k})
+&=E\left((X'_{n,k})^2\right)\\
+&=E\left(X_k^2\mathbf{1}_{[|X_k|\leq a_n]}\right)\\
+&=:\sigma_{n,k}^2.
+\end{aligned}
+$$
+
+Denote
+
+$$
+S'_n=\sum_{k=1}^nX'_{n,k},
+\qquad
+s_n^2=\sum_{k=1}^n\sigma_{n,k}^2.
+$$
+
+By the second assumption,
+
+$$
+\frac{s_n^2}{a_n^2}
+=\frac{1}{a_n^2}
+\sum_{k=1}^n
+E\left(X_k^2\mathbf{1}_{[|X_k|\leq a_n]}\right)
+\to 1.
+$$
+
+Hence,
+
+$$
+s_n^2\sim a_n^2,\qquad s_n\sim a_n.
+$$
+
+Consider the Lindeberg condition. By monotonicity of the Lindeberg expression in $\varepsilon$, it suffices to consider $0<\varepsilon<1$.
+
+For any fixed $0<\varepsilon<1$, consider
+
+$$
+\frac{1}{s_n^2}
+\sum_{k=1}^n
+E\left((X'_{n,k})^2
+\mathbf{1}_{[|X'_{n,k}|>\varepsilon s_n]}\right).
+$$
+
+Note that
+
+$$
+(X'_{n,k})^2
+\mathbf{1}_{[|X'_{n,k}|>\varepsilon s_n]}
+=
+X_k^2\mathbf{1}_{[\varepsilon s_n<|X_k|\leq a_n]}.
+$$
+
+Since $s_n\sim a_n$, for sufficiently large $n$, we have
+
+$$
+\frac{s_n}{a_n}>\frac{1}{2},
+$$
+
+which implies
+
+$$
+\varepsilon s_n>\frac{\varepsilon}{2}a_n.
+$$
+
+Thus,
+
+$$
+\begin{aligned}
+&X_k^2\mathbf{1}_{[\varepsilon s_n<|X_k|\leq a_n]}\\
+&\leq X_k^2
+\mathbf{1}_{[\frac{\varepsilon}{2}a_n<|X_k|\leq a_n]}\\
+&=X_k^2\mathbf{1}_{[|X_k|\leq a_n]}
+-X_k^2\mathbf{1}_{[|X_k|\leq\frac{\varepsilon}{2}a_n]}.
+\end{aligned}
+$$
+
+By the second assumption, which holds for every $t>0$, taking $t=1$ and $t=\varepsilon/2$, respectively, we have
+
+$$
+\begin{aligned}
+&\frac{1}{a_n^2}\sum_{k=1}^n
+E\left(X_k^2\mathbf{1}_{[|X_k|\leq a_n]}\right)\\
+&\quad-\frac{1}{a_n^2}\sum_{k=1}^n
+E\left(X_k^2\mathbf{1}_{[|X_k|\leq\frac{\varepsilon}{2}a_n]}\right)\\
+&\to 1-1=0.
+\end{aligned}
+$$
+
+Consequently, by the squeeze theorem,
+
+$$
+\frac{1}{a_n^2}\sum_{k=1}^n
+E\left((X'_{n,k})^2
+\mathbf{1}_{[|X'_{n,k}|>\varepsilon s_n]}\right)
+\to 0.
+$$
+
+Therefore,
+
+$$
+\begin{aligned}
+&\frac{1}{s_n^2}\sum_{k=1}^n
+E\left((X'_{n,k})^2
+\mathbf{1}_{[|X'_{n,k}|>\varepsilon s_n]}\right)\\
+&=\frac{a_n^2}{s_n^2}\cdot
+\frac{1}{a_n^2}\sum_{k=1}^n
+E\left((X'_{n,k})^2
+\mathbf{1}_{[|X'_{n,k}|>\varepsilon s_n]}\right)\\
+&\to 0.
+\end{aligned}
+$$
+
+Hence the Lindeberg condition holds. By the Lindeberg-Feller CLT for triangular arrays (Exercise 1),
+
+$$
+\frac{S'_n}{s_n}\Rightarrow N(0,1).
+$$
+
+Then we turn to the remainder term. Let
+
+$$
+R_{n,k}=X_k-X'_{n,k}
+=X_k\mathbf{1}_{[|X_k|>a_n]}.
+$$
+
+Observe that
+
+$$
+\left\{\sum_{k=1}^nR_{n,k}\neq 0\right\}
+\subseteq
+\bigcup_{k=1}^n\{R_{n,k}\neq 0\}.
+$$
+
+By the first assumption with $t=1$,
+
+$$
+\begin{aligned}
+P\left(\sum_{k=1}^nR_{n,k}\neq 0\right)
+&\leq\sum_{k=1}^nP(R_{n,k}\neq 0)\\
+&=\sum_{k=1}^nP(|X_k|>a_n)\\
+&\to 0.
+\end{aligned}
+$$
+
+Thus, for any $\varepsilon>0$,
+
+$$
+\begin{aligned}
+P\left(
+\left|\frac{1}{a_n}\sum_{k=1}^nR_{n,k}\right|
+>\varepsilon
+\right)
+&\leq P\left(\sum_{k=1}^nR_{n,k}\neq 0\right)\\
+&\to 0,
+\end{aligned}
+$$
+
+which means that
+
+$$
+\frac{1}{a_n}\sum_{k=1}^nR_{n,k}
+\xrightarrow{P}0.
+$$
+
+Finally, since $s_n/a_n\to 1$, by Slutsky's theorem,
+
+$$
+\begin{aligned}
+\frac{S_n}{a_n}
+&=\frac{S'_n}{a_n}
++\frac{1}{a_n}\sum_{k=1}^nR_{n,k}\\
+&=\frac{S'_n}{s_n}\cdot\frac{s_n}{a_n}
++\frac{1}{a_n}\sum_{k=1}^nR_{n,k}\\
+&\Rightarrow N(0,1).
+\end{aligned}
+$$
+
+$\square$
+
+### Ex 17
+
+::: problem
+
+(a) Give an example of a random variable $Y$ such that $E(Y)=0$ and
+
+$$
+EY^2<\infty,\qquad E|Y^{2+\delta}|=\infty,
+$$
+
+for all $\delta>0$. (This means finding a probability density.)
+
+(b) Suppose $\{Y_n,n\geq 1\}$ are iid with $EY_1=0$, and $EY_1^2=\sigma^2<\infty$. Suppose the common distribution is the distribution found in (a). Show that Lindeberg's condition holds but Liapunov's condition fails.
+
+:::
+
+$\textbf{Answer:}$
+
+#### (a)
+
+Let $Y$ be a random variable with probability density
+
+$$
+f(y)=
+\begin{cases}
+\displaystyle\frac{C}{|y|^3(\log|y|)^2}, & |y|\geq e,\\
+0, & |y|<e,
+\end{cases}
+$$
+
+where
+
+$$
+C=\left(2\int_e^\infty\frac{1}{y^3(\log y)^2}\,dy\right)^{-1}.
+$$
+
+Such a normalizing constant exists since
+
+$$
+0<\int_e^\infty\frac{1}{y^3(\log y)^2}\,dy
+\leq\int_e^\infty\frac{1}{y^3}\,dy
+<\infty.
+$$
+
+By the symmetry of the density and making the substitution $u=\log y$, we have
+
+$$
+\begin{aligned}
+E(Y^2)
+&=\int_{-\infty}^{\infty}y^2f(y)\,dy\\
+&=2C\int_e^\infty\frac{1}{y(\log y)^2}\,dy\\
+&=2C\int_1^\infty\frac{1}{u^2}\,du\\
+&=2C<\infty.
+\end{aligned}
+$$
+
+Consequently, $E|Y|<\infty$, and by symmetry,
+
+$$
+E(Y)=0.
+$$
+
+On the other hand, for any $\delta>0$, making the same substitution $u=\log y$, we have
+
+$$
+\begin{aligned}
+E|Y|^{2+\delta}
+&=\int_{-\infty}^{\infty}|y|^{2+\delta}f(y)\,dy\\
+&=2C\int_e^\infty
+\frac{y^{\delta-1}}{(\log y)^2}\,dy\\
+&=2C\int_1^\infty\frac{e^{\delta u}}{u^2}\,du\\
+&=\infty.
+\end{aligned}
+$$
+
+The last equality follows from the fact that
+
+$$
+\lim_{u\to\infty}\frac{e^{\delta u}}{u^2}
+=\infty
+$$
+
+for every $\delta>0$.
+
+Thus we have constructed a random variable $Y$ satisfying
+
+$$
+E(Y)=0,\qquad E(Y^2)<\infty,\qquad
+E|Y|^{2+\delta}=\infty
+$$
+
+for every $\delta>0$.
+
+#### (b)
+
+Denote
+
+$$
+S_n=\sum_{k=1}^nY_k,
+\qquad
+s_n^2=\sum_{k=1}^n\operatorname{Var}(Y_k)
+=n\sigma^2.
+$$
+
+Since $\{Y_n\}$ are iid with
+
+$$
+E(Y_1)=0,\qquad E(Y_1^2)=\sigma^2<\infty,
+$$
+
+by the classical CLT, we already have
+
+$$
+\frac{S_n}{s_n}
+=\frac{S_n}{\sigma\sqrt{n}}
+\Rightarrow N(0,1).
+$$
+
+Further,
+
+$$
+\frac{\max_{1\leq k\leq n}\sigma_k^2}{s_n^2}
+=\frac{\sigma^2}{n\sigma^2}
+=\frac{1}{n}\to 0.
+$$
+
+Thus the Feller condition holds.
+
+By the converse of the Lindeberg-Feller CLT stated on page 316, the Lindeberg condition holds.
+
+On the other hand, by part (a), for every $\delta>0$,
+
+$$
+E|Y_k|^{2+\delta}=\infty.
+$$
+
+Consequently,
+
+$$
+\frac{1}{s_n^{2+\delta}}
+\sum_{k=1}^nE|Y_k|^{2+\delta}
+=\infty
+$$
+
+for every $n\geq 1$ and every $\delta>0$.
+
+Hence Liapunov's condition fails.
+
+$\square$
+
+### Ex 34
+
+::: problem
+
+Suppose $\{X_n,n\geq 1\}$ are independent random variables and suppose $X_n$ has a $N(0,\sigma_n^2)$ distribution. Choose $\sigma_n^2$ so that $\bigvee_{i=1}^n\sigma_i^2/s_n^2\not\to 0$. (Give an example of this.) Then
+
+$$
+S_n/s_n\stackrel{d}{=}N(0,1)
+$$
+
+and hence $S_n/s_n\Rightarrow N(0,1)$. Conclusion: sums of independent random variables can be asymptotically normal even if the Lindeberg condition fails.
+
+:::
+
+$\textbf{Answer:}$
+
+Since $X_n\sim N(0,\sigma_n^2)$, we have
+
+$$
+\frac{X_n}{\sigma_n}\sim N(0,1).
+$$
+
+Recall that the chf of a standard normal random variable $N$ is
+
+$$
+\varphi_N(t)=e^{-\frac{t^2}{2}}.
+$$
+
+Thus,
+
+$$
+\begin{aligned}
+\varphi_{X_n}(t)
+&=\varphi_{\sigma_n N}(t)\\
+&=\varphi_N(t\sigma_n)\\
+&=e^{-\frac{(t\sigma_n)^2}{2}}.
+\end{aligned}
+$$
+
+Denote
+
+$$
+S_n=\sum_{k=1}^nX_k,
+\qquad
+s_n^2=\sum_{k=1}^n\sigma_k^2.
+$$
+
+By independence,
+
+$$
+\begin{aligned}
+\varphi_{S_n}(t)
+&=\prod_{k=1}^n\varphi_{X_k}(t)\\
+&=\prod_{k=1}^n
+\exp\left\{-\frac{(t\sigma_k)^2}{2}\right\}\\
+&=\exp\left\{-\frac{t^2}{2}
+\sum_{k=1}^n\sigma_k^2\right\}.
+\end{aligned}
+$$
+
+Consequently,
+
+$$
+\begin{aligned}
+\varphi_{S_n/s_n}(t)
+&=\varphi_{S_n}\left(\frac{t}{s_n}\right)\\
+&=\exp\left\{-\frac{t^2}{2}
+\frac{\sum_{k=1}^n\sigma_k^2}{s_n^2}\right\}\\
+&=\exp\left\{-\frac{t^2}{2}\right\}.
+\end{aligned}
+$$
+
+By the uniqueness of characteristic functions, for every $n\geq 1$,
+
+$$
+\frac{S_n}{s_n}\stackrel{d}{=}N(0,1).
+$$
+
+Hence,
+
+$$
+\frac{S_n}{s_n}\Rightarrow N(0,1).
+$$
+
+Now we turn to the construction of $\{\sigma_k^2\}$ such that the Feller condition fails.
+
+Take
+
+$$
+\sigma_k^2=\frac{1}{2^k}.
+$$
+
+Then
+
+$$
+s_n^2=\sum_{k=1}^n\frac{1}{2^k}
+=1-\frac{1}{2^n}\to 1.
+$$
+
+However,
+
+$$
+\begin{aligned}
+\frac{\max_{1\leq k\leq n}\sigma_k^2}{s_n^2}
+&=\frac{\frac{1}{2}}{1-\frac{1}{2^n}}\\
+&\to\frac{1}{2}\neq 0.
+\end{aligned}
+$$
+
+Thus the Feller condition fails. Since the Lindeberg condition implies the Feller condition, by contraposition, the Lindeberg condition fails as well.
+
+Actually, as we have discussed in Exercise 4(b), for any sequence of nonnegative variances satisfying
+
+$$
+0<\sum_{k=1}^{\infty}\sigma_k^2<\infty,
+$$
+
+the Feller condition would fail.
+
+Indeed, choose a fixed $j$ such that $\sigma_j^2>0$. For all $n\geq j$, we have
+
+$$
+\frac{\max_{1\leq k\leq n}\sigma_k^2}{s_n^2}
+\geq
+\frac{\sigma_j^2}{\sum_{k=1}^{\infty}\sigma_k^2}
+>0.
+$$
+
+Therefore, sums of independent random variables can be asymptotically normal even if the Lindeberg condition fails.
+
+$\square$
+
+### Ex 35
+
+::: problem
+
+Let $\{X_n,n\geq 1\}$ be independent random variables satisfying the Lindeberg condition so that $\sum_{i=1}^nX_i$ is asymptotically normal. As usual, set $s_n^2=\operatorname{Var}(\sum_{i=1}^nX_i)$. Now define random variables $\{\xi_n,n\geq 1\}$ to be independent and independent of $\{X_n\}$ so that the distribution of $\xi_n$ is symmetric about 0 with
+
+$$
+P[\xi_n=0]=1-\frac{1}{n^2},
+$$
+
+$$
+P[|\xi_n|>x]=\frac{1}{n^2}x^{-1},
+\qquad x>1.
+$$
+
+Does the mean or variance of $\xi_n$ exist?
+
+Prove
+
+$$
+\sum_{i=1}^n\frac{(X_i+\xi_i)}{s_n}
+\Rightarrow N(0,1).
+$$
+
+Thus asymptotic normality is possible even when neither a mean nor a second moment exist.
+
+:::
+
+$\textbf{Answer:}$
+
+By the tail integration formula, we have
+
+$$
+\begin{aligned}
+E|\xi_n|
+&=\int_0^\infty P(|\xi_n|>x)\,dx\\
+&\geq\int_1^\infty P(|\xi_n|>x)\,dx\\
+&=\frac{1}{n^2}\int_1^\infty\frac{1}{x}\,dx\\
+&=\infty.
+\end{aligned}
+$$
+
+Recall that
+
+$$
+\xi_n=\xi_n^+-\xi_n^-,
+\qquad
+|\xi_n|=\xi_n^++\xi_n^-.
+$$
+
+Since the distribution of $\xi_n$ is symmetric about $0$, we have
+
+$$
+E(\xi_n^+)=E(\xi_n^-).
+$$
+
+On the other hand,
+
+$$
+E|\xi_n|=E(\xi_n^+)+E(\xi_n^-)=\infty.
+$$
+
+Consequently,
+
+$$
+E(\xi_n^+)=E(\xi_n^-)=\infty.
+$$
+
+Thus $E(\xi_n)$ is undefined.
+
+Further, since $L^2\subseteq L^1$ on a probability space, we have
+
+$$
+E(\xi_n^2)=\infty.
+$$
+
+Therefore, neither the mean nor the variance of $\xi_n$ exists.
+
+Now we turn to the asymptotic normality.
+
+Since the Lindeberg condition holds for $\{X_n\}$, the Feller condition also holds, i.e.,
+
+$$
+\frac{\max_{1\leq k\leq n}\sigma_k^2}{s_n^2}
+\to 0,
+$$
+
+where
+
+$$
+\sigma_k^2=\operatorname{Var}(X_k),
+\qquad
+s_n^2=\sum_{k=1}^n\sigma_k^2.
+$$
+
+We claim that $s_n^2\to\infty$.
+
+Suppose $s_n^2\not\to\infty$. Since $\{s_n^2\}$ is nondecreasing, it must be bounded.
+
+Then for any fixed $k$ and $n\geq k$, we have
+
+$$
+0\leq\sigma_k^2
+\leq s_n^2\cdot
+\frac{\max_{1\leq j\leq n}\sigma_j^2}{s_n^2}
+\to 0.
+$$
+
+This implies that $\sigma_k^2=0$ for every $k$, which means that all the $X_k$ are degenerate and the normalization by $s_n$ is undefined, a contradiction.
+
+Therefore,
+
+$$
+s_n^2\to\infty,
+\qquad s_n\to\infty.
+$$
+
+Consider
+
+$$
+P(\xi_n\neq 0)=\frac{1}{n^2}.
+$$
+
+Since
+
+$$
+\sum_{n=1}^\infty P(\xi_n\neq 0)
+=\sum_{n=1}^\infty\frac{1}{n^2}
+=\frac{\pi^2}{6}<\infty,
+$$
+
+by the first Borel--Cantelli lemma,
+
+$$
+P([\xi_n\neq 0]\text{ i.o.})=0.
+$$
+
+Taking the complement, we have
+
+$$
+P\left(\liminf_{n\to\infty}[\xi_n=0]\right)=1.
+$$
+
+That is, for almost every $\omega\in\Omega$, there exists a finite $N(\omega)$ such that
+
+$$
+\xi_n(\omega)=0,\qquad n\geq N(\omega).
+$$
+
+Consequently, for $n\geq N(\omega)$,
+
+$$
+\begin{aligned}
+\left|\frac{1}{s_n}\sum_{i=1}^n\xi_i(\omega)\right|
+&\leq\frac{1}{s_n}\sum_{i=1}^n|\xi_i(\omega)|\\
+&=\frac{1}{s_n}\sum_{i=1}^{N(\omega)-1}|\xi_i(\omega)|\\
+&\to 0,
+\end{aligned}
+$$
+
+since $s_n\to\infty$ and the numerator is finite almost surely.
+
+Thus,
+
+$$
+\frac{1}{s_n}\sum_{i=1}^n\xi_i
+\xrightarrow{\text{a.s.}}0,
+$$
+
+which implies
+
+$$
+\frac{1}{s_n}\sum_{i=1}^n\xi_i
+\xrightarrow{P}0.
+$$
+
+On the other hand, by the Lindeberg-Feller CLT,
+
+$$
+\frac{1}{s_n}\sum_{i=1}^nX_i
+\Rightarrow N(0,1).
+$$
+
+Finally, by Slutsky's theorem,
+
+$$
+\begin{aligned}
+\frac{\sum_{i=1}^n(X_i+\xi_i)}{s_n}
+&=\frac{\sum_{i=1}^nX_i}{s_n}
++\frac{\sum_{i=1}^n\xi_i}{s_n}\\
+&\Rightarrow N(0,1).
+\end{aligned}
+$$
+
+$\square$
+
+$\textbf{Note:}$ In this exercise, the \(X_n\) are implicitly assumed to be centered, as in Section 9.8. Otherwise, the general form of the conclusion should be
+
+\[
+\frac{\sum_{i=1}^n\left(X_i-E(X_i)+\xi_i\right)}{s_n}
+\Rightarrow N(0,1).
+\]
+
+Observe that we only center the \(X_i\), since \(E(\xi_i)\) is undefined.
+
+### Ex 46
+
+::: problem
+
+Suppose $\{X_n,n\geq 1\}$ are independent gamma distributed random variables and that the shape parameter of $X_n$ is $\alpha_n$. Give conditions on $\{\alpha_n\}$ which guarantee that the Lindeberg condition satisfied.
+
+:::
+
+$\textbf{Answer:}$
+
+For each $X_k\sim\operatorname{Gamma}(\alpha_k,1)$, we have
+
+$$
+E(X_k)=\alpha_k,
+$$
+
+and
+
+$$
+E(X_k^2)=\alpha_k(\alpha_k+1)
+=\alpha_k^2+\alpha_k.
+$$
+
+Thus,
+
+$$
+\operatorname{Var}(X_k)=\alpha_k.
+$$
+
+By independence,
+
+$$
+s_n^2=\operatorname{Var}\left(\sum_{k=1}^nX_k\right)
+=\sum_{k=1}^n\alpha_k.
+$$
+
+The Lindeberg condition requires that for every $\varepsilon>0$,
+
+$$
+\frac{1}{s_n^2}\sum_{k=1}^n
+E\left((X_k-\alpha_k)^2
+\mathbf{1}_{[|X_k-\alpha_k|>\varepsilon s_n]}\right)
+\to 0.
+$$
+
+Instead of calculating the above expression directly, we adopt the same argument as in Exercise 17(b).
+
+We claim that a necessary and sufficient condition for the Lindeberg condition to hold is
+
+$$
+\boxed{
+\frac{\max_{1\leq k\leq n}\alpha_k}
+{\sum_{k=1}^n\alpha_k}
+\to 0.
+}
+$$
+
+The necessity follows immediately from the fact that the Lindeberg condition implies the Feller condition.
+
+Now we prove the sufficiency.
+
+Suppose that
+
+$$
+\frac{\max_{1\leq k\leq n}\alpha_k}
+{\sum_{k=1}^n\alpha_k}
+\to 0.
+$$
+
+As we have discussed in Exercise 35, since
+
+$$
+0<
+\frac{\alpha_1}{\sum_{k=1}^n\alpha_k}
+\leq
+\frac{\max_{1\leq k\leq n}\alpha_k}
+{\sum_{k=1}^n\alpha_k}
+\to 0,
+$$
+
+we necessarily have
+
+$$
+\sum_{k=1}^n\alpha_k\to\infty.
+$$
+
+On the other hand, by independence and the additive property of gamma distributions, we have
+
+$$
+\sum_{k=1}^nX_k
+\sim\operatorname{Gamma}
+\left(\sum_{k=1}^n\alpha_k,1\right).
+$$
+
+Recall from Exercise 15(ii) that if $X_t\sim\operatorname{Gamma}(t,1)$, then
+
+$$
+\frac{X_t-t}{\sqrt{t}}
+\Rightarrow N(0,1)
+$$
+
+as $t\to\infty$.
+
+Taking $t=\sum_{k=1}^n\alpha_k$, we have
+
+$$
+\begin{aligned}
+\frac{\sum_{k=1}^n(X_k-\alpha_k)}{s_n}
+&=
+\frac{\sum_{k=1}^nX_k-\sum_{k=1}^n\alpha_k}
+{\sqrt{\sum_{k=1}^n\alpha_k}}\\
+&\Rightarrow N(0,1).
+\end{aligned}
+$$
+
+Further, the Feller condition holds by assumption, since
+
+$$
+\frac{\max_{1\leq k\leq n}\operatorname{Var}(X_k)}
+{s_n^2}
+=
+\frac{\max_{1\leq k\leq n}\alpha_k}
+{\sum_{k=1}^n\alpha_k}
+\to 0.
+$$
+
+Therefore, by the converse of the Lindeberg-Feller CLT stated on page 316, the Lindeberg condition holds.
+
+Hence the necessary and sufficient condition is
+
+$$
+\boxed{
+\frac{\max_{1\leq k\leq n}\alpha_k}
+{\sum_{k=1}^n\alpha_k}
+\to 0.
+}
+$$
 
 $\square$

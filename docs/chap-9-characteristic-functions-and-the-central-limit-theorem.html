@@ -6,7 +6,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <title>Chap 9, Characteristic Functions and the Central Limit Theorem | Notes on A Probability Path (Resnick)</title>
   <meta name="description" content="Chap 9, Characteristic Functions and the Central Limit Theorem | Notes on A Probability Path (Resnick)" />
-  <meta name="generator" content="bookdown 0.46 and GitBook 2.6.7" />
+  <meta name="generator" content="bookdown 0.42 and GitBook 2.6.7" />
 
   <meta property="og:title" content="Chap 9, Characteristic Functions and the Central Limit Theorem | Notes on A Probability Path (Resnick)" />
   <meta property="og:type" content="book" />
@@ -23,7 +23,7 @@
 <meta name="author" content="Zhanwen Peng" />
 
 
-<meta name="date" content="2026-12-17" />
+<meta name="date" content="2026-12-21" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -756,6 +756,15 @@
 <li class="chapter" data-level="" data-path="chap-9-characteristic-functions-and-the-central-limit-theorem.html"><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#a-48"><i class="fa fa-check"></i>(a)</a></li>
 <li class="chapter" data-level="" data-path="chap-9-characteristic-functions-and-the-central-limit-theorem.html"><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#b-48"><i class="fa fa-check"></i>(b)</a></li>
 </ul></li>
+<li class="chapter" data-level="" data-path="chap-9-characteristic-functions-and-the-central-limit-theorem.html"><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#ex-12-6"><i class="fa fa-check"></i>Ex 12</a></li>
+<li class="chapter" data-level="" data-path="chap-9-characteristic-functions-and-the-central-limit-theorem.html"><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#ex-17-5"><i class="fa fa-check"></i>Ex 17</a>
+<ul>
+<li class="chapter" data-level="" data-path="chap-9-characteristic-functions-and-the-central-limit-theorem.html"><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#a-49"><i class="fa fa-check"></i>(a)</a></li>
+<li class="chapter" data-level="" data-path="chap-9-characteristic-functions-and-the-central-limit-theorem.html"><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#b-49"><i class="fa fa-check"></i>(b)</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="chap-9-characteristic-functions-and-the-central-limit-theorem.html"><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#ex-34-3"><i class="fa fa-check"></i>Ex 34</a></li>
+<li class="chapter" data-level="" data-path="chap-9-characteristic-functions-and-the-central-limit-theorem.html"><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#ex-35-3"><i class="fa fa-check"></i>Ex 35</a></li>
+<li class="chapter" data-level="" data-path="chap-9-characteristic-functions-and-the-central-limit-theorem.html"><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#ex-46-1"><i class="fa fa-check"></i>Ex 46</a></li>
 </ul></li>
 </ul></li>
 </ul>
@@ -6905,24 +6914,24 @@ s_n^2
 =n-1-\sum_{k=2}^n\frac{1}{k^2}.
 \]</span></p>
 <p>Since <span class="math inline">\(\{X_k\}\)</span> are independent, so are <span class="math inline">\(\{Y_k\}\)</span>.</p>
-<p>Consider the Lindeberg condition. For any <span class="math inline">\(\epsilon&gt;0\)</span>,</p>
+<p>Consider the Lindeberg condition. For any <span class="math inline">\(\varepsilon&gt;0\)</span>,</p>
 <p><span class="math display">\[
 \frac{1}{s_n^2}
 \sum_{k=2}^n
-E\left(Y_k^2\mathbf{1}_{[|Y_k|&gt;\epsilon s_n]}\right).
+E\left(Y_k^2\mathbf{1}_{[|Y_k|&gt;\varepsilon s_n]}\right).
 \]</span></p>
 <p>Since</p>
 <p><span class="math display">\[
-\epsilon s_n
-=\epsilon\sqrt{n-1-\sum_{k=2}^n\frac{1}{k^2}}
+\varepsilon s_n
+=\varepsilon\sqrt{n-1-\sum_{k=2}^n\frac{1}{k^2}}
 \to\infty,
 \]</span></p>
-<p><span class="math inline">\(\epsilon s_n\)</span> will eventually be greater than <span class="math inline">\(1\)</span>.</p>
+<p><span class="math inline">\(\varepsilon s_n\)</span> will eventually be greater than <span class="math inline">\(1\)</span>.</p>
 <p>On the other hand, <span class="math inline">\(|Y_k|\leq 1\)</span> for all <span class="math inline">\(k\)</span>. Therefore,</p>
 <p><span class="math display">\[
 \frac{1}{s_n^2}
 \sum_{k=2}^n
-E\left(Y_k^2\mathbf{1}_{[|Y_k|&gt;\epsilon s_n]}\right)
+E\left(Y_k^2\mathbf{1}_{[|Y_k|&gt;\varepsilon s_n]}\right)
 =0
 \]</span></p>
 <p>for sufficiently large <span class="math inline">\(n\)</span>, and hence the Lindeberg condition holds.</p>
@@ -7101,11 +7110,11 @@ E(U_k^2)
 <p><span class="math display">\[
 s_n=\sqrt{\frac{1}{3}\sum_{k=1}^na_k^2}.
 \]</span></p>
-<p>Consider the Lindeberg condition. For any <span class="math inline">\(\epsilon&gt;0\)</span>, consider</p>
+<p>Consider the Lindeberg condition. For any <span class="math inline">\(\varepsilon&gt;0\)</span>, consider</p>
 <p><span class="math display">\[
 \frac{1}{s_n^2}
 \sum_{k=1}^n
-E\left(U_k^2\mathbf{1}_{[|U_k|&gt;\epsilon s_n]}\right).
+E\left(U_k^2\mathbf{1}_{[|U_k|&gt;\varepsilon s_n]}\right).
 \]</span></p>
 <p>Since there exists <span class="math inline">\(M&gt;0\)</span> such that <span class="math inline">\(|a_k|\leq M\)</span>, we have</p>
 <p><span class="math display">\[
@@ -7113,13 +7122,13 @@ E\left(U_k^2\mathbf{1}_{[|U_k|&gt;\epsilon s_n]}\right).
 \]</span></p>
 <p>On the other hand, since <span class="math inline">\(\sum_k a_k^2=\infty\)</span>,</p>
 <p><span class="math display">\[
-\epsilon s_n
-=\epsilon\sqrt{\frac{1}{3}\sum_{k=1}^na_k^2}
+\varepsilon s_n
+=\varepsilon\sqrt{\frac{1}{3}\sum_{k=1}^na_k^2}
 \to\infty.
 \]</span></p>
-<p>Thus, for any <span class="math inline">\(\epsilon&gt;0\)</span>, we eventually have <span class="math inline">\(\epsilon s_n&gt;M\)</span>, which implies that</p>
+<p>Thus, for any <span class="math inline">\(\varepsilon&gt;0\)</span>, we eventually have <span class="math inline">\(\varepsilon s_n&gt;M\)</span>, which implies that</p>
 <p><span class="math display">\[
-\mathbf{1}_{[|U_k|&gt;\epsilon s_n]}=0
+\mathbf{1}_{[|U_k|&gt;\varepsilon s_n]}=0
 \quad\text{a.s.}
 \]</span></p>
 <p>for all <span class="math inline">\(1\leq k\leq n\)</span>.</p>
@@ -7127,7 +7136,7 @@ E\left(U_k^2\mathbf{1}_{[|U_k|&gt;\epsilon s_n]}\right).
 <p><span class="math display">\[
 \frac{1}{s_n^2}
 \sum_{k=1}^n
-E\left(U_k^2\mathbf{1}_{[|U_k|&gt;\epsilon s_n]}\right)
+E\left(U_k^2\mathbf{1}_{[|U_k|&gt;\varepsilon s_n]}\right)
 \to 0.
 \]</span></p>
 <p>Hence the Lindeberg condition holds, and by the Lindeberg-Feller CLT,</p>
@@ -7169,8 +7178,646 @@ E\left(U_k^2\mathbf{1}_{[|U_k|&gt;\epsilon s_n]}\right)
 \]</span></p>
 <p>Thus the Feller condition fails, and by contraposition, the Lindeberg condition does not hold.</p>
 <p><span class="math inline">\(\square\)</span></p>
-
 </div>
+</div>
+<div id="ex-12-6" class="section level3 hasAnchor">
+<h3>Ex 12<a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#ex-12-6" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div class="problem">
+<p>Suppose <span class="math inline">\(\{X_n,n\geq 1\}\)</span> are independent and symmetric random variables so that</p>
+<p><span class="math display">\[
+X_k\stackrel{d}{=}-X_k.
+\]</span></p>
+<p>If for every <span class="math inline">\(t&gt;0\)</span>, as <span class="math inline">\(n\to\infty\)</span></p>
+<p><span class="math display">\[
+\sum_{k=1}^nP[|X_k|&gt;ta_n]\to 0
+\]</span></p>
+<p><span class="math display">\[
+a_n^{-2}\sum_{k=1}^nE\left(X_k^2\mathbf{1}_{[|X_k|\leq ta_n]}\right)\to 1,
+\]</span></p>
+<p>where <span class="math inline">\(a_n&gt;0\)</span>, then show</p>
+<p><span class="math display">\[
+S_n/a_n\Rightarrow N(0,1).
+\]</span></p>
+<p>Here <span class="math inline">\(S_n=\sum_{i=1}^nX_i\)</span>.</p>
+<p>Hint: Try truncating at level <span class="math inline">\(a_nt\)</span>: Set</p>
+<p><span class="math display">\[
+X&#39;_j=X_j\mathbf{1}_{[|X_j|\leq ta_n]}.
+\]</span></p>
+<p>Consider <span class="math inline">\(S&#39;_n\)</span> and show it is enough for <span class="math inline">\(S&#39;_n/a_n\Rightarrow N(0,1)\)</span>.</p>
+</div>
+<p><span class="math inline">\(\textbf{Answer:}\)</span></p>
+<p>Let</p>
+<p><span class="math display">\[
+X&#39;_{n,k}=X_k\mathbf{1}_{[|X_k|\leq a_n]},
+\qquad 1\leq k\leq n,
+\]</span></p>
+<p>that is, we fix <span class="math inline">\(t=1\)</span>. Thus we obtain a triangular array whose random variables are independent within each row.</p>
+<p>Since <span class="math inline">\(X_k\)</span> is symmetric, so is <span class="math inline">\(X&#39;_{n,k}\)</span>. Therefore,</p>
+<p><span class="math display">\[
+E(X&#39;_{n,k})=0,
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+\begin{aligned}
+\operatorname{Var}(X&#39;_{n,k})
+&amp;=E\left((X&#39;_{n,k})^2\right)\\
+&amp;=E\left(X_k^2\mathbf{1}_{[|X_k|\leq a_n]}\right)\\
+&amp;=:\sigma_{n,k}^2.
+\end{aligned}
+\]</span></p>
+<p>Denote</p>
+<p><span class="math display">\[
+S&#39;_n=\sum_{k=1}^nX&#39;_{n,k},
+\qquad
+s_n^2=\sum_{k=1}^n\sigma_{n,k}^2.
+\]</span></p>
+<p>By the second assumption,</p>
+<p><span class="math display">\[
+\frac{s_n^2}{a_n^2}
+=\frac{1}{a_n^2}
+\sum_{k=1}^n
+E\left(X_k^2\mathbf{1}_{[|X_k|\leq a_n]}\right)
+\to 1.
+\]</span></p>
+<p>Hence,</p>
+<p><span class="math display">\[
+s_n^2\sim a_n^2,\qquad s_n\sim a_n.
+\]</span></p>
+<p>Consider the Lindeberg condition. By monotonicity of the Lindeberg expression in <span class="math inline">\(\varepsilon\)</span>, it suffices to consider <span class="math inline">\(0&lt;\varepsilon&lt;1\)</span>.</p>
+<p>For any fixed <span class="math inline">\(0&lt;\varepsilon&lt;1\)</span>, consider</p>
+<p><span class="math display">\[
+\frac{1}{s_n^2}
+\sum_{k=1}^n
+E\left((X&#39;_{n,k})^2
+\mathbf{1}_{[|X&#39;_{n,k}|&gt;\varepsilon s_n]}\right).
+\]</span></p>
+<p>Note that</p>
+<p><span class="math display">\[
+(X&#39;_{n,k})^2
+\mathbf{1}_{[|X&#39;_{n,k}|&gt;\varepsilon s_n]}
+=
+X_k^2\mathbf{1}_{[\varepsilon s_n&lt;|X_k|\leq a_n]}.
+\]</span></p>
+<p>Since <span class="math inline">\(s_n\sim a_n\)</span>, for sufficiently large <span class="math inline">\(n\)</span>, we have</p>
+<p><span class="math display">\[
+\frac{s_n}{a_n}&gt;\frac{1}{2},
+\]</span></p>
+<p>which implies</p>
+<p><span class="math display">\[
+\varepsilon s_n&gt;\frac{\varepsilon}{2}a_n.
+\]</span></p>
+<p>Thus,</p>
+<p><span class="math display">\[
+\begin{aligned}
+&amp;X_k^2\mathbf{1}_{[\varepsilon s_n&lt;|X_k|\leq a_n]}\\
+&amp;\leq X_k^2
+\mathbf{1}_{[\frac{\varepsilon}{2}a_n&lt;|X_k|\leq a_n]}\\
+&amp;=X_k^2\mathbf{1}_{[|X_k|\leq a_n]}
+-X_k^2\mathbf{1}_{[|X_k|\leq\frac{\varepsilon}{2}a_n]}.
+\end{aligned}
+\]</span></p>
+<p>By the second assumption, which holds for every <span class="math inline">\(t&gt;0\)</span>, taking <span class="math inline">\(t=1\)</span> and <span class="math inline">\(t=\varepsilon/2\)</span>, respectively, we have</p>
+<p><span class="math display">\[
+\begin{aligned}
+&amp;\frac{1}{a_n^2}\sum_{k=1}^n
+E\left(X_k^2\mathbf{1}_{[|X_k|\leq a_n]}\right)\\
+&amp;\quad-\frac{1}{a_n^2}\sum_{k=1}^n
+E\left(X_k^2\mathbf{1}_{[|X_k|\leq\frac{\varepsilon}{2}a_n]}\right)\\
+&amp;\to 1-1=0.
+\end{aligned}
+\]</span></p>
+<p>Consequently, by the squeeze theorem,</p>
+<p><span class="math display">\[
+\frac{1}{a_n^2}\sum_{k=1}^n
+E\left((X&#39;_{n,k})^2
+\mathbf{1}_{[|X&#39;_{n,k}|&gt;\varepsilon s_n]}\right)
+\to 0.
+\]</span></p>
+<p>Therefore,</p>
+<p><span class="math display">\[
+\begin{aligned}
+&amp;\frac{1}{s_n^2}\sum_{k=1}^n
+E\left((X&#39;_{n,k})^2
+\mathbf{1}_{[|X&#39;_{n,k}|&gt;\varepsilon s_n]}\right)\\
+&amp;=\frac{a_n^2}{s_n^2}\cdot
+\frac{1}{a_n^2}\sum_{k=1}^n
+E\left((X&#39;_{n,k})^2
+\mathbf{1}_{[|X&#39;_{n,k}|&gt;\varepsilon s_n]}\right)\\
+&amp;\to 0.
+\end{aligned}
+\]</span></p>
+<p>Hence the Lindeberg condition holds. By the Lindeberg-Feller CLT for triangular arrays (Exercise 1),</p>
+<p><span class="math display">\[
+\frac{S&#39;_n}{s_n}\Rightarrow N(0,1).
+\]</span></p>
+<p>Then we turn to the remainder term. Let</p>
+<p><span class="math display">\[
+R_{n,k}=X_k-X&#39;_{n,k}
+=X_k\mathbf{1}_{[|X_k|&gt;a_n]}.
+\]</span></p>
+<p>Observe that</p>
+<p><span class="math display">\[
+\left\{\sum_{k=1}^nR_{n,k}\neq 0\right\}
+\subseteq
+\bigcup_{k=1}^n\{R_{n,k}\neq 0\}.
+\]</span></p>
+<p>By the first assumption with <span class="math inline">\(t=1\)</span>,</p>
+<p><span class="math display">\[
+\begin{aligned}
+P\left(\sum_{k=1}^nR_{n,k}\neq 0\right)
+&amp;\leq\sum_{k=1}^nP(R_{n,k}\neq 0)\\
+&amp;=\sum_{k=1}^nP(|X_k|&gt;a_n)\\
+&amp;\to 0.
+\end{aligned}
+\]</span></p>
+<p>Thus, for any <span class="math inline">\(\varepsilon&gt;0\)</span>,</p>
+<p><span class="math display">\[
+\begin{aligned}
+P\left(
+\left|\frac{1}{a_n}\sum_{k=1}^nR_{n,k}\right|
+&gt;\varepsilon
+\right)
+&amp;\leq P\left(\sum_{k=1}^nR_{n,k}\neq 0\right)\\
+&amp;\to 0,
+\end{aligned}
+\]</span></p>
+<p>which means that</p>
+<p><span class="math display">\[
+\frac{1}{a_n}\sum_{k=1}^nR_{n,k}
+\xrightarrow{P}0.
+\]</span></p>
+<p>Finally, since <span class="math inline">\(s_n/a_n\to 1\)</span>, by Slutsky’s theorem,</p>
+<p><span class="math display">\[
+\begin{aligned}
+\frac{S_n}{a_n}
+&amp;=\frac{S&#39;_n}{a_n}
++\frac{1}{a_n}\sum_{k=1}^nR_{n,k}\\
+&amp;=\frac{S&#39;_n}{s_n}\cdot\frac{s_n}{a_n}
++\frac{1}{a_n}\sum_{k=1}^nR_{n,k}\\
+&amp;\Rightarrow N(0,1).
+\end{aligned}
+\]</span></p>
+<p><span class="math inline">\(\square\)</span></p>
+</div>
+<div id="ex-17-5" class="section level3 hasAnchor">
+<h3>Ex 17<a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#ex-17-5" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div class="problem">
+<ol style="list-style-type: lower-alpha">
+<li>Give an example of a random variable <span class="math inline">\(Y\)</span> such that <span class="math inline">\(E(Y)=0\)</span> and</li>
+</ol>
+<p><span class="math display">\[
+EY^2&lt;\infty,\qquad E|Y^{2+\delta}|=\infty,
+\]</span></p>
+<p>for all <span class="math inline">\(\delta&gt;0\)</span>. (This means finding a probability density.)</p>
+<ol start="2" style="list-style-type: lower-alpha">
+<li>Suppose <span class="math inline">\(\{Y_n,n\geq 1\}\)</span> are iid with <span class="math inline">\(EY_1=0\)</span>, and <span class="math inline">\(EY_1^2=\sigma^2&lt;\infty\)</span>. Suppose the common distribution is the distribution found in (a). Show that Lindeberg’s condition holds but Liapunov’s condition fails.</li>
+</ol>
+</div>
+<p><span class="math inline">\(\textbf{Answer:}\)</span></p>
+<div id="a-49" class="section level4 hasAnchor">
+<h4>(a)<a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#a-49" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<p>Let <span class="math inline">\(Y\)</span> be a random variable with probability density</p>
+<p><span class="math display">\[
+f(y)=
+\begin{cases}
+\displaystyle\frac{C}{|y|^3(\log|y|)^2}, &amp; |y|\geq e,\\
+0, &amp; |y|&lt;e,
+\end{cases}
+\]</span></p>
+<p>where</p>
+<p><span class="math display">\[
+C=\left(2\int_e^\infty\frac{1}{y^3(\log y)^2}\,dy\right)^{-1}.
+\]</span></p>
+<p>Such a normalizing constant exists since</p>
+<p><span class="math display">\[
+0&lt;\int_e^\infty\frac{1}{y^3(\log y)^2}\,dy
+\leq\int_e^\infty\frac{1}{y^3}\,dy
+&lt;\infty.
+\]</span></p>
+<p>By the symmetry of the density and making the substitution <span class="math inline">\(u=\log y\)</span>, we have</p>
+<p><span class="math display">\[
+\begin{aligned}
+E(Y^2)
+&amp;=\int_{-\infty}^{\infty}y^2f(y)\,dy\\
+&amp;=2C\int_e^\infty\frac{1}{y(\log y)^2}\,dy\\
+&amp;=2C\int_1^\infty\frac{1}{u^2}\,du\\
+&amp;=2C&lt;\infty.
+\end{aligned}
+\]</span></p>
+<p>Consequently, <span class="math inline">\(E|Y|&lt;\infty\)</span>, and by symmetry,</p>
+<p><span class="math display">\[
+E(Y)=0.
+\]</span></p>
+<p>On the other hand, for any <span class="math inline">\(\delta&gt;0\)</span>, making the same substitution <span class="math inline">\(u=\log y\)</span>, we have</p>
+<p><span class="math display">\[
+\begin{aligned}
+E|Y|^{2+\delta}
+&amp;=\int_{-\infty}^{\infty}|y|^{2+\delta}f(y)\,dy\\
+&amp;=2C\int_e^\infty
+\frac{y^{\delta-1}}{(\log y)^2}\,dy\\
+&amp;=2C\int_1^\infty\frac{e^{\delta u}}{u^2}\,du\\
+&amp;=\infty.
+\end{aligned}
+\]</span></p>
+<p>The last equality follows from the fact that</p>
+<p><span class="math display">\[
+\lim_{u\to\infty}\frac{e^{\delta u}}{u^2}
+=\infty
+\]</span></p>
+<p>for every <span class="math inline">\(\delta&gt;0\)</span>.</p>
+<p>Thus we have constructed a random variable <span class="math inline">\(Y\)</span> satisfying</p>
+<p><span class="math display">\[
+E(Y)=0,\qquad E(Y^2)&lt;\infty,\qquad
+E|Y|^{2+\delta}=\infty
+\]</span></p>
+<p>for every <span class="math inline">\(\delta&gt;0\)</span>.</p>
+</div>
+<div id="b-49" class="section level4 hasAnchor">
+<h4>(b)<a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#b-49" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<p>Denote</p>
+<p><span class="math display">\[
+S_n=\sum_{k=1}^nY_k,
+\qquad
+s_n^2=\sum_{k=1}^n\operatorname{Var}(Y_k)
+=n\sigma^2.
+\]</span></p>
+<p>Since <span class="math inline">\(\{Y_n\}\)</span> are iid with</p>
+<p><span class="math display">\[
+E(Y_1)=0,\qquad E(Y_1^2)=\sigma^2&lt;\infty,
+\]</span></p>
+<p>by the classical CLT, we already have</p>
+<p><span class="math display">\[
+\frac{S_n}{s_n}
+=\frac{S_n}{\sigma\sqrt{n}}
+\Rightarrow N(0,1).
+\]</span></p>
+<p>Further,</p>
+<p><span class="math display">\[
+\frac{\max_{1\leq k\leq n}\sigma_k^2}{s_n^2}
+=\frac{\sigma^2}{n\sigma^2}
+=\frac{1}{n}\to 0.
+\]</span></p>
+<p>Thus the Feller condition holds.</p>
+<p>By the converse of the Lindeberg-Feller CLT stated on page 316, the Lindeberg condition holds.</p>
+<p>On the other hand, by part (a), for every <span class="math inline">\(\delta&gt;0\)</span>,</p>
+<p><span class="math display">\[
+E|Y_k|^{2+\delta}=\infty.
+\]</span></p>
+<p>Consequently,</p>
+<p><span class="math display">\[
+\frac{1}{s_n^{2+\delta}}
+\sum_{k=1}^nE|Y_k|^{2+\delta}
+=\infty
+\]</span></p>
+<p>for every <span class="math inline">\(n\geq 1\)</span> and every <span class="math inline">\(\delta&gt;0\)</span>.</p>
+<p>Hence Liapunov’s condition fails.</p>
+<p><span class="math inline">\(\square\)</span></p>
+</div>
+</div>
+<div id="ex-34-3" class="section level3 hasAnchor">
+<h3>Ex 34<a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#ex-34-3" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div class="problem">
+<p>Suppose <span class="math inline">\(\{X_n,n\geq 1\}\)</span> are independent random variables and suppose <span class="math inline">\(X_n\)</span> has a <span class="math inline">\(N(0,\sigma_n^2)\)</span> distribution. Choose <span class="math inline">\(\sigma_n^2\)</span> so that <span class="math inline">\(\bigvee_{i=1}^n\sigma_i^2/s_n^2\not\to 0\)</span>. (Give an example of this.) Then</p>
+<p><span class="math display">\[
+S_n/s_n\stackrel{d}{=}N(0,1)
+\]</span></p>
+<p>and hence <span class="math inline">\(S_n/s_n\Rightarrow N(0,1)\)</span>. Conclusion: sums of independent random variables can be asymptotically normal even if the Lindeberg condition fails.</p>
+</div>
+<p><span class="math inline">\(\textbf{Answer:}\)</span></p>
+<p>Since <span class="math inline">\(X_n\sim N(0,\sigma_n^2)\)</span>, we have</p>
+<p><span class="math display">\[
+\frac{X_n}{\sigma_n}\sim N(0,1).
+\]</span></p>
+<p>Recall that the chf of a standard normal random variable <span class="math inline">\(N\)</span> is</p>
+<p><span class="math display">\[
+\varphi_N(t)=e^{-\frac{t^2}{2}}.
+\]</span></p>
+<p>Thus,</p>
+<p><span class="math display">\[
+\begin{aligned}
+\varphi_{X_n}(t)
+&amp;=\varphi_{\sigma_n N}(t)\\
+&amp;=\varphi_N(t\sigma_n)\\
+&amp;=e^{-\frac{(t\sigma_n)^2}{2}}.
+\end{aligned}
+\]</span></p>
+<p>Denote</p>
+<p><span class="math display">\[
+S_n=\sum_{k=1}^nX_k,
+\qquad
+s_n^2=\sum_{k=1}^n\sigma_k^2.
+\]</span></p>
+<p>By independence,</p>
+<p><span class="math display">\[
+\begin{aligned}
+\varphi_{S_n}(t)
+&amp;=\prod_{k=1}^n\varphi_{X_k}(t)\\
+&amp;=\prod_{k=1}^n
+\exp\left\{-\frac{(t\sigma_k)^2}{2}\right\}\\
+&amp;=\exp\left\{-\frac{t^2}{2}
+\sum_{k=1}^n\sigma_k^2\right\}.
+\end{aligned}
+\]</span></p>
+<p>Consequently,</p>
+<p><span class="math display">\[
+\begin{aligned}
+\varphi_{S_n/s_n}(t)
+&amp;=\varphi_{S_n}\left(\frac{t}{s_n}\right)\\
+&amp;=\exp\left\{-\frac{t^2}{2}
+\frac{\sum_{k=1}^n\sigma_k^2}{s_n^2}\right\}\\
+&amp;=\exp\left\{-\frac{t^2}{2}\right\}.
+\end{aligned}
+\]</span></p>
+<p>By the uniqueness of characteristic functions, for every <span class="math inline">\(n\geq 1\)</span>,</p>
+<p><span class="math display">\[
+\frac{S_n}{s_n}\stackrel{d}{=}N(0,1).
+\]</span></p>
+<p>Hence,</p>
+<p><span class="math display">\[
+\frac{S_n}{s_n}\Rightarrow N(0,1).
+\]</span></p>
+<p>Now we turn to the construction of <span class="math inline">\(\{\sigma_k^2\}\)</span> such that the Feller condition fails.</p>
+<p>Take</p>
+<p><span class="math display">\[
+\sigma_k^2=\frac{1}{2^k}.
+\]</span></p>
+<p>Then</p>
+<p><span class="math display">\[
+s_n^2=\sum_{k=1}^n\frac{1}{2^k}
+=1-\frac{1}{2^n}\to 1.
+\]</span></p>
+<p>However,</p>
+<p><span class="math display">\[
+\begin{aligned}
+\frac{\max_{1\leq k\leq n}\sigma_k^2}{s_n^2}
+&amp;=\frac{\frac{1}{2}}{1-\frac{1}{2^n}}\\
+&amp;\to\frac{1}{2}\neq 0.
+\end{aligned}
+\]</span></p>
+<p>Thus the Feller condition fails. Since the Lindeberg condition implies the Feller condition, by contraposition, the Lindeberg condition fails as well.</p>
+<p>Actually, as we have discussed in Exercise 4(b), for any sequence of nonnegative variances satisfying</p>
+<p><span class="math display">\[
+0&lt;\sum_{k=1}^{\infty}\sigma_k^2&lt;\infty,
+\]</span></p>
+<p>the Feller condition would fail.</p>
+<p>Indeed, choose a fixed <span class="math inline">\(j\)</span> such that <span class="math inline">\(\sigma_j^2&gt;0\)</span>. For all <span class="math inline">\(n\geq j\)</span>, we have</p>
+<p><span class="math display">\[
+\frac{\max_{1\leq k\leq n}\sigma_k^2}{s_n^2}
+\geq
+\frac{\sigma_j^2}{\sum_{k=1}^{\infty}\sigma_k^2}
+&gt;0.
+\]</span></p>
+<p>Therefore, sums of independent random variables can be asymptotically normal even if the Lindeberg condition fails.</p>
+<p><span class="math inline">\(\square\)</span></p>
+</div>
+<div id="ex-35-3" class="section level3 hasAnchor">
+<h3>Ex 35<a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#ex-35-3" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div class="problem">
+<p>Let <span class="math inline">\(\{X_n,n\geq 1\}\)</span> be independent random variables satisfying the Lindeberg condition so that <span class="math inline">\(\sum_{i=1}^nX_i\)</span> is asymptotically normal. As usual, set <span class="math inline">\(s_n^2=\operatorname{Var}(\sum_{i=1}^nX_i)\)</span>. Now define random variables <span class="math inline">\(\{\xi_n,n\geq 1\}\)</span> to be independent and independent of <span class="math inline">\(\{X_n\}\)</span> so that the distribution of <span class="math inline">\(\xi_n\)</span> is symmetric about 0 with</p>
+<p><span class="math display">\[
+P[\xi_n=0]=1-\frac{1}{n^2},
+\]</span></p>
+<p><span class="math display">\[
+P[|\xi_n|&gt;x]=\frac{1}{n^2}x^{-1},
+\qquad x&gt;1.
+\]</span></p>
+<p>Does the mean or variance of <span class="math inline">\(\xi_n\)</span> exist?</p>
+<p>Prove</p>
+<p><span class="math display">\[
+\sum_{i=1}^n\frac{(X_i+\xi_i)}{s_n}
+\Rightarrow N(0,1).
+\]</span></p>
+<p>Thus asymptotic normality is possible even when neither a mean nor a second moment exist.</p>
+</div>
+<p><span class="math inline">\(\textbf{Answer:}\)</span></p>
+<p>By the tail integration formula, we have</p>
+<p><span class="math display">\[
+\begin{aligned}
+E|\xi_n|
+&amp;=\int_0^\infty P(|\xi_n|&gt;x)\,dx\\
+&amp;\geq\int_1^\infty P(|\xi_n|&gt;x)\,dx\\
+&amp;=\frac{1}{n^2}\int_1^\infty\frac{1}{x}\,dx\\
+&amp;=\infty.
+\end{aligned}
+\]</span></p>
+<p>Recall that</p>
+<p><span class="math display">\[
+\xi_n=\xi_n^+-\xi_n^-,
+\qquad
+|\xi_n|=\xi_n^++\xi_n^-.
+\]</span></p>
+<p>Since the distribution of <span class="math inline">\(\xi_n\)</span> is symmetric about <span class="math inline">\(0\)</span>, we have</p>
+<p><span class="math display">\[
+E(\xi_n^+)=E(\xi_n^-).
+\]</span></p>
+<p>On the other hand,</p>
+<p><span class="math display">\[
+E|\xi_n|=E(\xi_n^+)+E(\xi_n^-)=\infty.
+\]</span></p>
+<p>Consequently,</p>
+<p><span class="math display">\[
+E(\xi_n^+)=E(\xi_n^-)=\infty.
+\]</span></p>
+<p>Thus <span class="math inline">\(E(\xi_n)\)</span> is undefined.</p>
+<p>Further, since <span class="math inline">\(L^2\subseteq L^1\)</span> on a probability space, we have</p>
+<p><span class="math display">\[
+E(\xi_n^2)=\infty.
+\]</span></p>
+<p>Therefore, neither the mean nor the variance of <span class="math inline">\(\xi_n\)</span> exists.</p>
+<p>Now we turn to the asymptotic normality.</p>
+<p>Since the Lindeberg condition holds for <span class="math inline">\(\{X_n\}\)</span>, the Feller condition also holds, i.e.,</p>
+<p><span class="math display">\[
+\frac{\max_{1\leq k\leq n}\sigma_k^2}{s_n^2}
+\to 0,
+\]</span></p>
+<p>where</p>
+<p><span class="math display">\[
+\sigma_k^2=\operatorname{Var}(X_k),
+\qquad
+s_n^2=\sum_{k=1}^n\sigma_k^2.
+\]</span></p>
+<p>We claim that <span class="math inline">\(s_n^2\to\infty\)</span>.</p>
+<p>Suppose <span class="math inline">\(s_n^2\not\to\infty\)</span>. Since <span class="math inline">\(\{s_n^2\}\)</span> is nondecreasing, it must be bounded.</p>
+<p>Then for any fixed <span class="math inline">\(k\)</span> and <span class="math inline">\(n\geq k\)</span>, we have</p>
+<p><span class="math display">\[
+0\leq\sigma_k^2
+\leq s_n^2\cdot
+\frac{\max_{1\leq j\leq n}\sigma_j^2}{s_n^2}
+\to 0.
+\]</span></p>
+<p>This implies that <span class="math inline">\(\sigma_k^2=0\)</span> for every <span class="math inline">\(k\)</span>, which means that all the <span class="math inline">\(X_k\)</span> are degenerate and the normalization by <span class="math inline">\(s_n\)</span> is undefined, a contradiction.</p>
+<p>Therefore,</p>
+<p><span class="math display">\[
+s_n^2\to\infty,
+\qquad s_n\to\infty.
+\]</span></p>
+<p>Consider</p>
+<p><span class="math display">\[
+P(\xi_n\neq 0)=\frac{1}{n^2}.
+\]</span></p>
+<p>Since</p>
+<p><span class="math display">\[
+\sum_{n=1}^\infty P(\xi_n\neq 0)
+=\sum_{n=1}^\infty\frac{1}{n^2}
+=\frac{\pi^2}{6}&lt;\infty,
+\]</span></p>
+<p>by the first Borel–Cantelli lemma,</p>
+<p><span class="math display">\[
+P([\xi_n\neq 0]\text{ i.o.})=0.
+\]</span></p>
+<p>Taking the complement, we have</p>
+<p><span class="math display">\[
+P\left(\liminf_{n\to\infty}[\xi_n=0]\right)=1.
+\]</span></p>
+<p>That is, for almost every <span class="math inline">\(\omega\in\Omega\)</span>, there exists a finite <span class="math inline">\(N(\omega)\)</span> such that</p>
+<p><span class="math display">\[
+\xi_n(\omega)=0,\qquad n\geq N(\omega).
+\]</span></p>
+<p>Consequently, for <span class="math inline">\(n\geq N(\omega)\)</span>,</p>
+<p><span class="math display">\[
+\begin{aligned}
+\left|\frac{1}{s_n}\sum_{i=1}^n\xi_i(\omega)\right|
+&amp;\leq\frac{1}{s_n}\sum_{i=1}^n|\xi_i(\omega)|\\
+&amp;=\frac{1}{s_n}\sum_{i=1}^{N(\omega)-1}|\xi_i(\omega)|\\
+&amp;\to 0,
+\end{aligned}
+\]</span></p>
+<p>since <span class="math inline">\(s_n\to\infty\)</span> and the numerator is finite almost surely.</p>
+<p>Thus,</p>
+<p><span class="math display">\[
+\frac{1}{s_n}\sum_{i=1}^n\xi_i
+\xrightarrow{\text{a.s.}}0,
+\]</span></p>
+<p>which implies</p>
+<p><span class="math display">\[
+\frac{1}{s_n}\sum_{i=1}^n\xi_i
+\xrightarrow{P}0.
+\]</span></p>
+<p>On the other hand, by the Lindeberg-Feller CLT,</p>
+<p><span class="math display">\[
+\frac{1}{s_n}\sum_{i=1}^nX_i
+\Rightarrow N(0,1).
+\]</span></p>
+<p>Finally, by Slutsky’s theorem,</p>
+<p><span class="math display">\[
+\begin{aligned}
+\frac{\sum_{i=1}^n(X_i+\xi_i)}{s_n}
+&amp;=\frac{\sum_{i=1}^nX_i}{s_n}
++\frac{\sum_{i=1}^n\xi_i}{s_n}\\
+&amp;\Rightarrow N(0,1).
+\end{aligned}
+\]</span></p>
+<p><span class="math inline">\(\square\)</span></p>
+<p><span class="math inline">\(\textbf{Note:}\)</span> In this exercise, the <span class="math inline">\(X_n\)</span> are implicitly assumed to be centered, as in Section 9.8. Otherwise, the general form of the conclusion should be</p>
+<p><span class="math display">\[
+\frac{\sum_{i=1}^n\left(X_i-E(X_i)+\xi_i\right)}{s_n}
+\Rightarrow N(0,1).
+\]</span></p>
+<p>Observe that we only center the <span class="math inline">\(X_i\)</span>, since <span class="math inline">\(E(\xi_i)\)</span> is undefined.</p>
+</div>
+<div id="ex-46-1" class="section level3 hasAnchor">
+<h3>Ex 46<a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#ex-46-1" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div class="problem">
+<p>Suppose <span class="math inline">\(\{X_n,n\geq 1\}\)</span> are independent gamma distributed random variables and that the shape parameter of <span class="math inline">\(X_n\)</span> is <span class="math inline">\(\alpha_n\)</span>. Give conditions on <span class="math inline">\(\{\alpha_n\}\)</span> which guarantee that the Lindeberg condition satisfied.</p>
+</div>
+<p><span class="math inline">\(\textbf{Answer:}\)</span></p>
+<p>For each <span class="math inline">\(X_k\sim\operatorname{Gamma}(\alpha_k,1)\)</span>, we have</p>
+<p><span class="math display">\[
+E(X_k)=\alpha_k,
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+E(X_k^2)=\alpha_k(\alpha_k+1)
+=\alpha_k^2+\alpha_k.
+\]</span></p>
+<p>Thus,</p>
+<p><span class="math display">\[
+\operatorname{Var}(X_k)=\alpha_k.
+\]</span></p>
+<p>By independence,</p>
+<p><span class="math display">\[
+s_n^2=\operatorname{Var}\left(\sum_{k=1}^nX_k\right)
+=\sum_{k=1}^n\alpha_k.
+\]</span></p>
+<p>The Lindeberg condition requires that for every <span class="math inline">\(\varepsilon&gt;0\)</span>,</p>
+<p><span class="math display">\[
+\frac{1}{s_n^2}\sum_{k=1}^n
+E\left((X_k-\alpha_k)^2
+\mathbf{1}_{[|X_k-\alpha_k|&gt;\varepsilon s_n]}\right)
+\to 0.
+\]</span></p>
+<p>Instead of calculating the above expression directly, we adopt the same argument as in Exercise 17(b).</p>
+<p>We claim that a necessary and sufficient condition for the Lindeberg condition to hold is</p>
+<p><span class="math display">\[
+\boxed{
+\frac{\max_{1\leq k\leq n}\alpha_k}
+{\sum_{k=1}^n\alpha_k}
+\to 0.
+}
+\]</span></p>
+<p>The necessity follows immediately from the fact that the Lindeberg condition implies the Feller condition.</p>
+<p>Now we prove the sufficiency.</p>
+<p>Suppose that</p>
+<p><span class="math display">\[
+\frac{\max_{1\leq k\leq n}\alpha_k}
+{\sum_{k=1}^n\alpha_k}
+\to 0.
+\]</span></p>
+<p>As we have discussed in Exercise 35, since</p>
+<p><span class="math display">\[
+0&lt;
+\frac{\alpha_1}{\sum_{k=1}^n\alpha_k}
+\leq
+\frac{\max_{1\leq k\leq n}\alpha_k}
+{\sum_{k=1}^n\alpha_k}
+\to 0,
+\]</span></p>
+<p>we necessarily have</p>
+<p><span class="math display">\[
+\sum_{k=1}^n\alpha_k\to\infty.
+\]</span></p>
+<p>On the other hand, by independence and the additive property of gamma distributions, we have</p>
+<p><span class="math display">\[
+\sum_{k=1}^nX_k
+\sim\operatorname{Gamma}
+\left(\sum_{k=1}^n\alpha_k,1\right).
+\]</span></p>
+<p>Recall from Exercise 15(ii) that if <span class="math inline">\(X_t\sim\operatorname{Gamma}(t,1)\)</span>, then</p>
+<p><span class="math display">\[
+\frac{X_t-t}{\sqrt{t}}
+\Rightarrow N(0,1)
+\]</span></p>
+<p>as <span class="math inline">\(t\to\infty\)</span>.</p>
+<p>Taking <span class="math inline">\(t=\sum_{k=1}^n\alpha_k\)</span>, we have</p>
+<p><span class="math display">\[
+\begin{aligned}
+\frac{\sum_{k=1}^n(X_k-\alpha_k)}{s_n}
+&amp;=
+\frac{\sum_{k=1}^nX_k-\sum_{k=1}^n\alpha_k}
+{\sqrt{\sum_{k=1}^n\alpha_k}}\\
+&amp;\Rightarrow N(0,1).
+\end{aligned}
+\]</span></p>
+<p>Further, the Feller condition holds by assumption, since</p>
+<p><span class="math display">\[
+\frac{\max_{1\leq k\leq n}\operatorname{Var}(X_k)}
+{s_n^2}
+=
+\frac{\max_{1\leq k\leq n}\alpha_k}
+{\sum_{k=1}^n\alpha_k}
+\to 0.
+\]</span></p>
+<p>Therefore, by the converse of the Lindeberg-Feller CLT stated on page 316, the Lindeberg condition holds.</p>
+<p>Hence the necessary and sufficient condition is</p>
+<p><span class="math display">\[
+\boxed{
+\frac{\max_{1\leq k\leq n}\alpha_k}
+{\sum_{k=1}^n\alpha_k}
+\to 0.
+}
+\]</span></p>
+<p><span class="math inline">\(\square\)</span></p>
+
 </div>
 </div>
 </div>
