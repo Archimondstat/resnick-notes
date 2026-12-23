@@ -6,7 +6,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <title>Chap 9, Characteristic Functions and the Central Limit Theorem | Notes on A Probability Path (Resnick)</title>
   <meta name="description" content="Chap 9, Characteristic Functions and the Central Limit Theorem | Notes on A Probability Path (Resnick)" />
-  <meta name="generator" content="bookdown 0.46 and GitBook 2.6.7" />
+  <meta name="generator" content="bookdown 0.42 and GitBook 2.6.7" />
 
   <meta property="og:title" content="Chap 9, Characteristic Functions and the Central Limit Theorem | Notes on A Probability Path (Resnick)" />
   <meta property="og:type" content="book" />
@@ -23,7 +23,7 @@
 <meta name="author" content="Zhanwen Peng" />
 
 
-<meta name="date" content="2026-12-22" />
+<meta name="date" content="2026-12-23" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -766,6 +766,7 @@
 <li class="chapter" data-level="" data-path="chap-9-characteristic-functions-and-the-central-limit-theorem.html"><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#ex-35-3"><i class="fa fa-check"></i>Ex 35</a></li>
 <li class="chapter" data-level="" data-path="chap-9-characteristic-functions-and-the-central-limit-theorem.html"><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#ex-46-1"><i class="fa fa-check"></i>Ex 46</a></li>
 <li class="chapter" data-level="" data-path="chap-9-characteristic-functions-and-the-central-limit-theorem.html"><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#ex-19-5"><i class="fa fa-check"></i>Ex 19</a></li>
+<li class="chapter" data-level="" data-path="chap-9-characteristic-functions-and-the-central-limit-theorem.html"><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#ex-43-1"><i class="fa fa-check"></i>Ex 43</a></li>
 </ul></li>
 </ul></li>
 </ul>
@@ -8048,6 +8049,176 @@ over <span class="math inline">\(1\leq k\leq n\)</span> for sufficiently large <
 \frac{\sum_{k=1}^n(e_k-\mu_k)}
 {\sqrt{\sum_{k=1}^n\mu_k^2}}
 \Rightarrow N(0,1).
+\]</span></p>
+</div>
+<div id="ex-43-1" class="section level3 hasAnchor">
+<h3>Ex 43<a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#ex-43-1" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div class="problem">
+<p>Suppose <span class="math inline">\(\{X_n,n\geq 1\}\)</span> are independent random variables, satisfying</p>
+<p><span class="math display">\[
+E(X_n)=0,\qquad \operatorname{Var}(X_n)=\sigma_n^2&lt;\infty.
+\]</span></p>
+<p>Set <span class="math inline">\(s_n^2=\sum_{i=1}^n\sigma_i^2\)</span>. Assume</p>
+<ol style="list-style-type: lower-alpha">
+<li><p><span class="math inline">\(S_n/s_n\Rightarrow N(0,1)\)</span>,</p></li>
+<li><p><span class="math inline">\(\sigma_n/s_n\to p\)</span>.</p></li>
+</ol>
+<p>Prove <span class="math inline">\(X_n/s_n\Rightarrow N(0,p^2)\)</span>. (Hint: Assume as known a theorem of Cramér and Lévy which says that if <span class="math inline">\(X,Y\)</span> are independent and the sum <span class="math inline">\(X+Y\)</span> is normally distribute, then each of <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> is normally distributed.)</p>
+</div>
+<p><span class="math inline">\(\textbf{Answer:}\)</span></p>
+<p>Since we have</p>
+<p><span class="math display">\[
+\frac{S_n}{s_n}\Rightarrow N(0,1),
+\]</span></p>
+<p>we have that</p>
+<p><span class="math display">\[
+\frac{X_n}{s_n}+\frac{S_{n-1}}{s_n}
+\Rightarrow N(0,1).
+\]</span></p>
+<p>Then how will <span class="math inline">\(S_{n-1}/s_n\)</span> converge?</p>
+<p>Note that</p>
+<p><span class="math display">\[
+\frac{S_{n-1}}{s_n}
+=
+\frac{S_{n-1}}{s_{n-1}}
+\cdot\frac{s_{n-1}}{s_n}.
+\]</span></p>
+<p>Consider</p>
+<p><span class="math display">\[
+\frac{s_{n-1}^2}{s_n^2}
+=
+1-\frac{\sigma_n^2}{s_n^2}
+\longrightarrow 1-p^2.
+\]</span></p>
+<p>Hence,</p>
+<p><span class="math display">\[
+\frac{s_{n-1}}{s_n}
+\longrightarrow\sqrt{1-p^2}.
+\]</span></p>
+<p>Therefore, by assumption (a) and Slutsky’s theorem,</p>
+<p><span class="math display">\[
+\frac{S_{n-1}}{s_n}
+=
+\frac{S_{n-1}}{s_{n-1}}
+\cdot\frac{s_{n-1}}{s_n}
+\Rightarrow N(0,1-p^2).
+\]</span></p>
+<p>What is left is to discuss how <span class="math inline">\(X_n/s_n\)</span> will converge.</p>
+<p>Since</p>
+<p><span class="math display">\[
+E\left[\left(\frac{X_n}{s_n}\right)^2\right]
+=
+\frac{\sigma_n^2}{s_n^2}\leq 1,
+\]</span></p>
+<p>by Chebyshev’s inequality, for any <span class="math inline">\(M&gt;0\)</span>,</p>
+<p><span class="math display">\[
+\begin{aligned}
+\sup_n P\left(\left|\frac{X_n}{s_n}\right|&gt;M\right)
+&amp;\leq
+\frac{1}{M^2}
+\sup_n E\left[\left(\frac{X_n}{s_n}\right)^2\right]\\
+&amp;\leq\frac{1}{M^2}
+\longrightarrow0
+\end{aligned}
+\]</span></p>
+<p>as <span class="math inline">\(M\to\infty\)</span>.</p>
+<p>Hence the family of distributions of <span class="math inline">\(\{X_n/s_n\}\)</span> is tight
+and thus relatively compact.</p>
+<p>Therefore, for any subsequence <span class="math inline">\(\{n_k\}\)</span>, there exists a further
+subsequence <span class="math inline">\(\{n_{k_j}\}\)</span> and a proper random variable <span class="math inline">\(Z\)</span> such that</p>
+<p><span class="math display">\[
+\frac{X_{n_{k_j}}}{s_{n_{k_j}}}\Rightarrow Z.
+\]</span></p>
+<p>For simplicity, denote <span class="math inline">\(n_{k_j}\)</span> by <span class="math inline">\(m_j\)</span>. Note that at this stage
+the distribution of <span class="math inline">\(Z\)</span> may depend on the choice of <span class="math inline">\(\{m_j\}\)</span>.</p>
+<p>We also have</p>
+<p><span class="math display">\[
+\frac{S_{m_j-1}}{s_{m_j}}
+\Rightarrow N(0,1-p^2).
+\]</span></p>
+<p>Since <span class="math inline">\(\{X_n\}\)</span> are independent, for each <span class="math inline">\(j\)</span>, <span class="math inline">\(X_{m_j}\)</span> and
+<span class="math inline">\(S_{m_j-1}\)</span> are independent.</p>
+<p>Let <span class="math inline">\(Y\sim N(0,1-p^2)\)</span> be independent of <span class="math inline">\(Z\)</span>. Then, considering
+the joint chf, we have</p>
+<p><span class="math display">\[
+\begin{aligned}
+&amp;E\left[
+\exp\left\{
+iu\frac{X_{m_j}}{s_{m_j}}
++iv\frac{S_{m_j-1}}{s_{m_j}}
+\right\}
+\right]\\
+&amp;=
+E\left[
+\exp\left\{iu\frac{X_{m_j}}{s_{m_j}}\right\}
+\right]
+E\left[
+\exp\left\{iv\frac{S_{m_j-1}}{s_{m_j}}\right\}
+\right]\\
+&amp;\longrightarrow
+\phi_Z(u)\phi_Y(v)\\
+&amp;=\phi_{(Z,Y)}(u,v).
+\end{aligned}
+\]</span></p>
+<p>Hence, by the continuity theorem,</p>
+<p><span class="math display">\[
+\left(
+\frac{X_{m_j}}{s_{m_j}},
+\frac{S_{m_j-1}}{s_{m_j}}
+\right)
+\Rightarrow (Z,Y).
+\]</span></p>
+<p>Then, considering the continuous mapping <span class="math inline">\(g(x,y)=x+y\)</span>, we have</p>
+<p><span class="math display">\[
+g\left(
+\frac{X_{m_j}}{s_{m_j}},
+\frac{S_{m_j-1}}{s_{m_j}}
+\right)
+\Rightarrow Z+Y.
+\]</span></p>
+<p>However, by assumption (a),</p>
+<p><span class="math display">\[
+g\left(
+\frac{X_{m_j}}{s_{m_j}},
+\frac{S_{m_j-1}}{s_{m_j}}
+\right)
+=
+\frac{S_{m_j}}{s_{m_j}}
+\Rightarrow N(0,1).
+\]</span></p>
+<p>By uniqueness of the weak limit,</p>
+<p><span class="math display">\[
+Z+Y\sim N(0,1).
+\]</span></p>
+<p>Since <span class="math inline">\(Z\)</span> and <span class="math inline">\(Y\)</span> are independent, by the theorem of Cramér
+and Lévy mentioned in the hint, <span class="math inline">\(Z\)</span> must also be normally
+distributed.</p>
+<p>Furthermore,</p>
+<p><span class="math display">\[
+E(Z)=E(Z+Y)-E(Y)=0,
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+\begin{aligned}
+\operatorname{Var}(Z)
+&amp;=\operatorname{Var}(Z+Y)-\operatorname{Var}(Y)\\
+&amp;=1-(1-p^2)\\
+&amp;=p^2.
+\end{aligned}
+\]</span></p>
+<p>Therefore,</p>
+<p><span class="math display">\[
+Z\sim N(0,p^2).
+\]</span></p>
+<p>We now see that the distribution of <span class="math inline">\(Z\)</span> is independent of
+the choice of the subsequence <span class="math inline">\(\{m_j\}\)</span>.</p>
+<p>Since every subsequence of <span class="math inline">\(\{X_n/s_n\}\)</span> admits a further
+subsequence converging in distribution to <span class="math inline">\(N(0,p^2)\)</span>, by the
+subsequence principle,</p>
+<p><span class="math display">\[
+\boxed{
+\frac{X_n}{s_n}\Rightarrow N(0,p^2).
+}
 \]</span></p>
 
 </div>

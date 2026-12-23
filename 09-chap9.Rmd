@@ -9531,3 +9531,224 @@ By the continuity theorem,
 \Rightarrow N(0,1).
 \]
 
+### Ex 43
+
+::: problem
+
+Suppose $\{X_n,n\geq 1\}$ are independent random variables, satisfying
+
+\[
+E(X_n)=0,\qquad \operatorname{Var}(X_n)=\sigma_n^2<\infty.
+\]
+
+Set $s_n^2=\sum_{i=1}^n\sigma_i^2$. Assume
+
+(a) $S_n/s_n\Rightarrow N(0,1)$,
+
+(b) $\sigma_n/s_n\to p$.
+
+Prove $X_n/s_n\Rightarrow N(0,p^2)$. (Hint: Assume as known a theorem of Cramér and Lévy which says that if $X,Y$ are independent and the sum $X+Y$ is normally distribute, then each of $X$ and $Y$ is normally distributed.)
+
+:::
+
+$\textbf{Answer:}$
+
+Since we have
+
+\[
+\frac{S_n}{s_n}\Rightarrow N(0,1),
+\]
+
+we have that
+
+\[
+\frac{X_n}{s_n}+\frac{S_{n-1}}{s_n}
+\Rightarrow N(0,1).
+\]
+
+Then how will $S_{n-1}/s_n$ converge?
+
+Note that
+
+\[
+\frac{S_{n-1}}{s_n}
+=
+\frac{S_{n-1}}{s_{n-1}}
+\cdot\frac{s_{n-1}}{s_n}.
+\]
+
+Consider
+
+\[
+\frac{s_{n-1}^2}{s_n^2}
+=
+1-\frac{\sigma_n^2}{s_n^2}
+\longrightarrow 1-p^2.
+\]
+
+Hence,
+
+\[
+\frac{s_{n-1}}{s_n}
+\longrightarrow\sqrt{1-p^2}.
+\]
+
+Therefore, by assumption (a) and Slutsky's theorem,
+
+\[
+\frac{S_{n-1}}{s_n}
+=
+\frac{S_{n-1}}{s_{n-1}}
+\cdot\frac{s_{n-1}}{s_n}
+\Rightarrow N(0,1-p^2).
+\]
+
+What is left is to discuss how $X_n/s_n$ will converge.
+
+Since
+
+\[
+E\left[\left(\frac{X_n}{s_n}\right)^2\right]
+=
+\frac{\sigma_n^2}{s_n^2}\leq 1,
+\]
+
+by Chebyshev's inequality, for any $M>0$,
+
+\[
+\begin{aligned}
+\sup_n P\left(\left|\frac{X_n}{s_n}\right|>M\right)
+&\leq
+\frac{1}{M^2}
+\sup_n E\left[\left(\frac{X_n}{s_n}\right)^2\right]\\
+&\leq\frac{1}{M^2}
+\longrightarrow0
+\end{aligned}
+\]
+
+as $M\to\infty$.
+
+Hence the family of distributions of $\{X_n/s_n\}$ is tight
+and thus relatively compact.
+
+Therefore, for any subsequence $\{n_k\}$, there exists a further
+subsequence $\{n_{k_j}\}$ and a proper random variable $Z$ such that
+
+\[
+\frac{X_{n_{k_j}}}{s_{n_{k_j}}}\Rightarrow Z.
+\]
+
+For simplicity, denote $n_{k_j}$ by $m_j$. Note that at this stage
+the distribution of $Z$ may depend on the choice of $\{m_j\}$.
+
+We also have
+
+\[
+\frac{S_{m_j-1}}{s_{m_j}}
+\Rightarrow N(0,1-p^2).
+\]
+
+Since $\{X_n\}$ are independent, for each $j$, $X_{m_j}$ and
+$S_{m_j-1}$ are independent.
+
+Let $Y\sim N(0,1-p^2)$ be independent of $Z$. Then, considering
+the joint chf, we have
+
+\[
+\begin{aligned}
+&E\left[
+\exp\left\{
+iu\frac{X_{m_j}}{s_{m_j}}
++iv\frac{S_{m_j-1}}{s_{m_j}}
+\right\}
+\right]\\
+&=
+E\left[
+\exp\left\{iu\frac{X_{m_j}}{s_{m_j}}\right\}
+\right]
+E\left[
+\exp\left\{iv\frac{S_{m_j-1}}{s_{m_j}}\right\}
+\right]\\
+&\longrightarrow
+\phi_Z(u)\phi_Y(v)\\
+&=\phi_{(Z,Y)}(u,v).
+\end{aligned}
+\]
+
+Hence, by the continuity theorem,
+
+\[
+\left(
+\frac{X_{m_j}}{s_{m_j}},
+\frac{S_{m_j-1}}{s_{m_j}}
+\right)
+\Rightarrow (Z,Y).
+\]
+
+Then, considering the continuous mapping $g(x,y)=x+y$, we have
+
+\[
+g\left(
+\frac{X_{m_j}}{s_{m_j}},
+\frac{S_{m_j-1}}{s_{m_j}}
+\right)
+\Rightarrow Z+Y.
+\]
+
+However, by assumption (a),
+
+\[
+g\left(
+\frac{X_{m_j}}{s_{m_j}},
+\frac{S_{m_j-1}}{s_{m_j}}
+\right)
+=
+\frac{S_{m_j}}{s_{m_j}}
+\Rightarrow N(0,1).
+\]
+
+By uniqueness of the weak limit,
+
+\[
+Z+Y\sim N(0,1).
+\]
+
+Since $Z$ and $Y$ are independent, by the theorem of Cramér
+and Lévy mentioned in the hint, $Z$ must also be normally
+distributed.
+
+Furthermore,
+
+\[
+E(Z)=E(Z+Y)-E(Y)=0,
+\]
+
+and
+
+\[
+\begin{aligned}
+\operatorname{Var}(Z)
+&=\operatorname{Var}(Z+Y)-\operatorname{Var}(Y)\\
+&=1-(1-p^2)\\
+&=p^2.
+\end{aligned}
+\]
+
+Therefore,
+
+\[
+Z\sim N(0,p^2).
+\]
+
+We now see that the distribution of $Z$ is independent of
+the choice of the subsequence $\{m_j\}$.
+
+Since every subsequence of $\{X_n/s_n\}$ admits a further
+subsequence converging in distribution to $N(0,p^2)$, by the
+subsequence principle,
+
+\[
+\boxed{
+\frac{X_n}{s_n}\Rightarrow N(0,p^2).
+}
+\]
