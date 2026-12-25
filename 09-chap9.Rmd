@@ -9752,3 +9752,1041 @@ subsequence principle,
 \frac{X_n}{s_n}\Rightarrow N(0,p^2).
 }
 \]
+
+### Ex 7
+
+::: problem
+
+Suppose $\{X_n,n\geq 1\}$ are iid with common density
+
+\[
+f(x)=|x|^{-3},\qquad |x|>1.
+\]
+
+(a) Check that $E(X_1)=0$ but $E(X_n^2)=\infty$.
+
+(b) Despite the alarming news in (a), we still have
+
+\[
+\frac{S_n}{\sqrt{n\log n}}\Rightarrow N(0,1).
+\]
+
+Hint: Define
+
+\[
+Y_n=X_n1_{[|X_n|\leq\sqrt n]}
+\]
+
+and check Liapunov's condition for $\{Y_n\}$ for $\delta=1$. Then show
+
+\[
+\sum_n P[X_n\neq Y_n]<\infty.
+\]
+
+(c) It turns out that for iid random variables $\{X_n\}$ with $E(X_n)=0$, the necessary and sufficient condition for the CLT is that
+
+\[
+\lim_{t\to\infty}\frac{U(tx)}{U(t)}=1,
+\]
+
+where
+
+\[
+U(t):=E(X_1^21_{[|X_1|\leq t]}).
+\]
+
+Check this condition for the example in part (a).
+
+:::
+
+$\textbf{Answer:}$
+
+#### (a)
+
+Firstly, we check that
+
+\[
+\begin{aligned}
+\int_{-\infty}^{\infty}f(x)\,dx
+&=2\int_1^\infty\frac1{x^3}\,dx\\
+&=2\left[-\frac{1}{2x^2}\right]_1^\infty\\
+&=1.
+\end{aligned}
+\]
+
+Furthermore,
+
+\[
+E(|X_1|)
+=2\int_1^\infty\frac1{x^2}\,dx
+=2<\infty.
+\]
+
+Hence, by symmetry,
+
+\[
+E(X_1)=0.
+\]
+
+However,
+
+\[
+\begin{aligned}
+E(X_n^2)
+&=2\int_1^\infty x^2\frac1{x^3}\,dx\\
+&=2\int_1^\infty\frac1x\,dx\\
+&=\infty.
+\end{aligned}
+\]
+
+#### (b)
+
+Define
+
+\[
+Y_n=X_n1_{[|X_n|\leq\sqrt n]}.
+\]
+
+By symmetry, we still have $E(Y_n)=0$, and
+
+\[
+\begin{aligned}
+E(Y_n^2)
+&=E(X_n^21_{[|X_n|\leq\sqrt n]})\\
+&=2\int_1^{\sqrt n}\frac1x\,dx\\
+&=2\log\sqrt n\\
+&=\log n\\
+&=\operatorname{Var}(Y_n).
+\end{aligned}
+\]
+
+Firstly, we investigate Liapunov's condition for $\delta=1$.
+
+Note that
+
+\[
+\begin{aligned}
+E(|Y_n|^3)
+&=2\int_1^{\sqrt n}x^3\frac1{x^3}\,dx\\
+&=2(\sqrt n-1).
+\end{aligned}
+\]
+
+Therefore,
+
+\[
+\sum_{k=1}^n E(|Y_k|^3)
+=2\sum_{k=1}^n(\sqrt k-1).
+\]
+
+Denote
+
+\[
+s_n^2
+=\sum_{k=1}^n\operatorname{Var}(Y_k)
+=\sum_{k=1}^n\log k
+=\log(n!).
+\]
+
+Hence,
+
+\[
+s_n^3=(\log(n!))^{3/2}.
+\]
+
+For $\sum_{k=1}^n\sqrt k$, we have
+
+\[
+\int_1^n x^{1/2}\,dx
+\leq\sum_{k=1}^n\sqrt k
+\leq\int_1^n x^{1/2}\,dx+\sqrt n.
+\]
+
+That is,
+
+\[
+\frac23(n^{3/2}-1)
+\leq\sum_{k=1}^n\sqrt k
+\leq\frac23(n^{3/2}-1)+\sqrt n.
+\]
+
+Consequently,
+
+\[
+\sum_{k=1}^n\sqrt k\sim\frac23n^{3/2},
+\]
+
+and thus
+
+\[
+2\sum_{k=1}^n(\sqrt k-1)
+\sim\frac43n^{3/2}.
+\]
+
+Using Stirling's formula,
+
+\[
+\log(n!)=n\log n-n+O(\log n)\sim n\log n.
+\]
+
+Therefore,
+
+\[
+\begin{aligned}
+\frac{\sum_{k=1}^nE(|Y_k|^3)}{s_n^3}
+&=
+\frac{2\sum_{k=1}^n(\sqrt k-1)}
+{(\log(n!))^{3/2}}\\
+&\sim
+\frac{\frac43n^{3/2}}{(n\log n)^{3/2}}\\
+&=\frac4{3(\log n)^{3/2}}\\
+&\longrightarrow0.
+\end{aligned}
+\]
+
+Since $\{Y_n\}$ are independent, by Liapunov's CLT,
+
+\[
+\frac{\sum_{k=1}^nY_k}{\sqrt{\log(n!)}}
+\Rightarrow N(0,1).
+\]
+
+Furthermore, since $\log(n!)\sim n\log n$, by Slutsky's theorem,
+
+\[
+\begin{aligned}
+\frac{\sum_{k=1}^nY_k}{\sqrt{n\log n}}
+&=
+\frac{\sum_{k=1}^nY_k}{\sqrt{\log(n!)}}
+\cdot
+\sqrt{\frac{\log(n!)}{n\log n}}\\
+&\Rightarrow N(0,1).
+\end{aligned}
+\]
+
+Then we should note that
+
+\[
+\begin{aligned}
+\sum_{n=1}^\infty P(X_n\neq Y_n)
+&=\sum_{n=1}^\infty P(|X_n|>\sqrt n)\\
+&=\sum_{n=1}^\infty 2\int_{\sqrt n}^\infty
+\frac1{x^3}\,dx\\
+&=\sum_{n=1}^\infty\frac1n\\
+&=\infty.
+\end{aligned}
+\]
+
+Hence the last assertion in the hint is false.
+
+Instead, we shall consider the remainder
+
+\[
+R_k=X_k-Y_k=X_k1_{[|X_k|>\sqrt k]}.
+\]
+
+Note that
+
+\[
+\begin{aligned}
+E(|R_k|)
+&=E(|X_k|1_{[|X_k|>\sqrt k]})\\
+&=2\int_{\sqrt k}^\infty\frac1{x^2}\,dx\\
+&=\frac2{\sqrt k}.
+\end{aligned}
+\]
+
+Therefore, for any $\varepsilon>0$, by Markov's inequality
+and the triangle inequality,
+
+\[
+\begin{aligned}
+&P\left(
+\left|\frac{\sum_{k=1}^nR_k}{\sqrt{n\log n}}\right|
+>\varepsilon
+\right)\\
+&\leq
+\frac1{\varepsilon}
+E\left(
+\left|\frac{\sum_{k=1}^nR_k}{\sqrt{n\log n}}\right|
+\right)\\
+&\leq
+\frac1{\varepsilon\sqrt{n\log n}}
+E\left(\sum_{k=1}^n|R_k|\right)\\
+&=
+\frac2{\varepsilon}
+\frac{\sum_{k=1}^n\frac1{\sqrt k}}{\sqrt{n\log n}}\\
+&\sim
+\frac2{\varepsilon}
+\frac{2\sqrt n}{\sqrt{n\log n}}\\
+&=\frac4{\varepsilon\sqrt{\log n}}\\
+&\longrightarrow0,
+\end{aligned}
+\]
+
+where we used the fact that
+
+\[
+\sum_{k=1}^n\frac1{\sqrt k}\sim2\sqrt n.
+\]
+
+Hence,
+
+\[
+\frac{\sum_{k=1}^nR_k}{\sqrt{n\log n}}
+\xrightarrow{P}0.
+\]
+
+Finally, by Slutsky's theorem,
+
+\[
+\begin{aligned}
+\frac{S_n}{\sqrt{n\log n}}
+&=
+\frac{\sum_{k=1}^nY_k}{\sqrt{n\log n}}
++
+\frac{\sum_{k=1}^nR_k}{\sqrt{n\log n}}\\
+&\Rightarrow N(0,1).
+\end{aligned}
+\]
+
+#### (c)
+
+For $t>1$, we have
+
+\[
+\begin{aligned}
+U(t)
+&=E(X_1^21_{[|X_1|\leq t]})\\
+&=2\int_1^t x^2\frac1{x^3}\,dx\\
+&=2\int_1^t\frac1x\,dx\\
+&=2\log t.
+\end{aligned}
+\]
+
+For any fixed $x>0$, when $t$ is sufficiently large,
+we have both $t>1$ and $tx>1$.
+
+Therefore,
+
+\[
+\begin{aligned}
+\frac{U(tx)}{U(t)}
+&=\frac{\log(tx)}{\log t}\\
+&=\frac{\log t+\log x}{\log t}\\
+&=1+\frac{\log x}{\log t}\\
+&\longrightarrow1
+\end{aligned}
+\]
+
+as $t\to\infty$.
+
+Hence the condition is satisfied.
+
+#### **Extra exercise**
+
+Prove the general assertion in part (c).
+
+Suppose $\{X_n,n\geq1\}$ are iid non-degenerate random variables with $E(X_1)=0$. Denote
+
+\[
+S_n=\sum_{k=1}^n X_k
+\]
+
+and
+
+\[
+U(t)=E(X_1^2 1_{[|X_1|\leq t]}).
+\]
+
+Show that the following two statements are equivalent.
+
+(i) There exists a sequence of positive constants $\{a_n\}$ with $a_n\to\infty$ such that
+
+\[
+\frac{S_n}{a_n}\Rightarrow N(0,1).
+\]
+
+(ii) For every $x>0$,
+
+\[
+\lim_{t\to\infty}\frac{U(tx)}{U(t)}=1.
+\]
+
+$\textbf{Answer:}$
+
+#### Sufficiency $(ii)\Rightarrow(i)$
+
+##### Construction of the triangular array
+
+Suppose that for every $x>0$,
+
+\[
+\lim_{t\to\infty}\frac{U(tx)}{U(t)}=1.
+\]
+
+Our task is to construct a sequence $\{a_n\}$ such that
+
+\[
+\frac{S_n}{a_n}\Rightarrow N(0,1).
+\]
+
+Firstly, suppose we already have a sequence $a_n\to\infty$. Then we can construct a triangular array by letting
+
+\[
+Y_{n,k}=X_k1_{[|X_k|\leq a_n]},
+\qquad 1\leq k\leq n.
+\]
+
+Note that we only assume $E(X_k)=0$, and the distribution of $X_k$ may not be symmetric. Therefore, we may not generally have $E(Y_{n,k})=0$.
+
+Denote
+
+\[
+\mu_n=E(Y_{n,k}).
+\]
+
+Then we have
+
+\[
+\begin{aligned}
+\frac{\operatorname{Var}(Y_{n,k})}{U(a_n)}
+&=\frac{E(Y_{n,k}^2)-\mu_n^2}{U(a_n)}\\
+&=1-
+\frac{(E(X_k1_{[|X_k|\leq a_n]}))^2}
+{E(X_k^21_{[|X_k|\leq a_n]})}.
+\end{aligned}
+\]
+
+Since
+
+\[
+|X_k1_{[|X_k|\leq a_n]}|
+\leq |X_k|\in L^1
+\]
+
+and
+
+\[
+X_k1_{[|X_k|\leq a_n]}
+\xrightarrow{a.s.}X_k,
+\]
+
+by DCT,
+
+\[
+\mu_n
+=E(X_k1_{[|X_k|\leq a_n]})
+\to E(X_k)=0.
+\]
+
+For the denominator, regardless of whether $E(X_k^2)$ is finite, $U(t)$ is non-decreasing. Since $X_k$ is non-degenerate, there exists $t_0>0$ such that
+
+\[
+U(t_0)>0.
+\]
+
+Therefore, for sufficiently large $n$,
+
+\[
+U(a_n)\geq U(t_0)>0.
+\]
+
+Consequently,
+
+\[
+\frac{\operatorname{Var}(Y_{n,k})}{U(a_n)}
+\to1.
+\]
+
+That is, assuming only that $a_n\to\infty$, we can use $U(a_n)$ to approximate $\operatorname{Var}(Y_{n,k})$.
+
+##### Construction of the normalizing sequence
+
+Note that $\{Y_{n,k},1\leq k\leq n\}$ are iid for each fixed $n$. Denote
+
+\[
+s_n^2
+=\sum_{k=1}^n\operatorname{Var}(Y_{n,k})
+=n\operatorname{Var}(Y_{n,1}).
+\]
+
+Since we want to apply the Lindeberg-Feller CLT to the triangular array and eventually obtain a CLT for $S_n/a_n$, it would be convenient to construct $\{a_n\}$ such that
+
+\[
+\frac{s_n}{a_n}\to1.
+\]
+
+We have already established that
+
+\[
+\frac{s_n^2}{nU(a_n)}
+=\frac{\operatorname{Var}(Y_{n,1})}{U(a_n)}
+\to1.
+\]
+
+Therefore, we want
+
+\[
+\frac{a_n^2}{nU(a_n)}\to1,
+\]
+
+or equivalently,
+
+\[
+\frac{a_n^2}{U(a_n)}\sim n.
+\]
+
+Consider the function
+
+\[
+h(t)=\frac{t^2}{U(t)},
+\qquad t\geq t_0.
+\]
+
+Note that
+
+\[
+\frac{1}{h(t)}
+=\frac{U(t)}{t^2}
+=E\left(
+\frac{X_1^2}{t^2}1_{[|X_1|\leq t]}
+\right).
+\]
+
+Since
+
+\[
+0\leq
+\frac{X_1^2}{t^2}1_{[|X_1|\leq t]}
+\leq1
+\]
+
+and
+
+\[
+\frac{X_1^2}{t^2}1_{[|X_1|\leq t]}
+\xrightarrow{a.s.}0,
+\]
+
+by DCT,
+
+\[
+\frac{1}{h(t)}\to0,
+\]
+
+which means that
+
+\[
+h(t)\to\infty.
+\]
+
+Further, $U(t)$ is right-continuous and non-decreasing, so it can only have upward jumps. Consequently, $h(t)$ is right-continuous and can only have downward jumps. That is, for $t>t_0$,
+
+\[
+h(t-)
+=\frac{t^2}{U(t-)}
+\geq\frac{t^2}{U(t)}
+=h(t).
+\]
+
+Although $h(t)$ may not be monotone, these properties allow us to define
+
+\[
+A_n=\{t\geq t_0:h(t)\geq n\}
+\]
+
+and
+
+\[
+\begin{aligned}
+a_n
+&=\inf A_n\\
+&=\inf\{t\geq t_0:t^2\geq nU(t)\}.
+\end{aligned}
+\]
+
+We need to check the following three properties.
+
+**(1) $a_n<\infty$.**
+
+Since $h(t)\to\infty$, for every $n\geq1$, there exists $t\geq t_0$ such that $h(t)\geq n$.
+
+Therefore, $A_n$ is nonempty and $a_n<\infty$.
+
+**(2) $a_n\to\infty$.**
+
+For every $t\in A_n$, by the non-decreasing property of $U(t)$,
+
+\[
+t^2\geq nU(t)\geq nU(t_0).
+\]
+
+Taking the infimum over $A_n$, we have
+
+\[
+a_n\geq\sqrt{nU(t_0)}\to\infty.
+\]
+
+**(3) $h(a_n)=n$ for sufficiently large $n$.**
+
+Fix $n$. By the definition of infimum, for every $j\geq1$, there exists $t_j\in A_n$ such that
+
+\[
+a_n\leq t_j<a_n+\frac1j.
+\]
+
+Since $h(t_j)\geq n$, by the right-continuity of $h$,
+
+\[
+h(a_n)=\lim_{j\to\infty}h(t_j)\geq n.
+\]
+
+On the other hand, since $a_n\to\infty$, for sufficiently large $n$, we have $a_n>t_0$.
+
+For every $t\in[t_0,a_n)$, we must have
+
+\[
+h(t)<n,
+\]
+
+otherwise $a_n$ would not be the infimum of $A_n$.
+
+Letting $t\uparrow a_n$, we obtain
+
+\[
+h(a_n-)\leq n.
+\]
+
+Since $h$ can only jump downwards,
+
+\[
+h(a_n)\leq h(a_n-)\leq n.
+\]
+
+Combining the two inequalities, we have
+
+\[
+h(a_n)=\frac{a_n^2}{U(a_n)}=n.
+\]
+
+Therefore, for sufficiently large $n$,
+
+\[
+a_n^2=nU(a_n).
+\]
+
+Consequently,
+
+\[
+s_n^2
+=n\operatorname{Var}(Y_{n,1})
+\sim nU(a_n)=a_n^2,
+\]
+
+and hence
+
+\[
+\frac{s_n}{a_n}\to1.
+\]
+
+It is worth noticing that so far we have constructed the normalizing sequence without using the slow variation assumption.
+
+##### Verification of the Lindeberg condition
+
+Now we turn to the centered triangular array
+
+\[
+\{Y_{n,k}-\mu_n:1\leq k\leq n\}.
+\]
+
+Consider the Lindeberg condition. For every $\varepsilon>0$,
+
+\[
+\begin{aligned}
+&\frac{1}{s_n^2}
+\sum_{k=1}^n
+E\left(
+(Y_{n,k}-\mu_n)^2
+1_{[|Y_{n,k}-\mu_n|>\varepsilon s_n]}
+\right)\\
+&=\frac{n}{s_n^2}
+E\left(
+(Y_{n,1}-\mu_n)^2
+1_{[|Y_{n,1}-\mu_n|>\varepsilon s_n]}
+\right).
+\end{aligned}
+\]
+
+By monotonicity, it suffices to consider $0<\varepsilon<1$.
+
+We have previously shown that $\mu_n\to0$ and $s_n\to\infty$. Therefore, for sufficiently large $n$,
+
+\[
+|\mu_n|<\frac{\varepsilon}{2}s_n.
+\]
+
+On the event
+
+\[
+\{|Y_{n,1}-\mu_n|>\varepsilon s_n\},
+\]
+
+we have
+
+\[
+|Y_{n,1}|
+>\varepsilon s_n-|\mu_n|
+>\frac{\varepsilon}{2}s_n
+>|\mu_n|.
+\]
+
+Therefore,
+
+\[
+|Y_{n,1}-\mu_n|
+\leq |Y_{n,1}|+|\mu_n|
+<2|Y_{n,1}|.
+\]
+
+Further, since $s_n^2\sim a_n^2$, for sufficiently large $n$,
+
+\[
+s_n^2>\frac{a_n^2}{2},
+\qquad
+s_n>\frac{a_n}{2}.
+\]
+
+Consequently,
+
+\[
+\begin{aligned}
+&\frac{n}{s_n^2}
+E\left(
+(Y_{n,1}-\mu_n)^2
+1_{[|Y_{n,1}-\mu_n|>\varepsilon s_n]}
+\right)\\
+&\leq\frac{8n}{a_n^2}
+E\left(
+Y_{n,1}^2
+1_{[|Y_{n,1}|>\frac{\varepsilon}{4}a_n]}
+\right)\\
+&=\frac{8n}{a_n^2}
+E\left(
+X_1^2
+1_{[\frac{\varepsilon}{4}a_n<|X_1|\leq a_n]}
+\right)\\
+&=\frac{8n}{a_n^2}
+\left(
+U(a_n)-U\left(\frac{\varepsilon}{4}a_n\right)
+\right)\\
+&=8\frac{nU(a_n)}{a_n^2}
+\left(
+1-\frac{U(\frac{\varepsilon}{4}a_n)}{U(a_n)}
+\right)\\
+&\to8\cdot1\cdot(1-1)=0,
+\end{aligned}
+\]
+
+where in the last step we used the slow variation of $U$.
+
+Therefore, by the Lindeberg-Feller CLT,
+
+\[
+\frac{\sum_{k=1}^n(Y_{n,k}-\mu_n)}{s_n}
+\Rightarrow N(0,1).
+\]
+
+Since $s_n/a_n\to1$, by Slutsky's theorem,
+
+\[
+\frac{\sum_{k=1}^n(Y_{n,k}-\mu_n)}{a_n}
+\Rightarrow N(0,1).
+\]
+
+##### Investigation of the remainder
+
+Remember that we still have the remainder part. Define
+
+\[
+R_{n,k}
+=X_k-Y_{n,k}
+=X_k1_{[|X_k|>a_n]}.
+\]
+
+For each fixed $n$, the $R_{n,k}$ are iid, and since $E(X_k)=0$,
+
+\[
+E(R_{n,k})=-E(Y_{n,k})=-\mu_n.
+\]
+
+Therefore,
+
+\[
+\begin{aligned}
+S_n-\sum_{k=1}^n(Y_{n,k}-\mu_n)
+&=\sum_{k=1}^n R_{n,k}+n\mu_n\\
+&=\sum_{k=1}^n(R_{n,k}-E(R_{n,k})).
+\end{aligned}
+\]
+
+Hence we investigate
+
+\[
+\frac1{a_n}
+\sum_{k=1}^n(R_{n,k}-E(R_{n,k})).
+\]
+
+By the triangle inequality,
+
+\[
+\begin{aligned}
+&E\left|
+\frac1{a_n}
+\sum_{k=1}^n(R_{n,k}-E(R_{n,k}))
+\right|\\
+&\leq\frac1{a_n}
+\sum_{k=1}^n
+\left(E|R_{n,k}|+|E(R_{n,k})|\right)\\
+&\leq\frac2{a_n}\sum_{k=1}^n E|R_{n,k}|\\
+&=\frac{2n}{a_n}E|R_{n,1}|\\
+&=\frac{2n}{a_n}
+E\left(|X_1|1_{[|X_1|>a_n]}\right)\\
+&=\frac{2a_n}{U(a_n)}
+E\left(|X_1|1_{[|X_1|>a_n]}\right).
+\end{aligned}
+\]
+
+Therefore, it suffices to show that
+
+\[
+\frac{t}{U(t)}
+E\left(|X_1|1_{[|X_1|>t]}\right)
+\to0,
+\qquad t\to\infty.
+\]
+
+Although $E|X_1|<\infty$ implies
+
+\[
+E\left(|X_1|1_{[|X_1|>t]}\right)\to0,
+\]
+
+we still need to investigate its rate of convergence.
+
+##### Dyadic decomposition of the tail
+
+Firstly, consider a smaller part of the tail. Since
+
+\[
+t|X_1|\leq X_1^2
+\]
+
+on the event $\{t<|X_1|\leq2t\}$, we have
+
+\[
+\begin{aligned}
+&\frac{t}{U(t)}
+E\left(|X_1|1_{[t<|X_1|\leq2t]}\right)\\
+&\leq\frac1{U(t)}
+E\left(X_1^21_{[t<|X_1|\leq2t]}\right)\\
+&=\frac{U(2t)-U(t)}{U(t)}\\
+&\to1-1=0.
+\end{aligned}
+\]
+
+Now we can consider the dyadic decomposition
+
+\[
+\{|X_1|>t\}
+=\bigcup_{j=0}^{\infty}
+\{2^jt<|X_1|\leq2^{j+1}t\}.
+\]
+
+These events are mutually disjoint. Denote
+
+\[
+A_j(t)=\{2^jt<|X_1|\leq2^{j+1}t\}.
+\]
+
+For each $j\geq0$, on the event $A_j(t)$,
+
+\[
+t|X_1|\leq\frac1{2^j}X_1^2.
+\]
+
+Therefore,
+
+\[
+\begin{aligned}
+&\frac{t}{U(t)}
+E\left(|X_1|1_{A_j(t)}\right)\\
+&\leq\frac1{2^jU(t)}
+E\left(X_1^21_{A_j(t)}\right)\\
+&=\frac1{2^j}
+\frac{U(2^{j+1}t)-U(2^jt)}{U(t)}.
+\end{aligned}
+\]
+
+By Tonelli's theorem,
+
+\[
+\begin{aligned}
+&\frac{t}{U(t)}
+E\left(|X_1|1_{[|X_1|>t]}\right)\\
+&=\frac{t}{U(t)}
+E\left(
+\sum_{j=0}^{\infty}|X_1|1_{A_j(t)}
+\right)\\
+&=\sum_{j=0}^{\infty}
+\frac{t}{U(t)}
+E\left(|X_1|1_{A_j(t)}\right)\\
+&\leq\sum_{j=0}^{\infty}
+\frac1{2^j}
+\frac{U(2^{j+1}t)-U(2^jt)}{U(t)}.
+\end{aligned}
+\]
+
+So far, Tonelli's theorem allows us to exchange the expectation and the infinite sum.
+
+However, we still need to justify exchanging the limit and the infinite sum. For this purpose, we consider DCT.
+
+Denote
+
+\[
+f_t(j)=\frac1{2^j}
+\frac{U(2^{j+1}t)-U(2^jt)}{U(t)}.
+\]
+
+For each fixed $j$, by the slow variation of $U$,
+
+\[
+\begin{aligned}
+\lim_{t\to\infty}f_t(j)
+&=\frac1{2^j}
+\lim_{t\to\infty}
+\left(
+\frac{U(2^{j+1}t)}{U(t)}
+-\frac{U(2^jt)}{U(t)}
+\right)\\
+&=\frac1{2^j}(1-1)=0.
+\end{aligned}
+\]
+
+Next, we need to find a summable dominating sequence independent of $t$.
+
+Since
+
+\[
+\frac{U(2t)}{U(t)}\to1,
+\]
+
+there exists $T>0$ such that for every $t\geq T$,
+
+\[
+U(2t)\leq\frac32 U(t).
+\]
+
+Since $2^jt\geq T$ whenever $t\geq T$ and $j\geq0$, by iteration,
+
+\[
+U(2^jt)\leq\left(\frac32\right)^jU(t).
+\]
+
+Consequently, for every $t\geq T$,
+
+\[
+\begin{aligned}
+0\leq f_t(j)
+&\leq\frac1{2^j}
+\frac{U(2^{j+1}t)}{U(t)}\\
+&\leq\frac1{2^j}
+\left(\frac32\right)^{j+1}\\
+&=\frac32\left(\frac34\right)^j.
+\end{aligned}
+\]
+
+Note that
+
+\[
+\sum_{j=0}^{\infty}
+\frac32\left(\frac34\right)^j
+<\infty.
+\]
+
+Therefore, by DCT with respect to the counting measure on $\mathbb N_0$,
+
+\[
+\begin{aligned}
+\lim_{t\to\infty}
+\sum_{j=0}^{\infty}f_t(j)
+&=\sum_{j=0}^{\infty}
+\lim_{t\to\infty}f_t(j)\\
+&=0.
+\end{aligned}
+\]
+
+Hence,
+
+\[
+\frac{t}{U(t)}
+E\left(|X_1|1_{[|X_1|>t]}\right)
+\to0.
+\]
+
+##### Conclusion
+
+Replacing $t$ by $a_n$, since $a_n\to\infty$, we have
+
+\[
+\frac{a_n}{U(a_n)}
+E\left(|X_1|1_{[|X_1|>a_n]}\right)
+\to0.
+\]
+
+Consequently,
+
+\[
+E\left|
+\frac1{a_n}
+\sum_{k=1}^n(R_{n,k}-E(R_{n,k}))
+\right|\to0.
+\]
+
+That is,
+
+\[
+\frac1{a_n}
+\sum_{k=1}^n(R_{n,k}-E(R_{n,k}))
+\xrightarrow{L^1}0,
+\]
+
+which implies
+
+\[
+\frac1{a_n}
+\sum_{k=1}^n(R_{n,k}-E(R_{n,k}))
+\xrightarrow{P}0.
+\]
+
+Recall that we have already established
+
+\[
+\frac{\sum_{k=1}^n(Y_{n,k}-\mu_n)}{a_n}
+\Rightarrow N(0,1).
+\]
+
+Finally, by Slutsky's theorem,
+
+\[
+\begin{aligned}
+\frac{S_n}{a_n}
+&=\frac{\sum_{k=1}^n(Y_{n,k}-\mu_n)}{a_n}\\
+&\quad+
+\frac{\sum_{k=1}^n(R_{n,k}-E(R_{n,k}))}{a_n}\\
+&\Rightarrow N(0,1).
+\end{aligned}
+\]
+
+This completes the proof of sufficiency.
+

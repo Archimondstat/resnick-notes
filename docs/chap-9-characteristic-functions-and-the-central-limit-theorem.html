@@ -6,7 +6,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <title>Chap 9, Characteristic Functions and the Central Limit Theorem | Notes on A Probability Path (Resnick)</title>
   <meta name="description" content="Chap 9, Characteristic Functions and the Central Limit Theorem | Notes on A Probability Path (Resnick)" />
-  <meta name="generator" content="bookdown 0.42 and GitBook 2.6.7" />
+  <meta name="generator" content="bookdown 0.46 and GitBook 2.6.7" />
 
   <meta property="og:title" content="Chap 9, Characteristic Functions and the Central Limit Theorem | Notes on A Probability Path (Resnick)" />
   <meta property="og:type" content="book" />
@@ -23,7 +23,7 @@
 <meta name="author" content="Zhanwen Peng" />
 
 
-<meta name="date" content="2026-12-23" />
+<meta name="date" content="2026-12-25" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -767,6 +767,14 @@
 <li class="chapter" data-level="" data-path="chap-9-characteristic-functions-and-the-central-limit-theorem.html"><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#ex-46-1"><i class="fa fa-check"></i>Ex 46</a></li>
 <li class="chapter" data-level="" data-path="chap-9-characteristic-functions-and-the-central-limit-theorem.html"><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#ex-19-5"><i class="fa fa-check"></i>Ex 19</a></li>
 <li class="chapter" data-level="" data-path="chap-9-characteristic-functions-and-the-central-limit-theorem.html"><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#ex-43-1"><i class="fa fa-check"></i>Ex 43</a></li>
+<li class="chapter" data-level="" data-path="chap-9-characteristic-functions-and-the-central-limit-theorem.html"><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#ex-7-3"><i class="fa fa-check"></i>Ex 7</a>
+<ul>
+<li class="chapter" data-level="" data-path="chap-9-characteristic-functions-and-the-central-limit-theorem.html"><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#a-50"><i class="fa fa-check"></i>(a)</a></li>
+<li class="chapter" data-level="" data-path="chap-9-characteristic-functions-and-the-central-limit-theorem.html"><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#b-50"><i class="fa fa-check"></i>(b)</a></li>
+<li class="chapter" data-level="" data-path="chap-9-characteristic-functions-and-the-central-limit-theorem.html"><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#c-31"><i class="fa fa-check"></i>(c)</a></li>
+<li class="chapter" data-level="" data-path="chap-9-characteristic-functions-and-the-central-limit-theorem.html"><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#extra-exercise"><i class="fa fa-check"></i><strong>Extra exercise</strong></a></li>
+<li class="chapter" data-level="" data-path="chap-9-characteristic-functions-and-the-central-limit-theorem.html"><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#sufficiency-iirightarrowi"><i class="fa fa-check"></i>Sufficiency <span class="math inline">\((ii)\Rightarrow(i)\)</span></a></li>
+</ul></li>
 </ul></li>
 </ul></li>
 </ul>
@@ -8220,7 +8228,809 @@ subsequence principle,</p>
 \frac{X_n}{s_n}\Rightarrow N(0,p^2).
 }
 \]</span></p>
+</div>
+<div id="ex-7-3" class="section level3 hasAnchor">
+<h3>Ex 7<a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#ex-7-3" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div class="problem">
+<p>Suppose <span class="math inline">\(\{X_n,n\geq 1\}\)</span> are iid with common density</p>
+<p><span class="math display">\[
+f(x)=|x|^{-3},\qquad |x|&gt;1.
+\]</span></p>
+<ol style="list-style-type: lower-alpha">
+<li><p>Check that <span class="math inline">\(E(X_1)=0\)</span> but <span class="math inline">\(E(X_n^2)=\infty\)</span>.</p></li>
+<li><p>Despite the alarming news in (a), we still have</p></li>
+</ol>
+<p><span class="math display">\[
+\frac{S_n}{\sqrt{n\log n}}\Rightarrow N(0,1).
+\]</span></p>
+<p>Hint: Define</p>
+<p><span class="math display">\[
+Y_n=X_n1_{[|X_n|\leq\sqrt n]}
+\]</span></p>
+<p>and check Liapunov’s condition for <span class="math inline">\(\{Y_n\}\)</span> for <span class="math inline">\(\delta=1\)</span>. Then show</p>
+<p><span class="math display">\[
+\sum_n P[X_n\neq Y_n]&lt;\infty.
+\]</span></p>
+<ol start="3" style="list-style-type: lower-alpha">
+<li>It turns out that for iid random variables <span class="math inline">\(\{X_n\}\)</span> with <span class="math inline">\(E(X_n)=0\)</span>, the necessary and sufficient condition for the CLT is that</li>
+</ol>
+<p><span class="math display">\[
+\lim_{t\to\infty}\frac{U(tx)}{U(t)}=1,
+\]</span></p>
+<p>where</p>
+<p><span class="math display">\[
+U(t):=E(X_1^21_{[|X_1|\leq t]}).
+\]</span></p>
+<p>Check this condition for the example in part (a).</p>
+</div>
+<p><span class="math inline">\(\textbf{Answer:}\)</span></p>
+<div id="a-50" class="section level4 hasAnchor">
+<h4>(a)<a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#a-50" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<p>Firstly, we check that</p>
+<p><span class="math display">\[
+\begin{aligned}
+\int_{-\infty}^{\infty}f(x)\,dx
+&amp;=2\int_1^\infty\frac1{x^3}\,dx\\
+&amp;=2\left[-\frac{1}{2x^2}\right]_1^\infty\\
+&amp;=1.
+\end{aligned}
+\]</span></p>
+<p>Furthermore,</p>
+<p><span class="math display">\[
+E(|X_1|)
+=2\int_1^\infty\frac1{x^2}\,dx
+=2&lt;\infty.
+\]</span></p>
+<p>Hence, by symmetry,</p>
+<p><span class="math display">\[
+E(X_1)=0.
+\]</span></p>
+<p>However,</p>
+<p><span class="math display">\[
+\begin{aligned}
+E(X_n^2)
+&amp;=2\int_1^\infty x^2\frac1{x^3}\,dx\\
+&amp;=2\int_1^\infty\frac1x\,dx\\
+&amp;=\infty.
+\end{aligned}
+\]</span></p>
+</div>
+<div id="b-50" class="section level4 hasAnchor">
+<h4>(b)<a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#b-50" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<p>Define</p>
+<p><span class="math display">\[
+Y_n=X_n1_{[|X_n|\leq\sqrt n]}.
+\]</span></p>
+<p>By symmetry, we still have <span class="math inline">\(E(Y_n)=0\)</span>, and</p>
+<p><span class="math display">\[
+\begin{aligned}
+E(Y_n^2)
+&amp;=E(X_n^21_{[|X_n|\leq\sqrt n]})\\
+&amp;=2\int_1^{\sqrt n}\frac1x\,dx\\
+&amp;=2\log\sqrt n\\
+&amp;=\log n\\
+&amp;=\operatorname{Var}(Y_n).
+\end{aligned}
+\]</span></p>
+<p>Firstly, we investigate Liapunov’s condition for <span class="math inline">\(\delta=1\)</span>.</p>
+<p>Note that</p>
+<p><span class="math display">\[
+\begin{aligned}
+E(|Y_n|^3)
+&amp;=2\int_1^{\sqrt n}x^3\frac1{x^3}\,dx\\
+&amp;=2(\sqrt n-1).
+\end{aligned}
+\]</span></p>
+<p>Therefore,</p>
+<p><span class="math display">\[
+\sum_{k=1}^n E(|Y_k|^3)
+=2\sum_{k=1}^n(\sqrt k-1).
+\]</span></p>
+<p>Denote</p>
+<p><span class="math display">\[
+s_n^2
+=\sum_{k=1}^n\operatorname{Var}(Y_k)
+=\sum_{k=1}^n\log k
+=\log(n!).
+\]</span></p>
+<p>Hence,</p>
+<p><span class="math display">\[
+s_n^3=(\log(n!))^{3/2}.
+\]</span></p>
+<p>For <span class="math inline">\(\sum_{k=1}^n\sqrt k\)</span>, we have</p>
+<p><span class="math display">\[
+\int_1^n x^{1/2}\,dx
+\leq\sum_{k=1}^n\sqrt k
+\leq\int_1^n x^{1/2}\,dx+\sqrt n.
+\]</span></p>
+<p>That is,</p>
+<p><span class="math display">\[
+\frac23(n^{3/2}-1)
+\leq\sum_{k=1}^n\sqrt k
+\leq\frac23(n^{3/2}-1)+\sqrt n.
+\]</span></p>
+<p>Consequently,</p>
+<p><span class="math display">\[
+\sum_{k=1}^n\sqrt k\sim\frac23n^{3/2},
+\]</span></p>
+<p>and thus</p>
+<p><span class="math display">\[
+2\sum_{k=1}^n(\sqrt k-1)
+\sim\frac43n^{3/2}.
+\]</span></p>
+<p>Using Stirling’s formula,</p>
+<p><span class="math display">\[
+\log(n!)=n\log n-n+O(\log n)\sim n\log n.
+\]</span></p>
+<p>Therefore,</p>
+<p><span class="math display">\[
+\begin{aligned}
+\frac{\sum_{k=1}^nE(|Y_k|^3)}{s_n^3}
+&amp;=
+\frac{2\sum_{k=1}^n(\sqrt k-1)}
+{(\log(n!))^{3/2}}\\
+&amp;\sim
+\frac{\frac43n^{3/2}}{(n\log n)^{3/2}}\\
+&amp;=\frac4{3(\log n)^{3/2}}\\
+&amp;\longrightarrow0.
+\end{aligned}
+\]</span></p>
+<p>Since <span class="math inline">\(\{Y_n\}\)</span> are independent, by Liapunov’s CLT,</p>
+<p><span class="math display">\[
+\frac{\sum_{k=1}^nY_k}{\sqrt{\log(n!)}}
+\Rightarrow N(0,1).
+\]</span></p>
+<p>Furthermore, since <span class="math inline">\(\log(n!)\sim n\log n\)</span>, by Slutsky’s theorem,</p>
+<p><span class="math display">\[
+\begin{aligned}
+\frac{\sum_{k=1}^nY_k}{\sqrt{n\log n}}
+&amp;=
+\frac{\sum_{k=1}^nY_k}{\sqrt{\log(n!)}}
+\cdot
+\sqrt{\frac{\log(n!)}{n\log n}}\\
+&amp;\Rightarrow N(0,1).
+\end{aligned}
+\]</span></p>
+<p>Then we should note that</p>
+<p><span class="math display">\[
+\begin{aligned}
+\sum_{n=1}^\infty P(X_n\neq Y_n)
+&amp;=\sum_{n=1}^\infty P(|X_n|&gt;\sqrt n)\\
+&amp;=\sum_{n=1}^\infty 2\int_{\sqrt n}^\infty
+\frac1{x^3}\,dx\\
+&amp;=\sum_{n=1}^\infty\frac1n\\
+&amp;=\infty.
+\end{aligned}
+\]</span></p>
+<p>Hence the last assertion in the hint is false.</p>
+<p>Instead, we shall consider the remainder</p>
+<p><span class="math display">\[
+R_k=X_k-Y_k=X_k1_{[|X_k|&gt;\sqrt k]}.
+\]</span></p>
+<p>Note that</p>
+<p><span class="math display">\[
+\begin{aligned}
+E(|R_k|)
+&amp;=E(|X_k|1_{[|X_k|&gt;\sqrt k]})\\
+&amp;=2\int_{\sqrt k}^\infty\frac1{x^2}\,dx\\
+&amp;=\frac2{\sqrt k}.
+\end{aligned}
+\]</span></p>
+<p>Therefore, for any <span class="math inline">\(\varepsilon&gt;0\)</span>, by Markov’s inequality
+and the triangle inequality,</p>
+<p><span class="math display">\[
+\begin{aligned}
+&amp;P\left(
+\left|\frac{\sum_{k=1}^nR_k}{\sqrt{n\log n}}\right|
+&gt;\varepsilon
+\right)\\
+&amp;\leq
+\frac1{\varepsilon}
+E\left(
+\left|\frac{\sum_{k=1}^nR_k}{\sqrt{n\log n}}\right|
+\right)\\
+&amp;\leq
+\frac1{\varepsilon\sqrt{n\log n}}
+E\left(\sum_{k=1}^n|R_k|\right)\\
+&amp;=
+\frac2{\varepsilon}
+\frac{\sum_{k=1}^n\frac1{\sqrt k}}{\sqrt{n\log n}}\\
+&amp;\sim
+\frac2{\varepsilon}
+\frac{2\sqrt n}{\sqrt{n\log n}}\\
+&amp;=\frac4{\varepsilon\sqrt{\log n}}\\
+&amp;\longrightarrow0,
+\end{aligned}
+\]</span></p>
+<p>where we used the fact that</p>
+<p><span class="math display">\[
+\sum_{k=1}^n\frac1{\sqrt k}\sim2\sqrt n.
+\]</span></p>
+<p>Hence,</p>
+<p><span class="math display">\[
+\frac{\sum_{k=1}^nR_k}{\sqrt{n\log n}}
+\xrightarrow{P}0.
+\]</span></p>
+<p>Finally, by Slutsky’s theorem,</p>
+<p><span class="math display">\[
+\begin{aligned}
+\frac{S_n}{\sqrt{n\log n}}
+&amp;=
+\frac{\sum_{k=1}^nY_k}{\sqrt{n\log n}}
++
+\frac{\sum_{k=1}^nR_k}{\sqrt{n\log n}}\\
+&amp;\Rightarrow N(0,1).
+\end{aligned}
+\]</span></p>
+</div>
+<div id="c-31" class="section level4 hasAnchor">
+<h4>(c)<a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#c-31" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<p>For <span class="math inline">\(t&gt;1\)</span>, we have</p>
+<p><span class="math display">\[
+\begin{aligned}
+U(t)
+&amp;=E(X_1^21_{[|X_1|\leq t]})\\
+&amp;=2\int_1^t x^2\frac1{x^3}\,dx\\
+&amp;=2\int_1^t\frac1x\,dx\\
+&amp;=2\log t.
+\end{aligned}
+\]</span></p>
+<p>For any fixed <span class="math inline">\(x&gt;0\)</span>, when <span class="math inline">\(t\)</span> is sufficiently large,
+we have both <span class="math inline">\(t&gt;1\)</span> and <span class="math inline">\(tx&gt;1\)</span>.</p>
+<p>Therefore,</p>
+<p><span class="math display">\[
+\begin{aligned}
+\frac{U(tx)}{U(t)}
+&amp;=\frac{\log(tx)}{\log t}\\
+&amp;=\frac{\log t+\log x}{\log t}\\
+&amp;=1+\frac{\log x}{\log t}\\
+&amp;\longrightarrow1
+\end{aligned}
+\]</span></p>
+<p>as <span class="math inline">\(t\to\infty\)</span>.</p>
+<p>Hence the condition is satisfied.</p>
+</div>
+<div id="extra-exercise" class="section level4 hasAnchor">
+<h4><strong>Extra exercise</strong><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#extra-exercise" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<p>Prove the general assertion in part (c).</p>
+<p>Suppose <span class="math inline">\(\{X_n,n\geq1\}\)</span> are iid non-degenerate random variables with <span class="math inline">\(E(X_1)=0\)</span>. Denote</p>
+<p><span class="math display">\[
+S_n=\sum_{k=1}^n X_k
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+U(t)=E(X_1^2 1_{[|X_1|\leq t]}).
+\]</span></p>
+<p>Show that the following two statements are equivalent.</p>
+<ol style="list-style-type: lower-roman">
+<li>There exists a sequence of positive constants <span class="math inline">\(\{a_n\}\)</span> with <span class="math inline">\(a_n\to\infty\)</span> such that</li>
+</ol>
+<p><span class="math display">\[
+\frac{S_n}{a_n}\Rightarrow N(0,1).
+\]</span></p>
+<ol start="2" style="list-style-type: lower-roman">
+<li>For every <span class="math inline">\(x&gt;0\)</span>,</li>
+</ol>
+<p><span class="math display">\[
+\lim_{t\to\infty}\frac{U(tx)}{U(t)}=1.
+\]</span></p>
+<p><span class="math inline">\(\textbf{Answer:}\)</span></p>
+</div>
+<div id="sufficiency-iirightarrowi" class="section level4 hasAnchor">
+<h4>Sufficiency <span class="math inline">\((ii)\Rightarrow(i)\)</span><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#sufficiency-iirightarrowi" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<div id="construction-of-the-triangular-array" class="section level5 hasAnchor">
+<h5>Construction of the triangular array<a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#construction-of-the-triangular-array" class="anchor-section" aria-label="Anchor link to header"></a></h5>
+<p>Suppose that for every <span class="math inline">\(x&gt;0\)</span>,</p>
+<p><span class="math display">\[
+\lim_{t\to\infty}\frac{U(tx)}{U(t)}=1.
+\]</span></p>
+<p>Our task is to construct a sequence <span class="math inline">\(\{a_n\}\)</span> such that</p>
+<p><span class="math display">\[
+\frac{S_n}{a_n}\Rightarrow N(0,1).
+\]</span></p>
+<p>Firstly, suppose we already have a sequence <span class="math inline">\(a_n\to\infty\)</span>. Then we can construct a triangular array by letting</p>
+<p><span class="math display">\[
+Y_{n,k}=X_k1_{[|X_k|\leq a_n]},
+\qquad 1\leq k\leq n.
+\]</span></p>
+<p>Note that we only assume <span class="math inline">\(E(X_k)=0\)</span>, and the distribution of <span class="math inline">\(X_k\)</span> may not be symmetric. Therefore, we may not generally have <span class="math inline">\(E(Y_{n,k})=0\)</span>.</p>
+<p>Denote</p>
+<p><span class="math display">\[
+\mu_n=E(Y_{n,k}).
+\]</span></p>
+<p>Then we have</p>
+<p><span class="math display">\[
+\begin{aligned}
+\frac{\operatorname{Var}(Y_{n,k})}{U(a_n)}
+&amp;=\frac{E(Y_{n,k}^2)-\mu_n^2}{U(a_n)}\\
+&amp;=1-
+\frac{(E(X_k1_{[|X_k|\leq a_n]}))^2}
+{E(X_k^21_{[|X_k|\leq a_n]})}.
+\end{aligned}
+\]</span></p>
+<p>Since</p>
+<p><span class="math display">\[
+|X_k1_{[|X_k|\leq a_n]}|
+\leq |X_k|\in L^1
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+X_k1_{[|X_k|\leq a_n]}
+\xrightarrow{a.s.}X_k,
+\]</span></p>
+<p>by DCT,</p>
+<p><span class="math display">\[
+\mu_n
+=E(X_k1_{[|X_k|\leq a_n]})
+\to E(X_k)=0.
+\]</span></p>
+<p>For the denominator, regardless of whether <span class="math inline">\(E(X_k^2)\)</span> is finite, <span class="math inline">\(U(t)\)</span> is non-decreasing. Since <span class="math inline">\(X_k\)</span> is non-degenerate, there exists <span class="math inline">\(t_0&gt;0\)</span> such that</p>
+<p><span class="math display">\[
+U(t_0)&gt;0.
+\]</span></p>
+<p>Therefore, for sufficiently large <span class="math inline">\(n\)</span>,</p>
+<p><span class="math display">\[
+U(a_n)\geq U(t_0)&gt;0.
+\]</span></p>
+<p>Consequently,</p>
+<p><span class="math display">\[
+\frac{\operatorname{Var}(Y_{n,k})}{U(a_n)}
+\to1.
+\]</span></p>
+<p>That is, assuming only that <span class="math inline">\(a_n\to\infty\)</span>, we can use <span class="math inline">\(U(a_n)\)</span> to approximate <span class="math inline">\(\operatorname{Var}(Y_{n,k})\)</span>.</p>
+</div>
+<div id="construction-of-the-normalizing-sequence" class="section level5 hasAnchor">
+<h5>Construction of the normalizing sequence<a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#construction-of-the-normalizing-sequence" class="anchor-section" aria-label="Anchor link to header"></a></h5>
+<p>Note that <span class="math inline">\(\{Y_{n,k},1\leq k\leq n\}\)</span> are iid for each fixed <span class="math inline">\(n\)</span>. Denote</p>
+<p><span class="math display">\[
+s_n^2
+=\sum_{k=1}^n\operatorname{Var}(Y_{n,k})
+=n\operatorname{Var}(Y_{n,1}).
+\]</span></p>
+<p>Since we want to apply the Lindeberg-Feller CLT to the triangular array and eventually obtain a CLT for <span class="math inline">\(S_n/a_n\)</span>, it would be convenient to construct <span class="math inline">\(\{a_n\}\)</span> such that</p>
+<p><span class="math display">\[
+\frac{s_n}{a_n}\to1.
+\]</span></p>
+<p>We have already established that</p>
+<p><span class="math display">\[
+\frac{s_n^2}{nU(a_n)}
+=\frac{\operatorname{Var}(Y_{n,1})}{U(a_n)}
+\to1.
+\]</span></p>
+<p>Therefore, we want</p>
+<p><span class="math display">\[
+\frac{a_n^2}{nU(a_n)}\to1,
+\]</span></p>
+<p>or equivalently,</p>
+<p><span class="math display">\[
+\frac{a_n^2}{U(a_n)}\sim n.
+\]</span></p>
+<p>Consider the function</p>
+<p><span class="math display">\[
+h(t)=\frac{t^2}{U(t)},
+\qquad t\geq t_0.
+\]</span></p>
+<p>Note that</p>
+<p><span class="math display">\[
+\frac{1}{h(t)}
+=\frac{U(t)}{t^2}
+=E\left(
+\frac{X_1^2}{t^2}1_{[|X_1|\leq t]}
+\right).
+\]</span></p>
+<p>Since</p>
+<p><span class="math display">\[
+0\leq
+\frac{X_1^2}{t^2}1_{[|X_1|\leq t]}
+\leq1
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+\frac{X_1^2}{t^2}1_{[|X_1|\leq t]}
+\xrightarrow{a.s.}0,
+\]</span></p>
+<p>by DCT,</p>
+<p><span class="math display">\[
+\frac{1}{h(t)}\to0,
+\]</span></p>
+<p>which means that</p>
+<p><span class="math display">\[
+h(t)\to\infty.
+\]</span></p>
+<p>Further, <span class="math inline">\(U(t)\)</span> is right-continuous and non-decreasing, so it can only have upward jumps. Consequently, <span class="math inline">\(h(t)\)</span> is right-continuous and can only have downward jumps. That is, for <span class="math inline">\(t&gt;t_0\)</span>,</p>
+<p><span class="math display">\[
+h(t-)
+=\frac{t^2}{U(t-)}
+\geq\frac{t^2}{U(t)}
+=h(t).
+\]</span></p>
+<p>Although <span class="math inline">\(h(t)\)</span> may not be monotone, these properties allow us to define</p>
+<p><span class="math display">\[
+A_n=\{t\geq t_0:h(t)\geq n\}
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+\begin{aligned}
+a_n
+&amp;=\inf A_n\\
+&amp;=\inf\{t\geq t_0:t^2\geq nU(t)\}.
+\end{aligned}
+\]</span></p>
+<p>We need to check the following three properties.</p>
+<p><strong>(1) <span class="math inline">\(a_n&lt;\infty\)</span>.</strong></p>
+<p>Since <span class="math inline">\(h(t)\to\infty\)</span>, for every <span class="math inline">\(n\geq1\)</span>, there exists <span class="math inline">\(t\geq t_0\)</span> such that <span class="math inline">\(h(t)\geq n\)</span>.</p>
+<p>Therefore, <span class="math inline">\(A_n\)</span> is nonempty and <span class="math inline">\(a_n&lt;\infty\)</span>.</p>
+<p><strong>(2) <span class="math inline">\(a_n\to\infty\)</span>.</strong></p>
+<p>For every <span class="math inline">\(t\in A_n\)</span>, by the non-decreasing property of <span class="math inline">\(U(t)\)</span>,</p>
+<p><span class="math display">\[
+t^2\geq nU(t)\geq nU(t_0).
+\]</span></p>
+<p>Taking the infimum over <span class="math inline">\(A_n\)</span>, we have</p>
+<p><span class="math display">\[
+a_n\geq\sqrt{nU(t_0)}\to\infty.
+\]</span></p>
+<p><strong>(3) <span class="math inline">\(h(a_n)=n\)</span> for sufficiently large <span class="math inline">\(n\)</span>.</strong></p>
+<p>Fix <span class="math inline">\(n\)</span>. By the definition of infimum, for every <span class="math inline">\(j\geq1\)</span>, there exists <span class="math inline">\(t_j\in A_n\)</span> such that</p>
+<p><span class="math display">\[
+a_n\leq t_j&lt;a_n+\frac1j.
+\]</span></p>
+<p>Since <span class="math inline">\(h(t_j)\geq n\)</span>, by the right-continuity of <span class="math inline">\(h\)</span>,</p>
+<p><span class="math display">\[
+h(a_n)=\lim_{j\to\infty}h(t_j)\geq n.
+\]</span></p>
+<p>On the other hand, since <span class="math inline">\(a_n\to\infty\)</span>, for sufficiently large <span class="math inline">\(n\)</span>, we have <span class="math inline">\(a_n&gt;t_0\)</span>.</p>
+<p>For every <span class="math inline">\(t\in[t_0,a_n)\)</span>, we must have</p>
+<p><span class="math display">\[
+h(t)&lt;n,
+\]</span></p>
+<p>otherwise <span class="math inline">\(a_n\)</span> would not be the infimum of <span class="math inline">\(A_n\)</span>.</p>
+<p>Letting <span class="math inline">\(t\uparrow a_n\)</span>, we obtain</p>
+<p><span class="math display">\[
+h(a_n-)\leq n.
+\]</span></p>
+<p>Since <span class="math inline">\(h\)</span> can only jump downwards,</p>
+<p><span class="math display">\[
+h(a_n)\leq h(a_n-)\leq n.
+\]</span></p>
+<p>Combining the two inequalities, we have</p>
+<p><span class="math display">\[
+h(a_n)=\frac{a_n^2}{U(a_n)}=n.
+\]</span></p>
+<p>Therefore, for sufficiently large <span class="math inline">\(n\)</span>,</p>
+<p><span class="math display">\[
+a_n^2=nU(a_n).
+\]</span></p>
+<p>Consequently,</p>
+<p><span class="math display">\[
+s_n^2
+=n\operatorname{Var}(Y_{n,1})
+\sim nU(a_n)=a_n^2,
+\]</span></p>
+<p>and hence</p>
+<p><span class="math display">\[
+\frac{s_n}{a_n}\to1.
+\]</span></p>
+<p>It is worth noticing that so far we have constructed the normalizing sequence without using the slow variation assumption.</p>
+</div>
+<div id="verification-of-the-lindeberg-condition" class="section level5 hasAnchor">
+<h5>Verification of the Lindeberg condition<a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#verification-of-the-lindeberg-condition" class="anchor-section" aria-label="Anchor link to header"></a></h5>
+<p>Now we turn to the centered triangular array</p>
+<p><span class="math display">\[
+\{Y_{n,k}-\mu_n:1\leq k\leq n\}.
+\]</span></p>
+<p>Consider the Lindeberg condition. For every <span class="math inline">\(\varepsilon&gt;0\)</span>,</p>
+<p><span class="math display">\[
+\begin{aligned}
+&amp;\frac{1}{s_n^2}
+\sum_{k=1}^n
+E\left(
+(Y_{n,k}-\mu_n)^2
+1_{[|Y_{n,k}-\mu_n|&gt;\varepsilon s_n]}
+\right)\\
+&amp;=\frac{n}{s_n^2}
+E\left(
+(Y_{n,1}-\mu_n)^2
+1_{[|Y_{n,1}-\mu_n|&gt;\varepsilon s_n]}
+\right).
+\end{aligned}
+\]</span></p>
+<p>By monotonicity, it suffices to consider <span class="math inline">\(0&lt;\varepsilon&lt;1\)</span>.</p>
+<p>We have previously shown that <span class="math inline">\(\mu_n\to0\)</span> and <span class="math inline">\(s_n\to\infty\)</span>. Therefore, for sufficiently large <span class="math inline">\(n\)</span>,</p>
+<p><span class="math display">\[
+|\mu_n|&lt;\frac{\varepsilon}{2}s_n.
+\]</span></p>
+<p>On the event</p>
+<p><span class="math display">\[
+\{|Y_{n,1}-\mu_n|&gt;\varepsilon s_n\},
+\]</span></p>
+<p>we have</p>
+<p><span class="math display">\[
+|Y_{n,1}|
+&gt;\varepsilon s_n-|\mu_n|
+&gt;\frac{\varepsilon}{2}s_n
+&gt;|\mu_n|.
+\]</span></p>
+<p>Therefore,</p>
+<p><span class="math display">\[
+|Y_{n,1}-\mu_n|
+\leq |Y_{n,1}|+|\mu_n|
+&lt;2|Y_{n,1}|.
+\]</span></p>
+<p>Further, since <span class="math inline">\(s_n^2\sim a_n^2\)</span>, for sufficiently large <span class="math inline">\(n\)</span>,</p>
+<p><span class="math display">\[
+s_n^2&gt;\frac{a_n^2}{2},
+\qquad
+s_n&gt;\frac{a_n}{2}.
+\]</span></p>
+<p>Consequently,</p>
+<p><span class="math display">\[
+\begin{aligned}
+&amp;\frac{n}{s_n^2}
+E\left(
+(Y_{n,1}-\mu_n)^2
+1_{[|Y_{n,1}-\mu_n|&gt;\varepsilon s_n]}
+\right)\\
+&amp;\leq\frac{8n}{a_n^2}
+E\left(
+Y_{n,1}^2
+1_{[|Y_{n,1}|&gt;\frac{\varepsilon}{4}a_n]}
+\right)\\
+&amp;=\frac{8n}{a_n^2}
+E\left(
+X_1^2
+1_{[\frac{\varepsilon}{4}a_n&lt;|X_1|\leq a_n]}
+\right)\\
+&amp;=\frac{8n}{a_n^2}
+\left(
+U(a_n)-U\left(\frac{\varepsilon}{4}a_n\right)
+\right)\\
+&amp;=8\frac{nU(a_n)}{a_n^2}
+\left(
+1-\frac{U(\frac{\varepsilon}{4}a_n)}{U(a_n)}
+\right)\\
+&amp;\to8\cdot1\cdot(1-1)=0,
+\end{aligned}
+\]</span></p>
+<p>where in the last step we used the slow variation of <span class="math inline">\(U\)</span>.</p>
+<p>Therefore, by the Lindeberg-Feller CLT,</p>
+<p><span class="math display">\[
+\frac{\sum_{k=1}^n(Y_{n,k}-\mu_n)}{s_n}
+\Rightarrow N(0,1).
+\]</span></p>
+<p>Since <span class="math inline">\(s_n/a_n\to1\)</span>, by Slutsky’s theorem,</p>
+<p><span class="math display">\[
+\frac{\sum_{k=1}^n(Y_{n,k}-\mu_n)}{a_n}
+\Rightarrow N(0,1).
+\]</span></p>
+</div>
+<div id="investigation-of-the-remainder" class="section level5 hasAnchor">
+<h5>Investigation of the remainder<a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#investigation-of-the-remainder" class="anchor-section" aria-label="Anchor link to header"></a></h5>
+<p>Remember that we still have the remainder part. Define</p>
+<p><span class="math display">\[
+R_{n,k}
+=X_k-Y_{n,k}
+=X_k1_{[|X_k|&gt;a_n]}.
+\]</span></p>
+<p>For each fixed <span class="math inline">\(n\)</span>, the <span class="math inline">\(R_{n,k}\)</span> are iid, and since <span class="math inline">\(E(X_k)=0\)</span>,</p>
+<p><span class="math display">\[
+E(R_{n,k})=-E(Y_{n,k})=-\mu_n.
+\]</span></p>
+<p>Therefore,</p>
+<p><span class="math display">\[
+\begin{aligned}
+S_n-\sum_{k=1}^n(Y_{n,k}-\mu_n)
+&amp;=\sum_{k=1}^n R_{n,k}+n\mu_n\\
+&amp;=\sum_{k=1}^n(R_{n,k}-E(R_{n,k})).
+\end{aligned}
+\]</span></p>
+<p>Hence we investigate</p>
+<p><span class="math display">\[
+\frac1{a_n}
+\sum_{k=1}^n(R_{n,k}-E(R_{n,k})).
+\]</span></p>
+<p>By the triangle inequality,</p>
+<p><span class="math display">\[
+\begin{aligned}
+&amp;E\left|
+\frac1{a_n}
+\sum_{k=1}^n(R_{n,k}-E(R_{n,k}))
+\right|\\
+&amp;\leq\frac1{a_n}
+\sum_{k=1}^n
+\left(E|R_{n,k}|+|E(R_{n,k})|\right)\\
+&amp;\leq\frac2{a_n}\sum_{k=1}^n E|R_{n,k}|\\
+&amp;=\frac{2n}{a_n}E|R_{n,1}|\\
+&amp;=\frac{2n}{a_n}
+E\left(|X_1|1_{[|X_1|&gt;a_n]}\right)\\
+&amp;=\frac{2a_n}{U(a_n)}
+E\left(|X_1|1_{[|X_1|&gt;a_n]}\right).
+\end{aligned}
+\]</span></p>
+<p>Therefore, it suffices to show that</p>
+<p><span class="math display">\[
+\frac{t}{U(t)}
+E\left(|X_1|1_{[|X_1|&gt;t]}\right)
+\to0,
+\qquad t\to\infty.
+\]</span></p>
+<p>Although <span class="math inline">\(E|X_1|&lt;\infty\)</span> implies</p>
+<p><span class="math display">\[
+E\left(|X_1|1_{[|X_1|&gt;t]}\right)\to0,
+\]</span></p>
+<p>we still need to investigate its rate of convergence.</p>
+</div>
+<div id="dyadic-decomposition-of-the-tail" class="section level5 hasAnchor">
+<h5>Dyadic decomposition of the tail<a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#dyadic-decomposition-of-the-tail" class="anchor-section" aria-label="Anchor link to header"></a></h5>
+<p>Firstly, consider a smaller part of the tail. Since</p>
+<p><span class="math display">\[
+t|X_1|\leq X_1^2
+\]</span></p>
+<p>on the event <span class="math inline">\(\{t&lt;|X_1|\leq2t\}\)</span>, we have</p>
+<p><span class="math display">\[
+\begin{aligned}
+&amp;\frac{t}{U(t)}
+E\left(|X_1|1_{[t&lt;|X_1|\leq2t]}\right)\\
+&amp;\leq\frac1{U(t)}
+E\left(X_1^21_{[t&lt;|X_1|\leq2t]}\right)\\
+&amp;=\frac{U(2t)-U(t)}{U(t)}\\
+&amp;\to1-1=0.
+\end{aligned}
+\]</span></p>
+<p>Now we can consider the dyadic decomposition</p>
+<p><span class="math display">\[
+\{|X_1|&gt;t\}
+=\bigcup_{j=0}^{\infty}
+\{2^jt&lt;|X_1|\leq2^{j+1}t\}.
+\]</span></p>
+<p>These events are mutually disjoint. Denote</p>
+<p><span class="math display">\[
+A_j(t)=\{2^jt&lt;|X_1|\leq2^{j+1}t\}.
+\]</span></p>
+<p>For each <span class="math inline">\(j\geq0\)</span>, on the event <span class="math inline">\(A_j(t)\)</span>,</p>
+<p><span class="math display">\[
+t|X_1|\leq\frac1{2^j}X_1^2.
+\]</span></p>
+<p>Therefore,</p>
+<p><span class="math display">\[
+\begin{aligned}
+&amp;\frac{t}{U(t)}
+E\left(|X_1|1_{A_j(t)}\right)\\
+&amp;\leq\frac1{2^jU(t)}
+E\left(X_1^21_{A_j(t)}\right)\\
+&amp;=\frac1{2^j}
+\frac{U(2^{j+1}t)-U(2^jt)}{U(t)}.
+\end{aligned}
+\]</span></p>
+<p>By Tonelli’s theorem,</p>
+<p><span class="math display">\[
+\begin{aligned}
+&amp;\frac{t}{U(t)}
+E\left(|X_1|1_{[|X_1|&gt;t]}\right)\\
+&amp;=\frac{t}{U(t)}
+E\left(
+\sum_{j=0}^{\infty}|X_1|1_{A_j(t)}
+\right)\\
+&amp;=\sum_{j=0}^{\infty}
+\frac{t}{U(t)}
+E\left(|X_1|1_{A_j(t)}\right)\\
+&amp;\leq\sum_{j=0}^{\infty}
+\frac1{2^j}
+\frac{U(2^{j+1}t)-U(2^jt)}{U(t)}.
+\end{aligned}
+\]</span></p>
+<p>So far, Tonelli’s theorem allows us to exchange the expectation and the infinite sum.</p>
+<p>However, we still need to justify exchanging the limit and the infinite sum. For this purpose, we consider DCT.</p>
+<p>Denote</p>
+<p><span class="math display">\[
+f_t(j)=\frac1{2^j}
+\frac{U(2^{j+1}t)-U(2^jt)}{U(t)}.
+\]</span></p>
+<p>For each fixed <span class="math inline">\(j\)</span>, by the slow variation of <span class="math inline">\(U\)</span>,</p>
+<p><span class="math display">\[
+\begin{aligned}
+\lim_{t\to\infty}f_t(j)
+&amp;=\frac1{2^j}
+\lim_{t\to\infty}
+\left(
+\frac{U(2^{j+1}t)}{U(t)}
+-\frac{U(2^jt)}{U(t)}
+\right)\\
+&amp;=\frac1{2^j}(1-1)=0.
+\end{aligned}
+\]</span></p>
+<p>Next, we need to find a summable dominating sequence independent of <span class="math inline">\(t\)</span>.</p>
+<p>Since</p>
+<p><span class="math display">\[
+\frac{U(2t)}{U(t)}\to1,
+\]</span></p>
+<p>there exists <span class="math inline">\(T&gt;0\)</span> such that for every <span class="math inline">\(t\geq T\)</span>,</p>
+<p><span class="math display">\[
+U(2t)\leq\frac32 U(t).
+\]</span></p>
+<p>Since <span class="math inline">\(2^jt\geq T\)</span> whenever <span class="math inline">\(t\geq T\)</span> and <span class="math inline">\(j\geq0\)</span>, by iteration,</p>
+<p><span class="math display">\[
+U(2^jt)\leq\left(\frac32\right)^jU(t).
+\]</span></p>
+<p>Consequently, for every <span class="math inline">\(t\geq T\)</span>,</p>
+<p><span class="math display">\[
+\begin{aligned}
+0\leq f_t(j)
+&amp;\leq\frac1{2^j}
+\frac{U(2^{j+1}t)}{U(t)}\\
+&amp;\leq\frac1{2^j}
+\left(\frac32\right)^{j+1}\\
+&amp;=\frac32\left(\frac34\right)^j.
+\end{aligned}
+\]</span></p>
+<p>Note that</p>
+<p><span class="math display">\[
+\sum_{j=0}^{\infty}
+\frac32\left(\frac34\right)^j
+&lt;\infty.
+\]</span></p>
+<p>Therefore, by DCT with respect to the counting measure on <span class="math inline">\(\mathbb N_0\)</span>,</p>
+<p><span class="math display">\[
+\begin{aligned}
+\lim_{t\to\infty}
+\sum_{j=0}^{\infty}f_t(j)
+&amp;=\sum_{j=0}^{\infty}
+\lim_{t\to\infty}f_t(j)\\
+&amp;=0.
+\end{aligned}
+\]</span></p>
+<p>Hence,</p>
+<p><span class="math display">\[
+\frac{t}{U(t)}
+E\left(|X_1|1_{[|X_1|&gt;t]}\right)
+\to0.
+\]</span></p>
+</div>
+<div id="conclusion" class="section level5 hasAnchor">
+<h5>Conclusion<a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#conclusion" class="anchor-section" aria-label="Anchor link to header"></a></h5>
+<p>Replacing <span class="math inline">\(t\)</span> by <span class="math inline">\(a_n\)</span>, since <span class="math inline">\(a_n\to\infty\)</span>, we have</p>
+<p><span class="math display">\[
+\frac{a_n}{U(a_n)}
+E\left(|X_1|1_{[|X_1|&gt;a_n]}\right)
+\to0.
+\]</span></p>
+<p>Consequently,</p>
+<p><span class="math display">\[
+E\left|
+\frac1{a_n}
+\sum_{k=1}^n(R_{n,k}-E(R_{n,k}))
+\right|\to0.
+\]</span></p>
+<p>That is,</p>
+<p><span class="math display">\[
+\frac1{a_n}
+\sum_{k=1}^n(R_{n,k}-E(R_{n,k}))
+\xrightarrow{L^1}0,
+\]</span></p>
+<p>which implies</p>
+<p><span class="math display">\[
+\frac1{a_n}
+\sum_{k=1}^n(R_{n,k}-E(R_{n,k}))
+\xrightarrow{P}0.
+\]</span></p>
+<p>Recall that we have already established</p>
+<p><span class="math display">\[
+\frac{\sum_{k=1}^n(Y_{n,k}-\mu_n)}{a_n}
+\Rightarrow N(0,1).
+\]</span></p>
+<p>Finally, by Slutsky’s theorem,</p>
+<p><span class="math display">\[
+\begin{aligned}
+\frac{S_n}{a_n}
+&amp;=\frac{\sum_{k=1}^n(Y_{n,k}-\mu_n)}{a_n}\\
+&amp;\quad+
+\frac{\sum_{k=1}^n(R_{n,k}-E(R_{n,k}))}{a_n}\\
+&amp;\Rightarrow N(0,1).
+\end{aligned}
+\]</span></p>
+<p>This completes the proof of sufficiency.</p>
 
+</div>
+</div>
 </div>
 </div>
 </div>
