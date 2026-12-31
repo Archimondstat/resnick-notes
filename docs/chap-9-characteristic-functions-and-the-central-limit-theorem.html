@@ -23,7 +23,7 @@
 <meta name="author" content="Zhanwen Peng" />
 
 
-<meta name="date" content="2026-12-25" />
+<meta name="date" content="2026-12-31" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -774,6 +774,7 @@
 <li class="chapter" data-level="" data-path="chap-9-characteristic-functions-and-the-central-limit-theorem.html"><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#c-31"><i class="fa fa-check"></i>(c)</a></li>
 <li class="chapter" data-level="" data-path="chap-9-characteristic-functions-and-the-central-limit-theorem.html"><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#extra-exercise"><i class="fa fa-check"></i><strong>Extra exercise</strong></a></li>
 <li class="chapter" data-level="" data-path="chap-9-characteristic-functions-and-the-central-limit-theorem.html"><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#sufficiency-iirightarrowi"><i class="fa fa-check"></i>Sufficiency <span class="math inline">\((ii)\Rightarrow(i)\)</span></a></li>
+<li class="chapter" data-level="" data-path="chap-9-characteristic-functions-and-the-central-limit-theorem.html"><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#necessity-irightarrowii"><i class="fa fa-check"></i>Necessity <span class="math inline">\((i)\Rightarrow(ii)\)</span></a></li>
 </ul></li>
 </ul></li>
 </ul></li>
@@ -9028,6 +9029,955 @@ E\left|
 \end{aligned}
 \]</span></p>
 <p>This completes the proof of sufficiency.</p>
+</div>
+</div>
+<div id="necessity-irightarrowii" class="section level4 hasAnchor">
+<h4>Necessity <span class="math inline">\((i)\Rightarrow(ii)\)</span><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#necessity-irightarrowii" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<p>Suppose that <span class="math inline">\(\{X_n\}\)</span> is a sequence of non-degenerate iid random variables with <span class="math inline">\(E(X_1)=0\)</span>, and there exists a sequence of positive constants <span class="math inline">\(\{a_n\}\)</span> satisfying <span class="math inline">\(a_n\to\infty\)</span> such that</p>
+<p><span class="math display">\[
+\frac{S_n}{a_n}\Rightarrow N(0,1),
+\]</span></p>
+<p>where <span class="math inline">\(S_n=\sum_{k=1}^n X_k\)</span>.</p>
+<p>What we want to establish is that, for every <span class="math inline">\(x&gt;0\)</span>,</p>
+<p><span class="math display">\[
+\lim_{t\to\infty}\frac{U(tx)}{U(t)}=1,
+\]</span></p>
+<p>where</p>
+<p><span class="math display">\[
+U(t):=E\left(X_1^2 1_{[|X_1|\leq t]}\right).
+\]</span></p>
+<div id="step-1.-motivation-and-construction-of-the-intermediate-objective" class="section level5 hasAnchor">
+<h5>Step 1. Motivation and construction of the intermediate objective<a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#step-1.-motivation-and-construction-of-the-intermediate-objective" class="anchor-section" aria-label="Anchor link to header"></a></h5>
+<p>Recall that if <span class="math inline">\(E(X_1^2)&lt;\infty\)</span>, we could simply take</p>
+<p><span class="math display">\[
+s_n^2=nE(X_1^2)
+\]</span></p>
+<p>and obtain</p>
+<p><span class="math display">\[
+\frac{S_n}{s_n}\Rightarrow N(0,1).
+\]</span></p>
+<p>This suggests that even when we are uncertain about the existence of a finite second moment, the normalizing sequence <span class="math inline">\(\{a_n^2\}\)</span> should still have some relationship with the accumulated second moments.</p>
+<p>By MCT,</p>
+<p><span class="math display">\[
+E\left(X_1^2 1_{[|X_1|\leq t]}\right)
+\uparrow E(X_1^2)
+\]</span></p>
+<p>as <span class="math inline">\(t\uparrow\infty\)</span>, where the limit may be infinite.</p>
+<p>Since <span class="math inline">\(a_n\to\infty\)</span>, we may naturally investigate the behavior of</p>
+<p><span class="math display">\[
+\frac{nE\left(X_1^2 1_{[|X_1|\leq a_n]}\right)}
+{a_n^2}.
+\]</span></p>
+<p>Furthermore, considering the slowly varying property we want to establish, we may extend our investigation to</p>
+<p><span class="math display">\[
+\frac{nU(xa_n)}{a_n^2}
+=
+\frac{nE\left(X_1^2 1_{[|X_1|\leq xa_n]}\right)}
+{a_n^2},
+\qquad x&gt;0.
+\]</span></p>
+<p>Our first objective is to establish that</p>
+<p><span class="math display">\[
+\frac{nU(xa_n)}{a_n^2}\to1,
+\qquad \forall x&gt;0.
+\]</span></p>
+<p>If this holds, then we will immediately have</p>
+<p><span class="math display">\[
+\frac{U(xa_n)}{U(a_n)}\to1.
+\]</span></p>
+<p>What will remain is to investigate whether the sequence <span class="math inline">\(\{a_n\}\)</span> can approximate arbitrary sufficiently large arguments.</p>
+<p>Now observe that</p>
+<p><span class="math display">\[
+\frac{nU(xa_n)}{a_n^2}
+=
+nE\left[
+\left(\frac{X_1}{a_n}\right)^2
+1_{[|X_1/a_n|\leq x]}
+\right].
+\]</span></p>
+<p>Since <span class="math inline">\(X_1\)</span> is almost surely finite,</p>
+<p><span class="math display">\[
+\frac{X_1}{a_n}\xrightarrow{a.s.}0.
+\]</span></p>
+<p>Recall also that</p>
+<p><span class="math display">\[
+1-\cos y\sim\frac{y^2}{2},
+\qquad y\to0.
+\]</span></p>
+<p>This suggests that we may recover information about the truncated second moment by investigating the cosine function.</p>
+<p>Moreover, letting <span class="math inline">\(\phi\)</span> denote the chf of <span class="math inline">\(X_1\)</span>, we have</p>
+<p><span class="math display">\[
+E\left(1-\cos\frac{tX_1}{a_n}\right)
+=
+1-\operatorname{Re}\phi\left(\frac{t}{a_n}\right).
+\]</span></p>
+<p>This provides a connection between our objective and the chf of the normalized partial sums, whose limiting behavior is already known from our assumption.</p>
+<p>Therefore, we shall investigate</p>
+<p><span class="math display">\[
+nE\left[
+\left(1-\cos\frac{tX_1}{a_n}\right)
+1_{[|X_1|\leq xa_n]}
+\right]
+\]</span></p>
+<p>and subsequently compare it with</p>
+<p><span class="math display">\[
+nE\left[
+\left(\frac{tX_1}{a_n}\right)^2
+1_{[|X_1|\leq xa_n]}
+\right].
+\]</span></p>
+</div>
+<div id="step-2.-decomposition" class="section level5 hasAnchor">
+<h5>Step 2. Decomposition<a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#step-2.-decomposition" class="anchor-section" aria-label="Anchor link to header"></a></h5>
+<p>For fixed <span class="math inline">\(t\in\mathbb R\)</span> and <span class="math inline">\(x&gt;0\)</span>, write</p>
+<p><span class="math display">\[
+\begin{aligned}
+T_n(t,x)
+&amp;:=nE\left[
+\left(1-\cos\frac{tX_1}{a_n}\right)
+1_{[|X_1|\leq xa_n]}
+\right]\\
+&amp;=nE\left(1-\cos\frac{tX_1}{a_n}\right)\\
+&amp;\quad-
+nE\left[
+\left(1-\cos\frac{tX_1}{a_n}\right)
+1_{[|X_1|&gt;xa_n]}
+\right]\\
+&amp;=:A_{1,n}(t)-A_{2,n}(t,x).
+\end{aligned}
+\]</span></p>
+<p>We investigate these two terms separately.</p>
+</div>
+<div id="step-3.-investigation-of-a_1nt" class="section level5 hasAnchor">
+<h5>Step 3. Investigation of <span class="math inline">\(A_{1,n}(t)\)</span><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#step-3.-investigation-of-a_1nt" class="anchor-section" aria-label="Anchor link to header"></a></h5>
+<p>Observe that</p>
+<p><span class="math display">\[
+A_{1,n}(t)
+=n\left(1-\operatorname{Re}
+\phi\left(\frac{t}{a_n}\right)\right).
+\]</span></p>
+<p>By independence and the continuity theorem, since</p>
+<p><span class="math display">\[
+\frac{S_n}{a_n}\Rightarrow N(0,1),
+\]</span></p>
+<p>we have</p>
+<p><span class="math display">\[
+\left(\phi\left(\frac{t}{a_n}\right)\right)^n
+\to\exp\left(-\frac{t^2}{2}\right)
+\]</span></p>
+<p>locally uniformly in <span class="math inline">\(t\)</span>.</p>
+<p>We should therefore try to establish a connection between the real part of the chf and its modulus.</p>
+<p>For any <span class="math inline">\(z\in\mathbb C\)</span>, writing <span class="math inline">\(z=a+bi\)</span>, we have</p>
+<p><span class="math display">\[
+\begin{aligned}
+1-\operatorname{Re}z
+&amp;=1-a\\
+&amp;=\frac12\left((a-1)^2+b^2\right)
++\frac12\left(1-a^2-b^2\right)\\
+&amp;=\frac12|z-1|^2
++\frac12(1-|z|^2).
+\end{aligned}
+\]</span></p>
+<p>Consequently,</p>
+<p><span class="math display">\[
+\begin{aligned}
+2A_{1,n}(t)
+&amp;=n\left(1-
+\left|\phi\left(\frac{t}{a_n}\right)\right|^2
+\right)\\
+&amp;\quad+n\left|
+\phi\left(\frac{t}{a_n}\right)-1
+\right|^2\\
+&amp;=:B_{1,n}(t)+B_{2,n}(t).
+\end{aligned}
+\]</span></p>
+<div id="investigation-of-b_1nt" class="section level6 hasAnchor">
+<h6>Investigation of <span class="math inline">\(B_{1,n}(t)\)</span><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#investigation-of-b_1nt" class="anchor-section" aria-label="Anchor link to header"></a></h6>
+<p>Let</p>
+<p><span class="math display">\[
+b_n(t):=
+\left|\phi\left(\frac{t}{a_n}\right)\right|^2.
+\]</span></p>
+<p>By continuity of <span class="math inline">\(\phi\)</span> at zero,</p>
+<p><span class="math display">\[
+b_n(t)\to1.
+\]</span></p>
+<p>Also,</p>
+<p><span class="math display">\[
+b_n(t)^n
+=
+\left|
+\left(\phi\left(\frac{t}{a_n}\right)\right)^n
+\right|^2
+\to e^{-t^2}.
+\]</span></p>
+<p>Taking logarithms, we obtain</p>
+<p><span class="math display">\[
+n\log b_n(t)\to-t^2.
+\]</span></p>
+<p>Since</p>
+<p><span class="math display">\[
+\log(1-y)\sim-y,
+\qquad y\to0,
+\]</span></p>
+<p>for fixed <span class="math inline">\(t\neq0\)</span>, we have</p>
+<p><span class="math display">\[
+\begin{aligned}
+n(1-b_n(t))
+&amp;\sim-n\log(1-(1-b_n(t)))\\
+&amp;=-n\log b_n(t)\\
+&amp;\to t^2.
+\end{aligned}
+\]</span></p>
+<p>The conclusion also holds trivially for <span class="math inline">\(t=0\)</span>.</p>
+<p>Therefore,</p>
+<p><span class="math display">\[
+B_{1,n}(t)\to t^2.
+\]</span></p>
+</div>
+<div id="investigation-of-b_2nt" class="section level6 hasAnchor">
+<h6>Investigation of <span class="math inline">\(B_{2,n}(t)\)</span><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#investigation-of-b_2nt" class="anchor-section" aria-label="Anchor link to header"></a></h6>
+<p>Write</p>
+<p><span class="math display">\[
+B_{2,n}(t)
+=
+\frac{n}{a_n^2}
+a_n^2\left|
+\phi\left(\frac{t}{a_n}\right)-1
+\right|^2.
+\]</span></p>
+<p>Since <span class="math inline">\(E|X_1|&lt;\infty\)</span>, the chf is differentiable at zero, and</p>
+<p><span class="math display">\[
+\phi&#39;(0)=iE(X_1)=0.
+\]</span></p>
+<p>Hence, for each fixed <span class="math inline">\(t\)</span>,</p>
+<p><span class="math display">\[
+a_n^2\left|
+\phi\left(\frac{t}{a_n}\right)-1
+\right|^2
+\to |t\phi&#39;(0)|^2=0.
+\]</span></p>
+<p>Thus, to establish that <span class="math inline">\(B_{2,n}(t)\to0\)</span>, it suffices to show that</p>
+<p><span class="math display">\[
+\frac{n}{a_n^2}=O(1).
+\]</span></p>
+<p>We may obtain help from our previous investigation of <span class="math inline">\(B_{1,n}(t)\)</span>.</p>
+<p>Taking <span class="math inline">\(t=1\)</span>, we have</p>
+<p><span class="math display">\[
+\frac{n}{a_n^2}
+a_n^2\left(
+1-\left|\phi\left(\frac1{a_n}\right)\right|^2
+\right)
+\to1.
+\]</span></p>
+<p>Let</p>
+<p><span class="math display">\[
+D_n:=a_n^2\left(
+1-\left|\phi\left(\frac1{a_n}\right)\right|^2
+\right).
+\]</span></p>
+<p>Using our previous algebraic identity, we obtain</p>
+<p><span class="math display">\[
+\begin{aligned}
+D_n
+&amp;=2a_n^2 E\left(
+1-\cos\frac{X_1}{a_n}
+\right)\\
+&amp;\quad-a_n^2\left|
+\phi\left(\frac1{a_n}\right)-1
+\right|^2.
+\end{aligned}
+\]</span></p>
+<p>The second term converges to zero by our previous discussion.</p>
+<p>For the first term, observe that</p>
+<p><span class="math display">\[
+2a_n^2\left(1-\cos\frac{X_1}{a_n}\right)
+\xrightarrow{a.s.}X_1^2.
+\]</span></p>
+<p>By Fatou’s lemma,</p>
+<p><span class="math display">\[
+\begin{aligned}
+\liminf_{n\to\infty}D_n
+&amp;=\liminf_{n\to\infty}
+E\left[
+2a_n^2\left(1-\cos\frac{X_1}{a_n}\right)
+\right]\\
+&amp;\geq
+E\left[
+\liminf_{n\to\infty}
+2a_n^2\left(1-\cos\frac{X_1}{a_n}\right)
+\right]\\
+&amp;=E(X_1^2)&gt;0,
+\end{aligned}
+\]</span></p>
+<p>where the last inequality follows from the non-degeneracy of <span class="math inline">\(X_1\)</span>.</p>
+<p>Notice that this argument remains valid even when <span class="math inline">\(E(X_1^2)=\infty\)</span>.</p>
+<p>Choose a finite constant <span class="math inline">\(C\)</span> such that</p>
+<p><span class="math display">\[
+0&lt;C&lt;\liminf_{n\to\infty}D_n.
+\]</span></p>
+<p>Then, for sufficiently large <span class="math inline">\(n\)</span>, we have both</p>
+<p><span class="math display">\[
+D_n\geq C
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+\frac{n}{a_n^2}D_n\leq2.
+\]</span></p>
+<p>Consequently,</p>
+<p><span class="math display">\[
+\frac{n}{a_n^2}\leq\frac2C,
+\]</span></p>
+<p>which establishes that</p>
+<p><span class="math display">\[
+\frac{n}{a_n^2}=O(1).
+\]</span></p>
+<p>It follows that</p>
+<p><span class="math display">\[
+B_{2,n}(t)\to0.
+\]</span></p>
+<p>Combining the two parts, we obtain</p>
+<p><span class="math display">\[
+2A_{1,n}(t)
+=B_{1,n}(t)+B_{2,n}(t)
+\to t^2.
+\]</span></p>
+<p>Therefore, defining</p>
+<p><span class="math display">\[
+q_n(t):=
+nE\left(1-\cos\frac{tX_1}{a_n}\right),
+\]</span></p>
+<p>we have established that</p>
+<p><span class="math display">\[
+\boxed{
+q_n(t)\to\frac{t^2}{2},
+\qquad \forall t\in\mathbb R.
+}
+\]</span></p>
+</div>
+</div>
+<div id="step-4.-investigation-of-a_2ntx" class="section level5 hasAnchor">
+<h5>Step 4. Investigation of <span class="math inline">\(A_{2,n}(t,x)\)</span><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#step-4.-investigation-of-a_2ntx" class="anchor-section" aria-label="Anchor link to header"></a></h5>
+<p>Recall that</p>
+<p><span class="math display">\[
+\begin{aligned}
+0\leq A_{2,n}(t,x)
+&amp;=nE\left[
+\left(1-\cos\frac{tX_1}{a_n}\right)
+1_{[|X_1|&gt;xa_n]}
+\right]\\
+&amp;\leq2nP(|X_1|&gt;xa_n).
+\end{aligned}
+\]</span></p>
+<p>Therefore, we should investigate whether</p>
+<p><span class="math display">\[
+nP(|X_1|&gt;\varepsilon a_n)\to0,
+\qquad \forall\varepsilon&gt;0.
+\]</span></p>
+<div id="construction-of-an-auxiliary-function" class="section level6 hasAnchor">
+<h6>Construction of an auxiliary function<a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#construction-of-an-auxiliary-function" class="anchor-section" aria-label="Anchor link to header"></a></h6>
+<p>Suppose that we could construct a nonnegative measurable function <span class="math inline">\(K\)</span> satisfying the following two conditions.</p>
+<ol style="list-style-type: lower-roman">
+<li>For every <span class="math inline">\(\varepsilon&gt;0\)</span>,</li>
+</ol>
+<p><span class="math display">\[
+\inf_{|y|\geq\varepsilon}K(y)
+=:c_\varepsilon&gt;0.
+\]</span></p>
+<ol start="2" style="list-style-type: lower-roman">
+<li></li>
+</ol>
+<p><span class="math display">\[
+nE\left[K\left(\frac{X_1}{a_n}\right)\right]\to0.
+\]</span></p>
+<p>The first condition guarantees that, on the event
+<span class="math inline">\([|X_1|&gt;\varepsilon a_n]\)</span>, we have</p>
+<p><span class="math display">\[
+K\left(\frac{X_1}{a_n}\right)\geq c_\varepsilon.
+\]</span></p>
+<p>Then by Markov’s inequality and the second condition,</p>
+<p><span class="math display">\[
+\begin{aligned}
+nP(|X_1|&gt;\varepsilon a_n)
+&amp;\leq nP\left(
+K\left(\frac{X_1}{a_n}\right)
+\geq c_\varepsilon
+\right)\\
+&amp;\leq
+\frac{n}{c_\varepsilon}
+E\left[K\left(\frac{X_1}{a_n}\right)\right]\\
+&amp;\to0.
+\end{aligned}
+\]</span></p>
+<p>The question is how to construct such a function using the information we have already obtained.</p>
+<p>Recall that</p>
+<p><span class="math display">\[
+q_n(t)\to\frac{t^2}{2}.
+\]</span></p>
+<p>Taking advantage of the quadratic form of the limit, we may consider</p>
+<p><span class="math display">\[
+4q_n(t)-q_n(2t)
+\to2t^2-2t^2=0.
+\]</span></p>
+<p>The reason for doing this is that</p>
+<p><span class="math display">\[
+\begin{aligned}
+4(1-\cos y)-(1-\cos 2y)
+&amp;=4-4\cos y-2+2\cos^2y\\
+&amp;=2(1-\cos y)^2.
+\end{aligned}
+\]</span></p>
+<p>Consequently,</p>
+<p><span class="math display">\[
+nE\left[
+\left(1-\cos\frac{tX_1}{a_n}\right)^2
+\right]
+=
+\frac{4q_n(t)-q_n(2t)}2
+\to0.
+\]</span></p>
+<p>So we may first consider</p>
+<p><span class="math display">\[
+g_t(y)=(1-\cos(ty))^2.
+\]</span></p>
+<p>For every fixed <span class="math inline">\(t\)</span>, this function satisfies condition (ii).</p>
+<p>However, for <span class="math inline">\(t\neq0\)</span>, its zeros are</p>
+<p><span class="math display">\[
+y=\frac{2k\pi}{t},
+\qquad k\in\mathbb Z.
+\]</span></p>
+<p>Thus, even arbitrarily large values of <span class="math inline">\(|y|\)</span> may give <span class="math inline">\(g_t(y)=0\)</span>, and condition (i) fails.</p>
+<p>Fortunately, our previous convergence holds for every fixed <span class="math inline">\(t\)</span>.</p>
+<p>This suggests that we may average the values of <span class="math inline">\(g_t(y)\)</span> over <span class="math inline">\(t\in[0,1]\)</span>.</p>
+<p>Define</p>
+<p><span class="math display">\[
+\boxed{
+K(y):=\int_0^1(1-\cos(ty))^2\,dt.
+}
+\]</span></p>
+</div>
+<div id="verification-of-condition-i" class="section level6 hasAnchor">
+<h6>Verification of condition (i)<a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#verification-of-condition-i" class="anchor-section" aria-label="Anchor link to header"></a></h6>
+<p>First, <span class="math inline">\(K\)</span> is nonnegative, even and continuous.</p>
+<p>For any fixed <span class="math inline">\(y\neq0\)</span>, the integrand vanishes only when</p>
+<p><span class="math display">\[
+t=\frac{2k\pi}{y},
+\qquad k\in\mathbb Z.
+\]</span></p>
+<p>These points form a set of Lebesgue measure zero. Therefore,</p>
+<p><span class="math display">\[
+K(y)&gt;0,\qquad y\neq0.
+\]</span></p>
+<p>However, pointwise positivity alone is insufficient to establish condition (i), since the region <span class="math inline">\([|y|\geq\varepsilon]\)</span> is unbounded.</p>
+<p>To investigate the behavior of <span class="math inline">\(K(y)\)</span> at infinity, observe that, for <span class="math inline">\(y\neq0\)</span>,</p>
+<p><span class="math display">\[
+\begin{aligned}
+K(y)
+&amp;=\int_0^1
+\left(1-2\cos(ty)+\cos^2(ty)\right)\,dt\\
+&amp;=\int_0^1
+\left(
+\frac32-2\cos(ty)+\frac12\cos(2ty)
+\right)\,dt\\
+&amp;=\left[
+\frac32t-\frac{2\sin(ty)}{y}
++\frac{\sin(2ty)}{4y}
+\right]_0^1\\
+&amp;=\frac32-\frac{2\sin y}{y}
++\frac{\sin(2y)}{4y}\\
+&amp;\to\frac32
+\end{aligned}
+\]</span></p>
+<p>as <span class="math inline">\(|y|\to\infty\)</span>.</p>
+<p>Equivalently,</p>
+<p><span class="math display">\[
+K(y)=\frac1{|y|}
+\int_0^{|y|}(1-\cos u)^2\,du.
+\]</span></p>
+<p>Thus, we are taking the average of a nonnegative periodic function over an increasingly long interval.</p>
+<p>Fix <span class="math inline">\(\varepsilon&gt;0\)</span>. Choose <span class="math inline">\(M&gt;\varepsilon\)</span> sufficiently large such that</p>
+<p><span class="math display">\[
+K(y)\geq1,\qquad |y|\geq M.
+\]</span></p>
+<p>On the compact interval <span class="math inline">\([\varepsilon,M]\)</span>, <span class="math inline">\(K\)</span> is continuous and strictly positive. By the extreme value theorem, there exists some <span class="math inline">\(y_0\in[\varepsilon,M]\)</span> such that</p>
+<p><span class="math display">\[
+\inf_{y\in[\varepsilon,M]}K(y)
+=K(y_0)&gt;0.
+\]</span></p>
+<p>Combining these two regions and using the evenness of <span class="math inline">\(K\)</span>, we obtain</p>
+<p><span class="math display">\[
+\inf_{|y|\geq\varepsilon}K(y)
+\geq\min\{1,K(y_0)\}&gt;0.
+\]</span></p>
+<p>Therefore, condition (i) is satisfied.</p>
+</div>
+<div id="verification-of-condition-ii" class="section level6 hasAnchor">
+<h6>Verification of condition (ii)<a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#verification-of-condition-ii" class="anchor-section" aria-label="Anchor link to header"></a></h6>
+<p>By Tonelli’s theorem,</p>
+<p><span class="math display">\[
+\begin{aligned}
+nE\left[K\left(\frac{X_1}{a_n}\right)\right]
+&amp;=nE\left[
+\int_0^1
+\left(1-\cos\frac{tX_1}{a_n}\right)^2dt
+\right]\\
+&amp;=\int_0^1
+nE\left[
+\left(1-\cos\frac{tX_1}{a_n}\right)^2
+\right]dt\\
+&amp;=\int_0^1
+\frac{4q_n(t)-q_n(2t)}2\,dt.
+\end{aligned}
+\]</span></p>
+<p>We have already established that</p>
+<p><span class="math display">\[
+\frac{4q_n(t)-q_n(2t)}2\to0
+\]</span></p>
+<p>pointwise.</p>
+<p>To apply DCT, we still need an integrable dominating function on <span class="math inline">\([0,1]\)</span>.</p>
+<p>Notice that</p>
+<p><span class="math display">\[
+\begin{aligned}
+0
+&amp;\leq\frac{4q_n(t)-q_n(2t)}2\\
+&amp;\leq2q_n(t)\\
+&amp;=B_{1,n}(t)+B_{2,n}(t).
+\end{aligned}
+\]</span></p>
+<p>We may therefore revisit our investigation of <span class="math inline">\(B_{1,n}(t)\)</span> and <span class="math inline">\(B_{2,n}(t)\)</span>.</p>
+<p>For <span class="math inline">\(B_{1,n}(t)\)</span>, recall that</p>
+<p><span class="math display">\[
+b_n(t)=\left|\phi\left(\frac{t}{a_n}\right)\right|^2.
+\]</span></p>
+<p>Since the convergence of the chfs of <span class="math inline">\(S_n/a_n\)</span> is locally uniform, we have</p>
+<p><span class="math display">\[
+\sup_{t\in[0,1]}
+\left|b_n(t)^n-e^{-t^2}\right|\to0.
+\]</span></p>
+<p>Also,</p>
+<p><span class="math display">\[
+\inf_{t\in[0,1]}e^{-t^2}=\frac1e&gt;0.
+\]</span></p>
+<p>Hence, for sufficiently large <span class="math inline">\(n\)</span>,</p>
+<p><span class="math display">\[
+\inf_{t\in[0,1]}b_n(t)^n\geq\frac1{2e}.
+\]</span></p>
+<p>Using the inequality <span class="math inline">\(1-y\leq-\log y\)</span> for <span class="math inline">\(y&gt;0\)</span>, we obtain, uniformly over <span class="math inline">\(t\in[0,1]\)</span>,</p>
+<p><span class="math display">\[
+\begin{aligned}
+B_{1,n}(t)
+&amp;=n(1-b_n(t))\\
+&amp;\leq-n\log b_n(t)\\
+&amp;=-\log(b_n(t)^n)\\
+&amp;\leq-\log\frac1{2e}\\
+&amp;=1+\log2.
+\end{aligned}
+\]</span></p>
+<p>Therefore,</p>
+<p><span class="math display">\[
+\sup_{t\in[0,1]}B_{1,n}(t)=O(1).
+\]</span></p>
+<p>For <span class="math inline">\(B_{2,n}(t)\)</span>, using the inequality
+<span class="math inline">\(|e^{iy}-1|\leq|y|\)</span>, we have</p>
+<p><span class="math display">\[
+\begin{aligned}
+\left|\phi\left(\frac{t}{a_n}\right)-1\right|^2
+&amp;=\left|
+E\left(e^{itX_1/a_n}-1\right)
+\right|^2\\
+&amp;\leq
+\left(E\left|e^{itX_1/a_n}-1\right|\right)^2\\
+&amp;\leq
+\frac{t^2}{a_n^2}(E|X_1|)^2.
+\end{aligned}
+\]</span></p>
+<p>Since <span class="math inline">\(E|X_1|&lt;\infty\)</span> and <span class="math inline">\(n/a_n^2=O(1)\)</span>,</p>
+<p><span class="math display">\[
+\begin{aligned}
+\sup_{t\in[0,1]}B_{2,n}(t)
+&amp;=\sup_{t\in[0,1]}
+n\left|\phi\left(\frac{t}{a_n}\right)-1\right|^2\\
+&amp;\leq\frac{n}{a_n^2}(E|X_1|)^2\\
+&amp;=O(1).
+\end{aligned}
+\]</span></p>
+<p>Consequently,</p>
+<p><span class="math display">\[
+\sup_{t\in[0,1]}q_n(t)=O(1).
+\]</span></p>
+<p>The integrand is therefore dominated by a finite constant on <span class="math inline">\([0,1]\)</span> for all sufficiently large <span class="math inline">\(n\)</span>.</p>
+<p>By DCT,</p>
+<p><span class="math display">\[
+\begin{aligned}
+nE\left[K\left(\frac{X_1}{a_n}\right)\right]
+&amp;=\int_0^1
+\frac{4q_n(t)-q_n(2t)}2\,dt\\
+&amp;\to0.
+\end{aligned}
+\]</span></p>
+<p>Thus, condition (ii) is also satisfied.</p>
+<p>Combining both conditions, we finally obtain</p>
+<p><span class="math display">\[
+\boxed{
+nP(|X_1|&gt;\varepsilon a_n)\to0,
+\qquad\forall\varepsilon&gt;0.
+}
+\]</span></p>
+<p>In particular, taking <span class="math inline">\(\varepsilon=x\)</span>, we have</p>
+<p><span class="math display">\[
+0\leq A_{2,n}(t,x)
+\leq2nP(|X_1|&gt;xa_n)\to0.
+\]</span></p>
+</div>
+</div>
+<div id="step-5.-recovering-the-truncated-second-moment" class="section level5 hasAnchor">
+<h5>Step 5. Recovering the truncated second moment<a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#step-5.-recovering-the-truncated-second-moment" class="anchor-section" aria-label="Anchor link to header"></a></h5>
+<p>So far, we have established that</p>
+<p><span class="math display">\[
+A_{1,n}(t)\to\frac{t^2}{2}
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+A_{2,n}(t,x)\to0.
+\]</span></p>
+<p>Consequently,</p>
+<p><span class="math display">\[
+\boxed{
+T_n(t,x)
+=nE\left[
+\left(1-\cos\frac{tX_1}{a_n}\right)
+1_{[|X_1|\leq xa_n]}
+\right]
+\to\frac{t^2}{2}.
+}
+\]</span></p>
+<p>Now we should revisit our original objective,</p>
+<p><span class="math display">\[
+\frac{nU(xa_n)}{a_n^2}
+=
+nE\left[
+\left(\frac{X_1}{a_n}\right)^2
+1_{[|X_1|\leq xa_n]}
+\right].
+\]</span></p>
+<p>Recall that</p>
+<p><span class="math display">\[
+1-\cos y\sim\frac{y^2}{2},
+\qquad y\to0.
+\]</span></p>
+<p>Therefore, for every <span class="math inline">\(\eta\in(0,1)\)</span>, there exists some <span class="math inline">\(\delta&gt;0\)</span> such that whenever <span class="math inline">\(|y|&lt;\delta\)</span>,</p>
+<p><span class="math display">\[
+(1-\eta)\frac{y^2}{2}
+\leq1-\cos y
+\leq(1+\eta)\frac{y^2}{2}.
+\]</span></p>
+<p>Equivalently,</p>
+<p><span class="math display">\[
+\frac{2}{1+\eta}(1-\cos y)
+\leq y^2
+\leq\frac{2}{1-\eta}(1-\cos y).
+\]</span></p>
+<p>The advantage of introducing the parameter <span class="math inline">\(t\)</span> now becomes apparent.</p>
+<p>Fix <span class="math inline">\(x&gt;0\)</span>. On the event <span class="math inline">\([|X_1|\leq xa_n]\)</span>, we have</p>
+<p><span class="math display">\[
+\left|\frac{tX_1}{a_n}\right|
+\leq |t|x.
+\]</span></p>
+<p>Thus, we may choose a fixed <span class="math inline">\(t\)</span> satisfying</p>
+<p><span class="math display">\[
+0&lt;t&lt;\frac{\delta}{x}.
+\]</span></p>
+<p>With this choice, the preceding Taylor inequality holds throughout the truncated event for every <span class="math inline">\(n\)</span>.</p>
+<p>Consequently, on <span class="math inline">\([|X_1|\leq xa_n]\)</span>,</p>
+<p><span class="math display">\[
+\frac{2}{1+\eta}
+\left(1-\cos\frac{tX_1}{a_n}\right)
+\leq
+\left(\frac{tX_1}{a_n}\right)^2
+\leq
+\frac{2}{1-\eta}
+\left(1-\cos\frac{tX_1}{a_n}\right).
+\]</span></p>
+<p>Multiplying by</p>
+<p><span class="math display">\[
+\frac{n}{t^2}1_{[|X_1|\leq xa_n]}
+\]</span></p>
+<p>and taking expectations, we obtain</p>
+<p><span class="math display">\[
+\begin{aligned}
+&amp;\frac{2}{1+\eta}\frac{n}{t^2}
+E\left[
+\left(1-\cos\frac{tX_1}{a_n}\right)
+1_{[|X_1|\leq xa_n]}
+\right]\\
+&amp;\qquad\leq
+nE\left[
+\left(\frac{X_1}{a_n}\right)^2
+1_{[|X_1|\leq xa_n]}
+\right]\\
+&amp;\qquad\leq
+\frac{2}{1-\eta}\frac{n}{t^2}
+E\left[
+\left(1-\cos\frac{tX_1}{a_n}\right)
+1_{[|X_1|\leq xa_n]}
+\right].
+\end{aligned}
+\]</span></p>
+<p>That is,</p>
+<p><span class="math display">\[
+\frac{2T_n(t,x)}{(1+\eta)t^2}
+\leq
+\frac{nU(xa_n)}{a_n^2}
+\leq
+\frac{2T_n(t,x)}{(1-\eta)t^2}.
+\]</span></p>
+<p>Since <span class="math inline">\(T_n(t,x)\to t^2/2\)</span>, letting <span class="math inline">\(n\to\infty\)</span> gives</p>
+<p><span class="math display">\[
+\begin{aligned}
+\frac1{1+\eta}
+&amp;\leq
+\liminf_{n\to\infty}\frac{nU(xa_n)}{a_n^2}\\
+&amp;\leq
+\limsup_{n\to\infty}\frac{nU(xa_n)}{a_n^2}\\
+&amp;\leq\frac1{1-\eta}.
+\end{aligned}
+\]</span></p>
+<p>Finally, letting <span class="math inline">\(\eta\downarrow0\)</span>, we obtain</p>
+<p><span class="math display">\[
+\boxed{
+\frac{nU(xa_n)}{a_n^2}\to1,
+\qquad\forall x&gt;0.
+}
+\]</span></p>
+<p>In particular, taking <span class="math inline">\(x=1\)</span>, we have</p>
+<p><span class="math display">\[
+a_n^2\sim nU(a_n).
+\]</span></p>
+<p>This confirms our original intuition concerning the relationship between the normalizing sequence and the truncated second moment.</p>
+<p>Furthermore,</p>
+<p><span class="math display">\[
+\begin{aligned}
+\frac{U(xa_n)}{U(a_n)}
+&amp;=\frac{nU(xa_n)}{a_n^2}
+\frac{a_n^2}{nU(a_n)}\\
+&amp;\to1.
+\end{aligned}
+\]</span></p>
+<p>What remains is to investigate whether our sequence <span class="math inline">\(\{a_n\}\)</span> can approximate arbitrary sufficiently large arguments so that we may obtain</p>
+<p><span class="math display">\[
+\frac{U(tx)}{U(t)}\to1
+\]</span></p>
+<p>as <span class="math inline">\(t\to\infty\)</span>.</p>
+</div>
+<div id="step-6.-investigation-of-the-normalizing-sequence" class="section level5 hasAnchor">
+<h5>Step 6. Investigation of the normalizing sequence<a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#step-6.-investigation-of-the-normalizing-sequence" class="anchor-section" aria-label="Anchor link to header"></a></h5>
+<p>Recall that</p>
+<p><span class="math display">\[
+\frac{S_n}{a_n}\Rightarrow N(0,1).
+\]</span></p>
+<p>Observe that</p>
+<p><span class="math display">\[
+\frac{S_{n+1}}{a_n}
+=
+\frac{S_n}{a_n}
++
+\frac{X_{n+1}}{a_n}.
+\]</span></p>
+<p>Since <span class="math inline">\(\{X_n\}\)</span> are identically distributed and <span class="math inline">\(a_n\to\infty\)</span>, for every <span class="math inline">\(\varepsilon&gt;0\)</span>,</p>
+<p><span class="math display">\[
+\begin{aligned}
+P\left(\left|\frac{X_{n+1}}{a_n}\right|&gt;\varepsilon\right)
+&amp;=P(|X_1|&gt;\varepsilon a_n)\\
+&amp;\to0.
+\end{aligned}
+\]</span></p>
+<p>Thus,</p>
+<p><span class="math display">\[
+\frac{X_{n+1}}{a_n}\xrightarrow{P}0.
+\]</span></p>
+<p>By Slutsky’s theorem,</p>
+<p><span class="math display">\[
+\frac{S_{n+1}}{a_n}\Rightarrow N(0,1).
+\]</span></p>
+<p>Meanwhile, by our original assumption,</p>
+<p><span class="math display">\[
+\frac{S_{n+1}}{a_{n+1}}\Rightarrow N(0,1).
+\]</span></p>
+<p>Let</p>
+<p><span class="math display">\[
+c_n:=\frac{a_{n+1}}{a_n}.
+\]</span></p>
+<p>Then</p>
+<p><span class="math display">\[
+\frac{S_{n+1}}{a_n}
+=c_n\frac{S_{n+1}}{a_{n+1}}.
+\]</span></p>
+<p>At this stage, we do not know whether <span class="math inline">\(\{c_n\}\)</span> converges.</p>
+<p>For any subsequence <span class="math inline">\(\{c_{n_k}\}\)</span>, we may extract a further subsequence <span class="math inline">\(\{c_{n_{k_j}}\}\)</span> converging to some <span class="math inline">\(c\in[0,\infty]\)</span>.</p>
+<p>For simplicity, denote this further subsequence by <span class="math inline">\(\{c_m\}\)</span>.</p>
+<p><strong>Case 1. <span class="math inline">\(c=0\)</span>.</strong></p>
+<p>By Slutsky’s theorem,</p>
+<p><span class="math display">\[
+\frac{S_{m+1}}{a_m}
+=c_m\frac{S_{m+1}}{a_{m+1}}
+\xrightarrow{P}0,
+\]</span></p>
+<p>which contradicts</p>
+<p><span class="math display">\[
+\frac{S_{m+1}}{a_m}\Rightarrow N(0,1).
+\]</span></p>
+<p><strong>Case 2. <span class="math inline">\(c=\infty\)</span>.</strong></p>
+<p>Similarly,</p>
+<p><span class="math display">\[
+\frac{S_{m+1}}{a_{m+1}}
+=\frac1{c_m}\frac{S_{m+1}}{a_m}
+\xrightarrow{P}0,
+\]</span></p>
+<p>which also leads to a contradiction.</p>
+<p><strong>Case 3. <span class="math inline">\(0&lt;c&lt;\infty\)</span>.</strong></p>
+<p>Let <span class="math inline">\(Z\sim N(0,1)\)</span>.</p>
+<p>By Slutsky’s theorem,</p>
+<p><span class="math display">\[
+c_m\frac{S_{m+1}}{a_{m+1}}
+\Rightarrow cZ.
+\]</span></p>
+<p>On the other hand,</p>
+<p><span class="math display">\[
+c_m\frac{S_{m+1}}{a_{m+1}}
+=\frac{S_{m+1}}{a_m}
+\Rightarrow Z.
+\]</span></p>
+<p>By uniqueness of the limiting distribution,</p>
+<p><span class="math display">\[
+cZ\stackrel{d}{=}Z.
+\]</span></p>
+<p>Since <span class="math inline">\(cZ\sim N(0,c^2)\)</span> and <span class="math inline">\(c&gt;0\)</span>, we must have <span class="math inline">\(c=1\)</span>.</p>
+<p>Thus, every subsequence of <span class="math inline">\(\{c_n\}\)</span> admits a further subsequence converging to <span class="math inline">\(1\)</span>.</p>
+<p>By the subsequence principle,</p>
+<p><span class="math display">\[
+\boxed{
+\frac{a_{n+1}}{a_n}\to1.
+}
+\]</span></p>
+</div>
+<div id="step-7.-extending-the-convergence-to-arbitrary-arguments" class="section level5 hasAnchor">
+<h5>Step 7. Extending the convergence to arbitrary arguments<a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#step-7.-extending-the-convergence-to-arbitrary-arguments" class="anchor-section" aria-label="Anchor link to header"></a></h5>
+<p>Although <span class="math inline">\(a_n\to\infty\)</span> and <span class="math inline">\(a_{n+1}/a_n\to1\)</span>, the sequence <span class="math inline">\(\{a_n\}\)</span> may fail to be monotone.</p>
+<p>What we need is a way to locate each sufficiently large <span class="math inline">\(t\)</span> between two consecutive terms of <span class="math inline">\(\{a_n\}\)</span>.</p>
+<p>For sufficiently large <span class="math inline">\(t\)</span>, define</p>
+<p><span class="math display">\[
+A_t:=\{n\in\mathbb N:a_n\leq t\}
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+m(t):=\max A_t.
+\]</span></p>
+<p>The intuition is to select the last index for which the corresponding normalizing constant does not exceed <span class="math inline">\(t\)</span>.</p>
+<p>We need to verify the following three properties.</p>
+<p><strong>(i) <span class="math inline">\(m(t)\)</span> is well-defined for sufficiently large <span class="math inline">\(t\)</span>.</strong></p>
+<p>For <span class="math inline">\(t\geq a_1\)</span>, we have <span class="math inline">\(1\in A_t\)</span>, so <span class="math inline">\(A_t\)</span> is nonempty.</p>
+<p>Moreover, since <span class="math inline">\(a_n\to\infty\)</span>, for every fixed <span class="math inline">\(t&gt;0\)</span>, there exists some <span class="math inline">\(N(t)\)</span> such that</p>
+<p><span class="math display">\[
+a_n&gt;t,\qquad\forall n\geq N(t).
+\]</span></p>
+<p>Consequently, <span class="math inline">\(A_t\)</span> contains only finitely many elements.</p>
+<p>Therefore, <span class="math inline">\(m(t)\)</span> is well-defined for sufficiently large <span class="math inline">\(t\)</span>.</p>
+<p><strong>(ii) <span class="math inline">\(m(t)\to\infty\)</span> as <span class="math inline">\(t\to\infty\)</span>.</strong></p>
+<p>Fix any <span class="math inline">\(M\in\mathbb N\)</span>.</p>
+<p>Whenever <span class="math inline">\(t\geq a_M\)</span>, we have <span class="math inline">\(M\in A_t\)</span>, and consequently,</p>
+<p><span class="math display">\[
+m(t)=\max A_t\geq M.
+\]</span></p>
+<p>Since <span class="math inline">\(M\)</span> is arbitrary,</p>
+<p><span class="math display">\[
+m(t)\to\infty.
+\]</span></p>
+<p><strong>(iii) <span class="math inline">\(a_{m(t)}\leq t&lt;a_{m(t)+1}\)</span>.</strong></p>
+<p>By definition,</p>
+<p><span class="math display">\[
+a_{m(t)}\leq t.
+\]</span></p>
+<p>If <span class="math inline">\(a_{m(t)+1}\leq t\)</span>, then <span class="math inline">\(m(t)+1\in A_t\)</span>, contradicting the definition of <span class="math inline">\(m(t)\)</span>.</p>
+<p>Thus,</p>
+<p><span class="math display">\[
+a_{m(t)}\leq t&lt;a_{m(t)+1}.
+\]</span></p>
+<p>For convenience, write <span class="math inline">\(m=m(t)\)</span>.</p>
+<p>Since <span class="math inline">\(m\to\infty\)</span> as <span class="math inline">\(t\to\infty\)</span>, we have</p>
+<p><span class="math display">\[
+1\leq\frac{t}{a_m}
+&lt;
+\frac{a_{m+1}}{a_m}\to1.
+\]</span></p>
+<p>Consequently,</p>
+<p><span class="math display">\[
+a_m\sim t\sim a_{m+1}.
+\]</span></p>
+</div>
+<div id="step-8.-the-final-squeeze-argument" class="section level5 hasAnchor">
+<h5>Step 8. The final squeeze argument<a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#step-8.-the-final-squeeze-argument" class="anchor-section" aria-label="Anchor link to header"></a></h5>
+<p>Recall that we have established</p>
+<p><span class="math display">\[
+\frac{nU(xa_n)}{a_n^2}\to1,
+\qquad\forall x&gt;0.
+\]</span></p>
+<p>Since <span class="math inline">\(U\)</span> is non-decreasing, for every fixed <span class="math inline">\(x&gt;0\)</span>,</p>
+<p><span class="math display">\[
+U(a_mx)\leq U(tx)\leq U(a_{m+1}x).
+\]</span></p>
+<p>For the upper bound, we have</p>
+<p><span class="math display">\[
+\begin{aligned}
+\frac{mU(tx)}{t^2}
+&amp;\leq
+\frac{mU(a_{m+1}x)}{a_m^2}\\
+&amp;=
+\frac{(m+1)U(a_{m+1}x)}{a_{m+1}^2}
+\frac{a_{m+1}^2}{a_m^2}
+\frac{m}{m+1}\\
+&amp;\to1.
+\end{aligned}
+\]</span></p>
+<p>For the lower bound, we have</p>
+<p><span class="math display">\[
+\begin{aligned}
+\frac{mU(tx)}{t^2}
+&amp;\geq
+\frac{mU(a_mx)}{a_{m+1}^2}\\
+&amp;=
+\frac{mU(a_mx)}{a_m^2}
+\frac{a_m^2}{a_{m+1}^2}\\
+&amp;\to1.
+\end{aligned}
+\]</span></p>
+<p>By squeezing,</p>
+<p><span class="math display">\[
+\frac{m(t)U(tx)}{t^2}\to1,
+\qquad\forall x&gt;0.
+\]</span></p>
+<p>In particular, taking <span class="math inline">\(x=1\)</span>, we have</p>
+<p><span class="math display">\[
+\frac{m(t)U(t)}{t^2}\to1.
+\]</span></p>
+<p>Finally,</p>
+<p><span class="math display">\[
+\begin{aligned}
+\frac{U(tx)}{U(t)}
+&amp;=
+\frac{m(t)U(tx)}{t^2}
+\frac{t^2}{m(t)U(t)}\\
+&amp;\to1.
+\end{aligned}
+\]</span></p>
+<p>Therefore,</p>
+<p><span class="math display">\[
+\boxed{
+\lim_{t\to\infty}
+\frac{U(tx)}{U(t)}=1,
+\qquad\forall x&gt;0.
+}
+\]</span></p>
+<p>Thus, <span class="math inline">\(U\)</span> is slowly varying at infinity, which completes the proof of necessity and hence the equivalence.</p>
 
 </div>
 </div>

@@ -10790,3 +10790,1255 @@ Finally, by Slutsky's theorem,
 
 This completes the proof of sufficiency.
 
+#### Necessity $(i)\Rightarrow(ii)$
+
+Suppose that $\{X_n\}$ is a sequence of non-degenerate iid random variables with $E(X_1)=0$, and there exists a sequence of positive constants $\{a_n\}$ satisfying $a_n\to\infty$ such that
+
+\[
+\frac{S_n}{a_n}\Rightarrow N(0,1),
+\]
+
+where $S_n=\sum_{k=1}^n X_k$.
+
+What we want to establish is that, for every $x>0$,
+
+\[
+\lim_{t\to\infty}\frac{U(tx)}{U(t)}=1,
+\]
+
+where
+
+\[
+U(t):=E\left(X_1^2 1_{[|X_1|\leq t]}\right).
+\]
+
+##### Step 1. Motivation and construction of the intermediate objective
+
+Recall that if $E(X_1^2)<\infty$, we could simply take
+
+\[
+s_n^2=nE(X_1^2)
+\]
+
+and obtain
+
+\[
+\frac{S_n}{s_n}\Rightarrow N(0,1).
+\]
+
+This suggests that even when we are uncertain about the existence of a finite second moment, the normalizing sequence $\{a_n^2\}$ should still have some relationship with the accumulated second moments.
+
+By MCT,
+
+\[
+E\left(X_1^2 1_{[|X_1|\leq t]}\right)
+\uparrow E(X_1^2)
+\]
+
+as $t\uparrow\infty$, where the limit may be infinite.
+
+Since $a_n\to\infty$, we may naturally investigate the behavior of
+
+\[
+\frac{nE\left(X_1^2 1_{[|X_1|\leq a_n]}\right)}
+{a_n^2}.
+\]
+
+Furthermore, considering the slowly varying property we want to establish, we may extend our investigation to
+
+\[
+\frac{nU(xa_n)}{a_n^2}
+=
+\frac{nE\left(X_1^2 1_{[|X_1|\leq xa_n]}\right)}
+{a_n^2},
+\qquad x>0.
+\]
+
+Our first objective is to establish that
+
+\[
+\frac{nU(xa_n)}{a_n^2}\to1,
+\qquad \forall x>0.
+\]
+
+If this holds, then we will immediately have
+
+\[
+\frac{U(xa_n)}{U(a_n)}\to1.
+\]
+
+What will remain is to investigate whether the sequence $\{a_n\}$ can approximate arbitrary sufficiently large arguments.
+
+Now observe that
+
+\[
+\frac{nU(xa_n)}{a_n^2}
+=
+nE\left[
+\left(\frac{X_1}{a_n}\right)^2
+1_{[|X_1/a_n|\leq x]}
+\right].
+\]
+
+Since $X_1$ is almost surely finite,
+
+\[
+\frac{X_1}{a_n}\xrightarrow{a.s.}0.
+\]
+
+Recall also that
+
+\[
+1-\cos y\sim\frac{y^2}{2},
+\qquad y\to0.
+\]
+
+This suggests that we may recover information about the truncated second moment by investigating the cosine function.
+
+Moreover, letting $\phi$ denote the chf of $X_1$, we have
+
+\[
+E\left(1-\cos\frac{tX_1}{a_n}\right)
+=
+1-\operatorname{Re}\phi\left(\frac{t}{a_n}\right).
+\]
+
+This provides a connection between our objective and the chf of the normalized partial sums, whose limiting behavior is already known from our assumption.
+
+Therefore, we shall investigate
+
+\[
+nE\left[
+\left(1-\cos\frac{tX_1}{a_n}\right)
+1_{[|X_1|\leq xa_n]}
+\right]
+\]
+
+and subsequently compare it with
+
+\[
+nE\left[
+\left(\frac{tX_1}{a_n}\right)^2
+1_{[|X_1|\leq xa_n]}
+\right].
+\]
+
+##### Step 2. Decomposition
+
+For fixed $t\in\mathbb R$ and $x>0$, write
+
+\[
+\begin{aligned}
+T_n(t,x)
+&:=nE\left[
+\left(1-\cos\frac{tX_1}{a_n}\right)
+1_{[|X_1|\leq xa_n]}
+\right]\\
+&=nE\left(1-\cos\frac{tX_1}{a_n}\right)\\
+&\quad-
+nE\left[
+\left(1-\cos\frac{tX_1}{a_n}\right)
+1_{[|X_1|>xa_n]}
+\right]\\
+&=:A_{1,n}(t)-A_{2,n}(t,x).
+\end{aligned}
+\]
+
+We investigate these two terms separately.
+
+##### Step 3. Investigation of $A_{1,n}(t)$
+
+Observe that
+
+\[
+A_{1,n}(t)
+=n\left(1-\operatorname{Re}
+\phi\left(\frac{t}{a_n}\right)\right).
+\]
+
+By independence and the continuity theorem, since
+
+\[
+\frac{S_n}{a_n}\Rightarrow N(0,1),
+\]
+
+we have
+
+\[
+\left(\phi\left(\frac{t}{a_n}\right)\right)^n
+\to\exp\left(-\frac{t^2}{2}\right)
+\]
+
+locally uniformly in $t$.
+
+We should therefore try to establish a connection between the real part of the chf and its modulus.
+
+For any $z\in\mathbb C$, writing $z=a+bi$, we have
+
+\[
+\begin{aligned}
+1-\operatorname{Re}z
+&=1-a\\
+&=\frac12\left((a-1)^2+b^2\right)
++\frac12\left(1-a^2-b^2\right)\\
+&=\frac12|z-1|^2
++\frac12(1-|z|^2).
+\end{aligned}
+\]
+
+Consequently,
+
+\[
+\begin{aligned}
+2A_{1,n}(t)
+&=n\left(1-
+\left|\phi\left(\frac{t}{a_n}\right)\right|^2
+\right)\\
+&\quad+n\left|
+\phi\left(\frac{t}{a_n}\right)-1
+\right|^2\\
+&=:B_{1,n}(t)+B_{2,n}(t).
+\end{aligned}
+\]
+
+###### Investigation of $B_{1,n}(t)$
+
+Let
+
+\[
+b_n(t):=
+\left|\phi\left(\frac{t}{a_n}\right)\right|^2.
+\]
+
+By continuity of $\phi$ at zero,
+
+\[
+b_n(t)\to1.
+\]
+
+Also,
+
+\[
+b_n(t)^n
+=
+\left|
+\left(\phi\left(\frac{t}{a_n}\right)\right)^n
+\right|^2
+\to e^{-t^2}.
+\]
+
+Taking logarithms, we obtain
+
+\[
+n\log b_n(t)\to-t^2.
+\]
+
+Since
+
+\[
+\log(1-y)\sim-y,
+\qquad y\to0,
+\]
+
+for fixed $t\neq0$, we have
+
+\[
+\begin{aligned}
+n(1-b_n(t))
+&\sim-n\log(1-(1-b_n(t)))\\
+&=-n\log b_n(t)\\
+&\to t^2.
+\end{aligned}
+\]
+
+The conclusion also holds trivially for $t=0$.
+
+Therefore,
+
+\[
+B_{1,n}(t)\to t^2.
+\]
+
+###### Investigation of $B_{2,n}(t)$
+
+Write
+
+\[
+B_{2,n}(t)
+=
+\frac{n}{a_n^2}
+a_n^2\left|
+\phi\left(\frac{t}{a_n}\right)-1
+\right|^2.
+\]
+
+Since $E|X_1|<\infty$, the chf is differentiable at zero, and
+
+\[
+\phi'(0)=iE(X_1)=0.
+\]
+
+Hence, for each fixed $t$,
+
+\[
+a_n^2\left|
+\phi\left(\frac{t}{a_n}\right)-1
+\right|^2
+\to |t\phi'(0)|^2=0.
+\]
+
+Thus, to establish that $B_{2,n}(t)\to0$, it suffices to show that
+
+\[
+\frac{n}{a_n^2}=O(1).
+\]
+
+We may obtain help from our previous investigation of $B_{1,n}(t)$.
+
+Taking $t=1$, we have
+
+\[
+\frac{n}{a_n^2}
+a_n^2\left(
+1-\left|\phi\left(\frac1{a_n}\right)\right|^2
+\right)
+\to1.
+\]
+
+Let
+
+\[
+D_n:=a_n^2\left(
+1-\left|\phi\left(\frac1{a_n}\right)\right|^2
+\right).
+\]
+
+Using our previous algebraic identity, we obtain
+
+\[
+\begin{aligned}
+D_n
+&=2a_n^2 E\left(
+1-\cos\frac{X_1}{a_n}
+\right)\\
+&\quad-a_n^2\left|
+\phi\left(\frac1{a_n}\right)-1
+\right|^2.
+\end{aligned}
+\]
+
+The second term converges to zero by our previous discussion.
+
+For the first term, observe that
+
+\[
+2a_n^2\left(1-\cos\frac{X_1}{a_n}\right)
+\xrightarrow{a.s.}X_1^2.
+\]
+
+By Fatou's lemma,
+
+\[
+\begin{aligned}
+\liminf_{n\to\infty}D_n
+&=\liminf_{n\to\infty}
+E\left[
+2a_n^2\left(1-\cos\frac{X_1}{a_n}\right)
+\right]\\
+&\geq
+E\left[
+\liminf_{n\to\infty}
+2a_n^2\left(1-\cos\frac{X_1}{a_n}\right)
+\right]\\
+&=E(X_1^2)>0,
+\end{aligned}
+\]
+
+where the last inequality follows from the non-degeneracy of $X_1$.
+
+Notice that this argument remains valid even when $E(X_1^2)=\infty$.
+
+Choose a finite constant $C$ such that
+
+\[
+0<C<\liminf_{n\to\infty}D_n.
+\]
+
+Then, for sufficiently large $n$, we have both
+
+\[
+D_n\geq C
+\]
+
+and
+
+\[
+\frac{n}{a_n^2}D_n\leq2.
+\]
+
+Consequently,
+
+\[
+\frac{n}{a_n^2}\leq\frac2C,
+\]
+
+which establishes that
+
+\[
+\frac{n}{a_n^2}=O(1).
+\]
+
+It follows that
+
+\[
+B_{2,n}(t)\to0.
+\]
+
+Combining the two parts, we obtain
+
+\[
+2A_{1,n}(t)
+=B_{1,n}(t)+B_{2,n}(t)
+\to t^2.
+\]
+
+Therefore, defining
+
+\[
+q_n(t):=
+nE\left(1-\cos\frac{tX_1}{a_n}\right),
+\]
+
+we have established that
+
+\[
+\boxed{
+q_n(t)\to\frac{t^2}{2},
+\qquad \forall t\in\mathbb R.
+}
+\]
+
+##### Step 4. Investigation of $A_{2,n}(t,x)$
+
+Recall that
+
+\[
+\begin{aligned}
+0\leq A_{2,n}(t,x)
+&=nE\left[
+\left(1-\cos\frac{tX_1}{a_n}\right)
+1_{[|X_1|>xa_n]}
+\right]\\
+&\leq2nP(|X_1|>xa_n).
+\end{aligned}
+\]
+
+Therefore, we should investigate whether
+
+\[
+nP(|X_1|>\varepsilon a_n)\to0,
+\qquad \forall\varepsilon>0.
+\]
+
+###### Construction of an auxiliary function
+
+Suppose that we could construct a nonnegative measurable function $K$ satisfying the following two conditions.
+
+(i) For every $\varepsilon>0$,
+
+\[
+\inf_{|y|\geq\varepsilon}K(y)
+=:c_\varepsilon>0.
+\]
+
+(ii)
+
+\[
+nE\left[K\left(\frac{X_1}{a_n}\right)\right]\to0.
+\]
+
+The first condition guarantees that, on the event
+$[|X_1|>\varepsilon a_n]$, we have
+
+\[
+K\left(\frac{X_1}{a_n}\right)\geq c_\varepsilon.
+\]
+
+Then by Markov's inequality and the second condition,
+
+\[
+\begin{aligned}
+nP(|X_1|>\varepsilon a_n)
+&\leq nP\left(
+K\left(\frac{X_1}{a_n}\right)
+\geq c_\varepsilon
+\right)\\
+&\leq
+\frac{n}{c_\varepsilon}
+E\left[K\left(\frac{X_1}{a_n}\right)\right]\\
+&\to0.
+\end{aligned}
+\]
+
+The question is how to construct such a function using the information we have already obtained.
+
+Recall that
+
+\[
+q_n(t)\to\frac{t^2}{2}.
+\]
+
+Taking advantage of the quadratic form of the limit, we may consider
+
+\[
+4q_n(t)-q_n(2t)
+\to2t^2-2t^2=0.
+\]
+
+The reason for doing this is that
+
+\[
+\begin{aligned}
+4(1-\cos y)-(1-\cos 2y)
+&=4-4\cos y-2+2\cos^2y\\
+&=2(1-\cos y)^2.
+\end{aligned}
+\]
+
+Consequently,
+
+\[
+nE\left[
+\left(1-\cos\frac{tX_1}{a_n}\right)^2
+\right]
+=
+\frac{4q_n(t)-q_n(2t)}2
+\to0.
+\]
+
+So we may first consider
+
+\[
+g_t(y)=(1-\cos(ty))^2.
+\]
+
+For every fixed $t$, this function satisfies condition (ii).
+
+However, for $t\neq0$, its zeros are
+
+\[
+y=\frac{2k\pi}{t},
+\qquad k\in\mathbb Z.
+\]
+
+Thus, even arbitrarily large values of $|y|$ may give $g_t(y)=0$, and condition (i) fails.
+
+Fortunately, our previous convergence holds for every fixed $t$.
+
+This suggests that we may average the values of $g_t(y)$ over $t\in[0,1]$.
+
+Define
+
+\[
+\boxed{
+K(y):=\int_0^1(1-\cos(ty))^2\,dt.
+}
+\]
+
+###### Verification of condition (i)
+
+First, $K$ is nonnegative, even and continuous.
+
+For any fixed $y\neq0$, the integrand vanishes only when
+
+\[
+t=\frac{2k\pi}{y},
+\qquad k\in\mathbb Z.
+\]
+
+These points form a set of Lebesgue measure zero. Therefore,
+
+\[
+K(y)>0,\qquad y\neq0.
+\]
+
+However, pointwise positivity alone is insufficient to establish condition (i), since the region $[|y|\geq\varepsilon]$ is unbounded.
+
+To investigate the behavior of $K(y)$ at infinity, observe that, for $y\neq0$,
+
+\[
+\begin{aligned}
+K(y)
+&=\int_0^1
+\left(1-2\cos(ty)+\cos^2(ty)\right)\,dt\\
+&=\int_0^1
+\left(
+\frac32-2\cos(ty)+\frac12\cos(2ty)
+\right)\,dt\\
+&=\left[
+\frac32t-\frac{2\sin(ty)}{y}
++\frac{\sin(2ty)}{4y}
+\right]_0^1\\
+&=\frac32-\frac{2\sin y}{y}
++\frac{\sin(2y)}{4y}\\
+&\to\frac32
+\end{aligned}
+\]
+
+as $|y|\to\infty$.
+
+Equivalently,
+
+\[
+K(y)=\frac1{|y|}
+\int_0^{|y|}(1-\cos u)^2\,du.
+\]
+
+Thus, we are taking the average of a nonnegative periodic function over an increasingly long interval.
+
+Fix $\varepsilon>0$. Choose $M>\varepsilon$ sufficiently large such that
+
+\[
+K(y)\geq1,\qquad |y|\geq M.
+\]
+
+On the compact interval $[\varepsilon,M]$, $K$ is continuous and strictly positive. By the extreme value theorem, there exists some $y_0\in[\varepsilon,M]$ such that
+
+\[
+\inf_{y\in[\varepsilon,M]}K(y)
+=K(y_0)>0.
+\]
+
+Combining these two regions and using the evenness of $K$, we obtain
+
+\[
+\inf_{|y|\geq\varepsilon}K(y)
+\geq\min\{1,K(y_0)\}>0.
+\]
+
+Therefore, condition (i) is satisfied.
+
+###### Verification of condition (ii)
+
+By Tonelli's theorem,
+
+\[
+\begin{aligned}
+nE\left[K\left(\frac{X_1}{a_n}\right)\right]
+&=nE\left[
+\int_0^1
+\left(1-\cos\frac{tX_1}{a_n}\right)^2dt
+\right]\\
+&=\int_0^1
+nE\left[
+\left(1-\cos\frac{tX_1}{a_n}\right)^2
+\right]dt\\
+&=\int_0^1
+\frac{4q_n(t)-q_n(2t)}2\,dt.
+\end{aligned}
+\]
+
+We have already established that
+
+\[
+\frac{4q_n(t)-q_n(2t)}2\to0
+\]
+
+pointwise.
+
+To apply DCT, we still need an integrable dominating function on $[0,1]$.
+
+Notice that
+
+\[
+\begin{aligned}
+0
+&\leq\frac{4q_n(t)-q_n(2t)}2\\
+&\leq2q_n(t)\\
+&=B_{1,n}(t)+B_{2,n}(t).
+\end{aligned}
+\]
+
+We may therefore revisit our investigation of $B_{1,n}(t)$ and $B_{2,n}(t)$.
+
+For $B_{1,n}(t)$, recall that
+
+\[
+b_n(t)=\left|\phi\left(\frac{t}{a_n}\right)\right|^2.
+\]
+
+Since the convergence of the chfs of $S_n/a_n$ is locally uniform, we have
+
+\[
+\sup_{t\in[0,1]}
+\left|b_n(t)^n-e^{-t^2}\right|\to0.
+\]
+
+Also,
+
+\[
+\inf_{t\in[0,1]}e^{-t^2}=\frac1e>0.
+\]
+
+Hence, for sufficiently large $n$,
+
+\[
+\inf_{t\in[0,1]}b_n(t)^n\geq\frac1{2e}.
+\]
+
+Using the inequality $1-y\leq-\log y$ for $y>0$, we obtain, uniformly over $t\in[0,1]$,
+
+\[
+\begin{aligned}
+B_{1,n}(t)
+&=n(1-b_n(t))\\
+&\leq-n\log b_n(t)\\
+&=-\log(b_n(t)^n)\\
+&\leq-\log\frac1{2e}\\
+&=1+\log2.
+\end{aligned}
+\]
+
+Therefore,
+
+\[
+\sup_{t\in[0,1]}B_{1,n}(t)=O(1).
+\]
+
+For $B_{2,n}(t)$, using the inequality
+$|e^{iy}-1|\leq|y|$, we have
+
+\[
+\begin{aligned}
+\left|\phi\left(\frac{t}{a_n}\right)-1\right|^2
+&=\left|
+E\left(e^{itX_1/a_n}-1\right)
+\right|^2\\
+&\leq
+\left(E\left|e^{itX_1/a_n}-1\right|\right)^2\\
+&\leq
+\frac{t^2}{a_n^2}(E|X_1|)^2.
+\end{aligned}
+\]
+
+Since $E|X_1|<\infty$ and $n/a_n^2=O(1)$,
+
+\[
+\begin{aligned}
+\sup_{t\in[0,1]}B_{2,n}(t)
+&=\sup_{t\in[0,1]}
+n\left|\phi\left(\frac{t}{a_n}\right)-1\right|^2\\
+&\leq\frac{n}{a_n^2}(E|X_1|)^2\\
+&=O(1).
+\end{aligned}
+\]
+
+Consequently,
+
+\[
+\sup_{t\in[0,1]}q_n(t)=O(1).
+\]
+
+The integrand is therefore dominated by a finite constant on $[0,1]$ for all sufficiently large $n$.
+
+By DCT,
+
+\[
+\begin{aligned}
+nE\left[K\left(\frac{X_1}{a_n}\right)\right]
+&=\int_0^1
+\frac{4q_n(t)-q_n(2t)}2\,dt\\
+&\to0.
+\end{aligned}
+\]
+
+Thus, condition (ii) is also satisfied.
+
+Combining both conditions, we finally obtain
+
+\[
+\boxed{
+nP(|X_1|>\varepsilon a_n)\to0,
+\qquad\forall\varepsilon>0.
+}
+\]
+
+In particular, taking $\varepsilon=x$, we have
+
+\[
+0\leq A_{2,n}(t,x)
+\leq2nP(|X_1|>xa_n)\to0.
+\]
+
+##### Step 5. Recovering the truncated second moment
+
+So far, we have established that
+
+\[
+A_{1,n}(t)\to\frac{t^2}{2}
+\]
+
+and
+
+\[
+A_{2,n}(t,x)\to0.
+\]
+
+Consequently,
+
+\[
+\boxed{
+T_n(t,x)
+=nE\left[
+\left(1-\cos\frac{tX_1}{a_n}\right)
+1_{[|X_1|\leq xa_n]}
+\right]
+\to\frac{t^2}{2}.
+}
+\]
+
+Now we should revisit our original objective,
+
+\[
+\frac{nU(xa_n)}{a_n^2}
+=
+nE\left[
+\left(\frac{X_1}{a_n}\right)^2
+1_{[|X_1|\leq xa_n]}
+\right].
+\]
+
+Recall that
+
+\[
+1-\cos y\sim\frac{y^2}{2},
+\qquad y\to0.
+\]
+
+Therefore, for every $\eta\in(0,1)$, there exists some $\delta>0$ such that whenever $|y|<\delta$,
+
+\[
+(1-\eta)\frac{y^2}{2}
+\leq1-\cos y
+\leq(1+\eta)\frac{y^2}{2}.
+\]
+
+Equivalently,
+
+\[
+\frac{2}{1+\eta}(1-\cos y)
+\leq y^2
+\leq\frac{2}{1-\eta}(1-\cos y).
+\]
+
+The advantage of introducing the parameter $t$ now becomes apparent.
+
+Fix $x>0$. On the event $[|X_1|\leq xa_n]$, we have
+
+\[
+\left|\frac{tX_1}{a_n}\right|
+\leq |t|x.
+\]
+
+Thus, we may choose a fixed $t$ satisfying
+
+\[
+0<t<\frac{\delta}{x}.
+\]
+
+With this choice, the preceding Taylor inequality holds throughout the truncated event for every $n$.
+
+Consequently, on $[|X_1|\leq xa_n]$,
+
+\[
+\frac{2}{1+\eta}
+\left(1-\cos\frac{tX_1}{a_n}\right)
+\leq
+\left(\frac{tX_1}{a_n}\right)^2
+\leq
+\frac{2}{1-\eta}
+\left(1-\cos\frac{tX_1}{a_n}\right).
+\]
+
+Multiplying by
+
+\[
+\frac{n}{t^2}1_{[|X_1|\leq xa_n]}
+\]
+
+and taking expectations, we obtain
+
+\[
+\begin{aligned}
+&\frac{2}{1+\eta}\frac{n}{t^2}
+E\left[
+\left(1-\cos\frac{tX_1}{a_n}\right)
+1_{[|X_1|\leq xa_n]}
+\right]\\
+&\qquad\leq
+nE\left[
+\left(\frac{X_1}{a_n}\right)^2
+1_{[|X_1|\leq xa_n]}
+\right]\\
+&\qquad\leq
+\frac{2}{1-\eta}\frac{n}{t^2}
+E\left[
+\left(1-\cos\frac{tX_1}{a_n}\right)
+1_{[|X_1|\leq xa_n]}
+\right].
+\end{aligned}
+\]
+
+That is,
+
+\[
+\frac{2T_n(t,x)}{(1+\eta)t^2}
+\leq
+\frac{nU(xa_n)}{a_n^2}
+\leq
+\frac{2T_n(t,x)}{(1-\eta)t^2}.
+\]
+
+Since $T_n(t,x)\to t^2/2$, letting $n\to\infty$ gives
+
+\[
+\begin{aligned}
+\frac1{1+\eta}
+&\leq
+\liminf_{n\to\infty}\frac{nU(xa_n)}{a_n^2}\\
+&\leq
+\limsup_{n\to\infty}\frac{nU(xa_n)}{a_n^2}\\
+&\leq\frac1{1-\eta}.
+\end{aligned}
+\]
+
+Finally, letting $\eta\downarrow0$, we obtain
+
+\[
+\boxed{
+\frac{nU(xa_n)}{a_n^2}\to1,
+\qquad\forall x>0.
+}
+\]
+
+In particular, taking $x=1$, we have
+
+\[
+a_n^2\sim nU(a_n).
+\]
+
+This confirms our original intuition concerning the relationship between the normalizing sequence and the truncated second moment.
+
+Furthermore,
+
+\[
+\begin{aligned}
+\frac{U(xa_n)}{U(a_n)}
+&=\frac{nU(xa_n)}{a_n^2}
+\frac{a_n^2}{nU(a_n)}\\
+&\to1.
+\end{aligned}
+\]
+
+What remains is to investigate whether our sequence $\{a_n\}$ can approximate arbitrary sufficiently large arguments so that we may obtain
+
+\[
+\frac{U(tx)}{U(t)}\to1
+\]
+
+as $t\to\infty$.
+
+##### Step 6. Investigation of the normalizing sequence
+
+Recall that
+
+\[
+\frac{S_n}{a_n}\Rightarrow N(0,1).
+\]
+
+Observe that
+
+\[
+\frac{S_{n+1}}{a_n}
+=
+\frac{S_n}{a_n}
++
+\frac{X_{n+1}}{a_n}.
+\]
+
+Since $\{X_n\}$ are identically distributed and $a_n\to\infty$, for every $\varepsilon>0$,
+
+\[
+\begin{aligned}
+P\left(\left|\frac{X_{n+1}}{a_n}\right|>\varepsilon\right)
+&=P(|X_1|>\varepsilon a_n)\\
+&\to0.
+\end{aligned}
+\]
+
+Thus,
+
+\[
+\frac{X_{n+1}}{a_n}\xrightarrow{P}0.
+\]
+
+By Slutsky's theorem,
+
+\[
+\frac{S_{n+1}}{a_n}\Rightarrow N(0,1).
+\]
+
+Meanwhile, by our original assumption,
+
+\[
+\frac{S_{n+1}}{a_{n+1}}\Rightarrow N(0,1).
+\]
+
+Let
+
+\[
+c_n:=\frac{a_{n+1}}{a_n}.
+\]
+
+Then
+
+\[
+\frac{S_{n+1}}{a_n}
+=c_n\frac{S_{n+1}}{a_{n+1}}.
+\]
+
+At this stage, we do not know whether $\{c_n\}$ converges.
+
+For any subsequence $\{c_{n_k}\}$, we may extract a further subsequence $\{c_{n_{k_j}}\}$ converging to some $c\in[0,\infty]$.
+
+For simplicity, denote this further subsequence by $\{c_m\}$.
+
+**Case 1. $c=0$.**
+
+By Slutsky's theorem,
+
+\[
+\frac{S_{m+1}}{a_m}
+=c_m\frac{S_{m+1}}{a_{m+1}}
+\xrightarrow{P}0,
+\]
+
+which contradicts
+
+\[
+\frac{S_{m+1}}{a_m}\Rightarrow N(0,1).
+\]
+
+**Case 2. $c=\infty$.**
+
+Similarly,
+
+\[
+\frac{S_{m+1}}{a_{m+1}}
+=\frac1{c_m}\frac{S_{m+1}}{a_m}
+\xrightarrow{P}0,
+\]
+
+which also leads to a contradiction.
+
+**Case 3. $0<c<\infty$.**
+
+Let $Z\sim N(0,1)$.
+
+By Slutsky's theorem,
+
+\[
+c_m\frac{S_{m+1}}{a_{m+1}}
+\Rightarrow cZ.
+\]
+
+On the other hand,
+
+\[
+c_m\frac{S_{m+1}}{a_{m+1}}
+=\frac{S_{m+1}}{a_m}
+\Rightarrow Z.
+\]
+
+By uniqueness of the limiting distribution,
+
+\[
+cZ\stackrel{d}{=}Z.
+\]
+
+Since $cZ\sim N(0,c^2)$ and $c>0$, we must have $c=1$.
+
+Thus, every subsequence of $\{c_n\}$ admits a further subsequence converging to $1$.
+
+By the subsequence principle,
+
+\[
+\boxed{
+\frac{a_{n+1}}{a_n}\to1.
+}
+\]
+
+##### Step 7. Extending the convergence to arbitrary arguments
+
+Although $a_n\to\infty$ and $a_{n+1}/a_n\to1$, the sequence $\{a_n\}$ may fail to be monotone.
+
+What we need is a way to locate each sufficiently large $t$ between two consecutive terms of $\{a_n\}$.
+
+For sufficiently large $t$, define
+
+\[
+A_t:=\{n\in\mathbb N:a_n\leq t\}
+\]
+
+and
+
+\[
+m(t):=\max A_t.
+\]
+
+The intuition is to select the last index for which the corresponding normalizing constant does not exceed $t$.
+
+We need to verify the following three properties.
+
+**(i) $m(t)$ is well-defined for sufficiently large $t$.**
+
+For $t\geq a_1$, we have $1\in A_t$, so $A_t$ is nonempty.
+
+Moreover, since $a_n\to\infty$, for every fixed $t>0$, there exists some $N(t)$ such that
+
+\[
+a_n>t,\qquad\forall n\geq N(t).
+\]
+
+Consequently, $A_t$ contains only finitely many elements.
+
+Therefore, $m(t)$ is well-defined for sufficiently large $t$.
+
+**(ii) $m(t)\to\infty$ as $t\to\infty$.**
+
+Fix any $M\in\mathbb N$.
+
+Whenever $t\geq a_M$, we have $M\in A_t$, and consequently,
+
+\[
+m(t)=\max A_t\geq M.
+\]
+
+Since $M$ is arbitrary,
+
+\[
+m(t)\to\infty.
+\]
+
+**(iii) $a_{m(t)}\leq t<a_{m(t)+1}$.**
+
+By definition,
+
+\[
+a_{m(t)}\leq t.
+\]
+
+If $a_{m(t)+1}\leq t$, then $m(t)+1\in A_t$, contradicting the definition of $m(t)$.
+
+Thus,
+
+\[
+a_{m(t)}\leq t<a_{m(t)+1}.
+\]
+
+For convenience, write $m=m(t)$.
+
+Since $m\to\infty$ as $t\to\infty$, we have
+
+\[
+1\leq\frac{t}{a_m}
+<
+\frac{a_{m+1}}{a_m}\to1.
+\]
+
+Consequently,
+
+\[
+a_m\sim t\sim a_{m+1}.
+\]
+
+##### Step 8. The final squeeze argument
+
+Recall that we have established
+
+\[
+\frac{nU(xa_n)}{a_n^2}\to1,
+\qquad\forall x>0.
+\]
+
+Since $U$ is non-decreasing, for every fixed $x>0$,
+
+\[
+U(a_mx)\leq U(tx)\leq U(a_{m+1}x).
+\]
+
+For the upper bound, we have
+
+\[
+\begin{aligned}
+\frac{mU(tx)}{t^2}
+&\leq
+\frac{mU(a_{m+1}x)}{a_m^2}\\
+&=
+\frac{(m+1)U(a_{m+1}x)}{a_{m+1}^2}
+\frac{a_{m+1}^2}{a_m^2}
+\frac{m}{m+1}\\
+&\to1.
+\end{aligned}
+\]
+
+For the lower bound, we have
+
+\[
+\begin{aligned}
+\frac{mU(tx)}{t^2}
+&\geq
+\frac{mU(a_mx)}{a_{m+1}^2}\\
+&=
+\frac{mU(a_mx)}{a_m^2}
+\frac{a_m^2}{a_{m+1}^2}\\
+&\to1.
+\end{aligned}
+\]
+
+By squeezing,
+
+\[
+\frac{m(t)U(tx)}{t^2}\to1,
+\qquad\forall x>0.
+\]
+
+In particular, taking $x=1$, we have
+
+\[
+\frac{m(t)U(t)}{t^2}\to1.
+\]
+
+Finally,
+
+\[
+\begin{aligned}
+\frac{U(tx)}{U(t)}
+&=
+\frac{m(t)U(tx)}{t^2}
+\frac{t^2}{m(t)U(t)}\\
+&\to1.
+\end{aligned}
+\]
+
+Therefore,
+
+\[
+\boxed{
+\lim_{t\to\infty}
+\frac{U(tx)}{U(t)}=1,
+\qquad\forall x>0.
+}
+\]
+
+Thus, $U$ is slowly varying at infinity, which completes the proof of necessity and hence the equivalence.
