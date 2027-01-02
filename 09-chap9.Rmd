@@ -12042,3 +12042,77 @@ Therefore,
 \]
 
 Thus, $U$ is slowly varying at infinity, which completes the proof of necessity and hence the equivalence.
+
+### Ex 18
+
+::: problem
+
+Use the central limit theorem to evaluate
+
+\[
+\frac{1}{(n-1)!}\int_0^n e^{-x}x^{n-1}dx.
+\]
+
+Hint: consider $P[S_n<x]$ where $S_n$ is a sum of $n$ iid unit exponentially distributed random variables.
+
+:::
+
+$\textbf{Answer:}$
+
+Let $\{X_n,n\geq 1\}$ be iid random variables with $X_n\sim\operatorname{Exp}(1)$, and set
+
+\[
+S_n=\sum_{k=1}^n X_k.
+\]
+
+Then $S_n\sim\operatorname{Gamma}(n,1)$, with
+
+\[
+E(S_n)=n,\qquad \operatorname{Var}(S_n)=n,
+\]
+
+and probability density function
+
+\[
+f_{S_n}(x)
+=\frac{x^{n-1}e^{-x}}{(n-1)!}1_{[x>0]}.
+\]
+
+Therefore,
+
+\[
+P(S_n\leq n)
+=\frac{1}{(n-1)!}\int_0^n e^{-x}x^{n-1}dx.
+\]
+
+Since $E(X_1)=1$ and $\operatorname{Var}(X_1)=1$, by the central limit theorem,
+
+\[
+\frac{S_n-n}{\sqrt{n}}\Rightarrow N(0,1).
+\]
+
+Thus, for every $x\in\mathbb R$,
+
+\[
+P\left(\frac{S_n-n}{\sqrt{n}}\leq x\right)
+=P(S_n\leq x\sqrt{n}+n)
+\to\Phi(x),
+\]
+
+where $\Phi$ is the distribution function of the standard normal distribution.
+
+In particular, letting $x=0$, we have
+
+\[
+P(S_n\leq n)\to\Phi(0)=\frac12.
+\]
+
+Hence,
+
+\[
+\boxed{
+\lim_{n\to\infty}
+\frac{1}{(n-1)!}\int_0^n e^{-x}x^{n-1}dx
+=\frac12.
+}
+\]

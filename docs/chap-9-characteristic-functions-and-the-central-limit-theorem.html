@@ -6,7 +6,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <title>Chap 9, Characteristic Functions and the Central Limit Theorem | Notes on A Probability Path (Resnick)</title>
   <meta name="description" content="Chap 9, Characteristic Functions and the Central Limit Theorem | Notes on A Probability Path (Resnick)" />
-  <meta name="generator" content="bookdown 0.42 and GitBook 2.6.7" />
+  <meta name="generator" content="bookdown 0.46 and GitBook 2.6.7" />
 
   <meta property="og:title" content="Chap 9, Characteristic Functions and the Central Limit Theorem | Notes on A Probability Path (Resnick)" />
   <meta property="og:type" content="book" />
@@ -23,7 +23,7 @@
 <meta name="author" content="Zhanwen Peng" />
 
 
-<meta name="date" content="2026-12-31" />
+<meta name="date" content="2027-01-02" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -776,6 +776,7 @@
 <li class="chapter" data-level="" data-path="chap-9-characteristic-functions-and-the-central-limit-theorem.html"><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#sufficiency-iirightarrowi"><i class="fa fa-check"></i>Sufficiency <span class="math inline">\((ii)\Rightarrow(i)\)</span></a></li>
 <li class="chapter" data-level="" data-path="chap-9-characteristic-functions-and-the-central-limit-theorem.html"><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#necessity-irightarrowii"><i class="fa fa-check"></i>Necessity <span class="math inline">\((i)\Rightarrow(ii)\)</span></a></li>
 </ul></li>
+<li class="chapter" data-level="" data-path="chap-9-characteristic-functions-and-the-central-limit-theorem.html"><a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#ex-18-5"><i class="fa fa-check"></i>Ex 18</a></li>
 </ul></li>
 </ul></li>
 </ul>
@@ -9978,9 +9979,61 @@ U(a_mx)\leq U(tx)\leq U(a_{m+1}x).
 }
 \]</span></p>
 <p>Thus, <span class="math inline">\(U\)</span> is slowly varying at infinity, which completes the proof of necessity and hence the equivalence.</p>
+</div>
+</div>
+</div>
+<div id="ex-18-5" class="section level3 hasAnchor">
+<h3>Ex 18<a href="chap-9-characteristic-functions-and-the-central-limit-theorem.html#ex-18-5" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div class="problem">
+<p>Use the central limit theorem to evaluate</p>
+<p><span class="math display">\[
+\frac{1}{(n-1)!}\int_0^n e^{-x}x^{n-1}dx.
+\]</span></p>
+<p>Hint: consider <span class="math inline">\(P[S_n&lt;x]\)</span> where <span class="math inline">\(S_n\)</span> is a sum of <span class="math inline">\(n\)</span> iid unit exponentially distributed random variables.</p>
+</div>
+<p><span class="math inline">\(\textbf{Answer:}\)</span></p>
+<p>Let <span class="math inline">\(\{X_n,n\geq 1\}\)</span> be iid random variables with <span class="math inline">\(X_n\sim\operatorname{Exp}(1)\)</span>, and set</p>
+<p><span class="math display">\[
+S_n=\sum_{k=1}^n X_k.
+\]</span></p>
+<p>Then <span class="math inline">\(S_n\sim\operatorname{Gamma}(n,1)\)</span>, with</p>
+<p><span class="math display">\[
+E(S_n)=n,\qquad \operatorname{Var}(S_n)=n,
+\]</span></p>
+<p>and probability density function</p>
+<p><span class="math display">\[
+f_{S_n}(x)
+=\frac{x^{n-1}e^{-x}}{(n-1)!}1_{[x&gt;0]}.
+\]</span></p>
+<p>Therefore,</p>
+<p><span class="math display">\[
+P(S_n\leq n)
+=\frac{1}{(n-1)!}\int_0^n e^{-x}x^{n-1}dx.
+\]</span></p>
+<p>Since <span class="math inline">\(E(X_1)=1\)</span> and <span class="math inline">\(\operatorname{Var}(X_1)=1\)</span>, by the central limit theorem,</p>
+<p><span class="math display">\[
+\frac{S_n-n}{\sqrt{n}}\Rightarrow N(0,1).
+\]</span></p>
+<p>Thus, for every <span class="math inline">\(x\in\mathbb R\)</span>,</p>
+<p><span class="math display">\[
+P\left(\frac{S_n-n}{\sqrt{n}}\leq x\right)
+=P(S_n\leq x\sqrt{n}+n)
+\to\Phi(x),
+\]</span></p>
+<p>where <span class="math inline">\(\Phi\)</span> is the distribution function of the standard normal distribution.</p>
+<p>In particular, letting <span class="math inline">\(x=0\)</span>, we have</p>
+<p><span class="math display">\[
+P(S_n\leq n)\to\Phi(0)=\frac12.
+\]</span></p>
+<p>Hence,</p>
+<p><span class="math display">\[
+\boxed{
+\lim_{n\to\infty}
+\frac{1}{(n-1)!}\int_0^n e^{-x}x^{n-1}dx
+=\frac12.
+}
+\]</span></p>
 
-</div>
-</div>
 </div>
 </div>
 </div>
